@@ -65,18 +65,26 @@ export const customerResultDefinition = {
 };
 const metricTokens = (s) => s.match(/(?:[$£₹€]|\b(?:INR|USD|GBP|EUR))\s*\d+(?:,\d+)*(?:\.\d+)?(?:\s*(?:lakhs?|crores?|million|billion)\b)?|\b\d+(?:,\d+)*(?:\.\d+)?\s*(?:%|(?:percent|days?|weeks?|months?|years?|hours?|minutes?|seconds?|times|x|FTEs?|tickets?|accounts?|requests?)\b)/gi) ?? [];
 const normalMetric = (s) => s.toLowerCase().replace(/\s+/g, '');
-const RESULT_CHANGE = /\b(?:cut|raised|saved|reduced|increased|grew|fell|rose|dropped|declined|lowered|improved|boosted|halved|doubled|added|eliminated|resolved|closed|completed|made|recorded|reached|achieved|remained|stayed|processed|handled|retained|moved|delivered|lost|up|down|faster|slower|fewer|higher|lower)\b|\bfrom\b[^,]*\bto\b/i;
+const RESULT_VERBS = 'cut|raised|saved|reduced|increased|grew|fell|rose|dropped|declined|lowered|improved|boosted|halved|doubled|added|eliminated|resolved|closed|completed|made|helped|enabled|recorded|reached|achieved|remained|stayed|processed|handled|retained|moved|delivered|lost';
+const RESULT_CHANGE = new RegExp(String.raw `\b(?:${RESULT_VERBS}|up|down|faster|slower|fewer|higher|lower)\b|\bfrom\b[^,]*\bto\b`, 'i');
+const OUTCOME_SEPARATOR = new RegExp(String.raw `${LIST_COMMA.source}|\s+and\s+(?=(?:${RESULT_VERBS})\b)`, 'i');
 const CONTINUATION = /^(?:according to|across|after|at|before|because|during|for|from|in|including|over|per|since|through|using|where|which|while|with|without)\b/i;
-const NUMBER = /(?<![\p{L}\p{N}])\p{Nd}+(?![\p{L}\p{N}])|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|lakh|crore|half|twice|halved|doubled|tripled|an? (?:second|minute|hour|day|week|month|year))\b/iu;
+const NUMBER_WORDS = 'zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|lakh|crore';
+const NUMBER = new RegExp(String.raw `(?<![\p{L}\p{N}])\p{Nd}+(?![\p{L}\p{N}])|\b(?:${NUMBER_WORDS}|half|twice|halved|doubled|tripled|an? (?:second|minute|hour|day|week|month|year))\b`, 'iu');
+const MONTH = 'January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec';
+const DATE = new RegExp(String.raw `\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(?:${MONTH})\.?(?:\s+\d{1,2}(?:st|nd|rd|th)?)?(?:,?\s+\d{4})?|(?:in|since|during|FY|Q[1-4])\s*\d{4})\b`, 'gi');
+const SAMPLE_COUNT = String.raw `(?:\p{Nd}[\p{Nd},]*|(?:${NUMBER_WORDS})(?:[ -](?:${NUMBER_WORDS}))*)`;
+const SAMPLE_MEMBER = 'accounts?|customers?|users?|participants?|respondents?|companies|teams?|sites?|records?|pilot(?:s| sites)?|cases?';
+const SAMPLE = new RegExp(String.raw `\b(?:(?:sample size(?: of)?[:=]?|(?:sample|cohort|pilot|survey) (?:of|with|across|involving)|n\s*=)\s*${SAMPLE_COUNT}|(?:among|across|with|in|for|surveyed)\s+${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\b|${SAMPLE_COUNT}[- ](?:${SAMPLE_MEMBER})\s+(?:sample|cohort|pilot|survey)\b|${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\s+(?:(?:in|from) the (?:pilot|survey|sample|cohort)\s+)?(?=said|reported|agreed|noted)\b|${SAMPLE_COUNT}\s+pilots?\b)`, 'giu');
 const MISSING_NUMBER = 'The result is missing a number.';
 function approvedEvidence(a) {
     const sentence = a.exact_sentence;
     const attribution = /\s*\(([^()]*)\)[.!?]?\s*$/.exec(sentence);
     const claim = attribution?.[1].includes(a.source_label) ? sentence.slice(0, attribution.index) : sentence;
     const clauses = [];
-    // A comma can open a new outcome or continue its scope. Reuse the list
-    // separator so grouped amounts, parentheticals and quotes stay together.
-    for (const piece of splitOutsideParens(maskQuoted(claim), LIST_COMMA)) {
+    // Commas and coordinated result verbs can open a new outcome.
+    // Keep grouped amounts, parentheticals and quotes together.
+    for (const piece of splitOutsideParens(maskQuoted(claim), OUTCOME_SEPARATOR)) {
         const clause = unmaskQuoted(piece);
         const next = clause.replace(/^and\s+/i, '');
         const previous = clauses.at(-1);
@@ -90,7 +98,8 @@ function approvedEvidence(a) {
     }
     if (!clauses.length)
         clauses.push(claim.trim());
-    const hasNumbers = clauses.map(clause => NUMBER.test(clause.replace(a.source_label, '').replace(/\bone pilot\b/gi, '')));
+    const hasNumbers = clauses.map(clause => a.measured_result
+        && NUMBER.test(clause.replace(a.source_label, '').replace(DATE, '').replace(SAMPLE, '')));
     const parts = ['**Reported wording**', sentence];
     let gaps = [];
     if (clauses.length > 1) {

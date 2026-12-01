@@ -84,6 +84,27 @@ test('a dated source cannot fill in a missing customer result number', async () 
   for (const { text } of assets) assert.match(text, /The result is missing a number\./);
 });
 
+test('an inline date or the size of the pilot cannot fill in a missing result number', async () => {
+  for (const [exact_sentence, measured_result] of [
+    ['On 10 November 2026 the pilot made renewals easier to review (customer record).', false],
+    ['On November 10, 2026 the pilot made renewals easier to review (customer record).', true],
+    ['In a pilot with 12 accounts, the team made renewals easier to review (customer record).', true],
+  ]) {
+    const { assets, gaps } = await approvedDrafts({ exact_sentence, measured_result });
+    assert.ok(gaps.includes('The result is missing a number.'));
+    for (const { text } of assets) assert.match(text, /The result is missing a number\./);
+  }
+});
+
+test('a coordinated outcome needs its own figure even beside a quantified result', async () => {
+  const exact_sentence = 'The pilot cut review time by 15% and helped owners agree on the handoff, saved 2 FTEs (customer record).';
+  const { assets, gaps } = await approvedDrafts({ exact_sentence });
+  assert.ok(gaps.includes('A number is missing for this result: helped owners agree on the handoff'));
+  for (const { text } of assets) {
+    assert.match(text, /\* The pilot cut review time by 15%\n\* helped owners agree on the handoff\. This result is missing a number\.\n\* saved 2 FTEs/);
+  }
+});
+
 test('new chain uses the derived view; protocol output and full text stay identical in repeat and parallel calls',async()=>{
  const a=await rpc('tools/call',{name:'customer_result_to_content',arguments:known});assert.equal(a.structuredContent.status,'pass');
  assert.equal(a._meta.helixResults.text,a.content[0].text);assert.deepEqual(await rpc('tools/call',{name:'customer_result_to_content',arguments:known}),a);

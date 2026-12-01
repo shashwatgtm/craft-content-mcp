@@ -1,0 +1,13 @@
+{
+  "base": "046a0cdae3158fc952ae6d5030ebc15d6d42acd6",
+  "responses": {
+    "case_study_generator": "9c94ce804a92ce27bdf0aec93d10ff5a34d974148ea07c7c9ec04f5c5fd7443d",
+    "newsletter_builder": "b3d950e1b36f63a2040dc0a2d0999b982ad35cd0178673688024487641cb62fb",
+    "webinar_script": "95580f57386d04e99bd0e016c6e18a0ed86ba269cd97d4abef07a1b777740795",
+    "content_repurposer": "cf6d56e2927562df85b95f7d983bd43fda71173c60be6cb545bb7bc5d56fb64d",
+    "thought_leadership_series": "71815f7019bdb810b042ae85628c92cb77519b6379034815b7c4ba480ba6b2d0",
+    "testimonial_capture": "953403cefeadb5b6a0b5f76edbcb263c4e09e2da1d10f98e58e8da69c4ff0c0b",
+    "sales_enablement_content": "fddcdfc94d88bb9a40a25a85a6fb31d105bc0b011c8bbfe9869835589b6153d1",
+    "craft_content_improver": "e8411b1c934a885a53f71e636dd76dc5e819b9b7d6ccbc36f3927bcfcd960d4e"
+  }
+}

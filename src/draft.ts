@@ -38,7 +38,7 @@ export function plural(n: number, one: string, many?: string): string {
 }
 
 // Split text at a separator that is not inside parentheses.
-function splitOutsideParens(text: string, sep: RegExp): string[] {
+export function splitOutsideParens(text: string, sep: RegExp): string[] {
   const out: string[] = [];
   let depth = 0;
   let start = 0;
@@ -157,6 +157,15 @@ export interface ProofItem {
   kind: ProofKind;
   figure: boolean;       // the item holds a figure
   shown: string;         // text plus label, as typed
+}
+
+// The customer result chain supplies the already approved wording to the draft builders.
+export interface ApprovedResult {
+  sentence: string;
+  clauses: string[];
+  text: string;
+  hasFigure: boolean;
+  headline?: string;
 }
 
 const LABEL_WORDS = '(?:customer quote|partner quote|page claim|page banner|page teaser|page promo|case study title|case study|ebook title[^()]*|customer story title|success story title|story title|press release|analyst report|source|customer story|quote)';

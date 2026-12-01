@@ -3,6 +3,8 @@ import { generateContentRepurposer } from './content-repurposer.js';
 import { generateNewsletter } from './newsletter-builder.js';
 import { softwareAdvice } from './software-policy.js';
 import { textField as t, validateChain, isoDate, httpsUrl, paragraphs } from './chain-inputs.js';
+import { LIST_COMMA } from './sector.js';
+import { maskQuoted, splitOutsideParens, unmaskQuoted } from './draft.js';
 export const CUSTOMER_RESULT_TOOL = 'customer_result_to_content';
 const ASSETS = ['case study', 'post', 'newsletter section', 'newsletter issue'];
 const details = Object.fromEntries([
@@ -61,8 +63,51 @@ export const customerResultDefinition = {
     },
     annotations: { title: 'Turn this customer result into content', readOnlyHint: true, destructiveHint: false, openWorldHint: false },
 };
-const metricTokens = (s) => s.match(/(?:[$£₹€]\s*)?\d[\d,]*(?:\.\d+)?\s*(?:%|percent|days?|weeks?|months?|years?|hours?|minutes?|seconds?|times|x\b)|[$£₹€]\s*\d[\d,]*(?:\.\d+)?/gi) ?? [];
+const metricTokens = (s) => s.match(/(?:[$£₹€]|\b(?:INR|USD|GBP|EUR))\s*\d+(?:,\d+)*(?:\.\d+)?(?:\s*(?:lakhs?|crores?|million|billion)\b)?|\b\d+(?:,\d+)*(?:\.\d+)?\s*(?:%|(?:percent|days?|weeks?|months?|years?|hours?|minutes?|seconds?|times|x|FTEs?|tickets?|accounts?|requests?)\b)/gi) ?? [];
 const normalMetric = (s) => s.toLowerCase().replace(/\s+/g, '');
+const RESULT_CHANGE = /\b(?:cut|raised|saved|reduced|increased|grew|fell|rose|dropped|declined|lowered|improved|boosted|halved|doubled|added|eliminated|resolved|closed|completed|made|recorded|reached|achieved|remained|stayed|processed|handled|retained|moved|delivered|lost|up|down|faster|slower|fewer|higher|lower)\b|\bfrom\b[^,]*\bto\b/i;
+const CONTINUATION = /^(?:according to|across|after|at|before|because|during|for|from|in|including|over|per|since|through|using|where|which|while|with|without)\b/i;
+const NUMBER = /(?<![\p{L}\p{N}])\p{Nd}+(?![\p{L}\p{N}])|\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|lakh|crore|half|twice|halved|doubled|tripled|an? (?:second|minute|hour|day|week|month|year))\b/iu;
+const MISSING_NUMBER = 'The result is missing a number.';
+function approvedEvidence(a) {
+    const sentence = a.exact_sentence;
+    const attribution = /\s*\(([^()]*)\)[.!?]?\s*$/.exec(sentence);
+    const claim = attribution?.[1].includes(a.source_label) ? sentence.slice(0, attribution.index) : sentence;
+    const clauses = [];
+    // A comma can open a new outcome or continue its scope. Reuse the list
+    // separator so grouped amounts, parentheticals and quotes stay together.
+    for (const piece of splitOutsideParens(maskQuoted(claim), LIST_COMMA)) {
+        const clause = unmaskQuoted(piece);
+        const next = clause.replace(/^and\s+/i, '');
+        const previous = clauses.at(-1);
+        const separate = previous && RESULT_CHANGE.test(previous) && RESULT_CHANGE.test(next) && !CONTINUATION.test(next);
+        if (previous && !separate) {
+            clauses[clauses.length - 1] = `${previous}, ${clause}`;
+        }
+        else {
+            clauses.push(previous ? next : clause);
+        }
+    }
+    if (!clauses.length)
+        clauses.push(claim.trim());
+    const hasNumbers = clauses.map(clause => NUMBER.test(clause.replace(a.source_label, '').replace(/\bone pilot\b/gi, '')));
+    const parts = ['**Reported wording**', sentence];
+    let gaps = [];
+    if (clauses.length > 1) {
+        const rows = clauses.map((clause, i) => {
+            if (hasNumbers[i])
+                return `* ${clause}`;
+            return `* ${clause.replace(/[.!?]+$/, '')}. This result is missing a number.`;
+        });
+        parts.push('**Each reported result**', rows.join('\n'));
+        gaps = clauses.filter((_, i) => !hasNumbers[i]).map(clause => `A number is missing for this result: ${clause}`);
+    }
+    else if (!hasNumbers[0]) {
+        gaps = [MISSING_NUMBER];
+        parts.push(MISSING_NUMBER);
+    }
+    return { result: { sentence, clauses, hasFigure: hasNumbers.some(Boolean), headline: a.headline, text: parts.join('\n\n') }, gaps };
+}
 export function weekdayIssues(text) {
     const issues = [];
     for (const m of text.matchAll(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+(\d{4}-\d{2}-\d{2})\b/g)) {
@@ -140,6 +185,8 @@ export function runCustomerResult(input) {
     if (advice)
         return { content: [{ type: 'text', text: advice }] };
     const { fields, gaps } = proofCard(a);
+    const { result: evidence, gaps: resultGaps } = approvedEvidence(a);
+    gaps.push(...resultGaps);
     const hold = [];
     if (!a.buyer_view?.trim() || /^(?:none|unknown|none yet|no view|i (?:do not|don.t) know|not (?:given|supplied|stated))\.?$/i.test(a.buyer_view.trim()))
         hold.push('Write your own view in whole sentences before drafting. The tool cannot supply it.');
@@ -180,14 +227,23 @@ export function runCustomerResult(input) {
     const header = `# Turn this customer result into content\n\n## Answer card\n\n${hold.length ? 'Drafts held. Complete the proof card first.' : 'First drafts. The check below tests the sentence lock, not the meaning.'}\n\n## Check this first\n\n| Proof card field | Your evidence |\n|---|---|\n${cardText}\n\n${[...hold, ...gaps].map(g => `- ${g}`).join('\n')}\n`;
     if (hold.length)
         return { content: [{ type: 'text', text: header }], structuredContent: { tool: CUSTOMER_RESULT_TOOL, status: 'held', proof_card: fields, gaps: [...hold, ...gaps], assets: [], checks: [], steps: [], actions: [] } };
-    const study = a.story_published ? a.published_story : generateCaseStudy({ customer_name: a.customer_name, your_product: a.product, mode: 'full', challenge: a.challenge, solution: a.solution, results: a.exact_sentence });
+    const study = a.story_published ? a.published_story : generateCaseStudy({
+        customer_name: a.customer_name, your_product: a.product, mode: 'full',
+        challenge: a.challenge, solution: a.solution, results: a.exact_sentence,
+    }, evidence);
     // The case study really reaches the repurposer. Its extraction can drop the view;
     // preserve the buyer's supplied sentences explicitly, then check the final draft.
     const repurposeSource = `${a.buyer_view}\n\nResults: ${a.exact_sentence}\n\nReader action: ${a.call_to_action}\nSource URL: ${a.source_url}\nSender: ${a.buyer_role === 'vendor' ? a.product : 'Outside writer'}\n\nCase study:\n${study}`;
-    const kit = generateContentRepurposer({ source_content: repurposeSource, source_type: 'case_study', target_formats: 'linkedin_post, newsletter_section', brand_voice: 'professional', key_message: a.headline });
+    const kit = generateContentRepurposer({
+        source_content: repurposeSource, source_type: 'case_study', target_formats: 'linkedin_post, newsletter_section',
+        brand_voice: 'professional', key_message: a.headline,
+    }, evidence);
     const post = formatPiece(kit, 'LinkedIn Post'), section = formatPiece(kit, 'Newsletter Section');
     const withView = (draft) => `${paragraphs(a.buyer_view).filter(s => !draft.includes(s)).join('\n\n')}${paragraphs(a.buyer_view).every(s => draft.includes(s)) ? '' : '\n\n'}${draft}`.trim();
-    const newsletter = generateNewsletter({ topic: a.headline || 'What this result does and does not show', key_points: `${a.buyer_view}\n${a.exact_sentence}`, cta_goal: a.call_to_action, newsletter_type: 'educational', tone: 'professional' });
+    const newsletter = generateNewsletter({
+        topic: a.headline || 'What this result shows', key_points: a.buyer_view, cta_goal: a.call_to_action,
+        newsletter_type: 'educational', tone: 'professional',
+    }, evidence.text);
     const assets = [
         ...(!a.story_published ? [{ name: 'case study', text: study }] : []),
         { name: 'post', text: withView(post) }, { name: 'newsletter section', text: withView(section) },

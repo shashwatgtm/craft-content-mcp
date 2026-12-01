@@ -4,6 +4,7 @@ export declare function capFirst(s: string): string;
 export declare function lowerFirstWord(s: string): string;
 export declare function proseJoin(items: string[]): string;
 export declare function plural(n: number, one: string, many?: string): string;
+export declare function splitOutsideParens(text: string, sep: RegExp): string[];
 export declare function splitList(raw: unknown): string[];
 export declare const FIGURE: RegExp;
 export type ProofKind = 'result' | 'quote' | 'recognition' | 'title' | 'scale' | 'claim' | 'adverse' | 'unclear' | 'missing';
@@ -13,6 +14,13 @@ export interface ProofItem {
     kind: ProofKind;
     figure: boolean;
     shown: string;
+}
+export interface ApprovedResult {
+    sentence: string;
+    clauses: string[];
+    text: string;
+    hasFigure: boolean;
+    headline?: string;
 }
 export declare function maskQuoted(t: string): string;
 export declare function unmaskQuoted(t: string): string;

@@ -37,7 +37,7 @@ export function plural(n, one, many) {
     return n === 1 ? one : (many || `${one}s`);
 }
 // Split text at a separator that is not inside parentheses.
-function splitOutsideParens(text, sep) {
+export function splitOutsideParens(text, sep) {
     const out = [];
     let depth = 0;
     let start = 0;

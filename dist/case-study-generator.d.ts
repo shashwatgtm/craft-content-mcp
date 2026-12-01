@@ -1,3 +1,4 @@
+import { type ApprovedResult } from './draft.ts';
 export declare function generateCaseStudy(args: {
     your_sector?: string;
     customer_name: string;
@@ -10,5 +11,5 @@ export declare function generateCaseStudy(args: {
     customer_quote?: string;
     your_product: string;
     business_model?: string;
-}): string;
+}, approvedResult?: ApprovedResult): string;
 //# sourceMappingURL=case-study-generator.d.ts.map

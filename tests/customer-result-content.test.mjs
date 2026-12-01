@@ -45,6 +45,12 @@ test('gap 7: derived improvement is held unless it is explicitly on the proof ca
  assert.deepEqual(checkResultAsset(a.exact_sentence+' It is 82% faster.',a).derived_numbers,['82%']);
  assert.equal(checkResultAsset(a.exact_sentence+' It is 82% faster.',{...a,proof_details:{...a.proof_details,before:'82% faster, sourced on the same card'}}).status,'pass');
 });
+test('the sentence check flags an added staffing figure even when the original remains', () => {
+  const exact_sentence = 'The team saved 2 FTEs (company-reported).';
+  const input = { ...known, exact_sentence };
+  assert.equal(checkResultAsset(exact_sentence, input).status, 'pass');
+  assert.deepEqual(checkResultAsset(exact_sentence + ' Another team saved 3 FTEs.', input).derived_numbers, ['3 FTEs']);
+});
 test('gap 8: a missing or placeholder view holds all assets',()=>{
  for(const buyer_view of [undefined,'   ','none yet','I do not know'])assert.equal(run({...known,buyer_view}).status,'held');
 });

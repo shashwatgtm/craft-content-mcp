@@ -19,7 +19,7 @@
   }
   function markdown(md) {
     var lines = String(md).replace(/\r\n/g, "\n").split("\n");
-    var out = [], i = 0, list = null;
+    var out = [], headingLevels = [], i = 0, list = null;
     function closeList() { if (list) { out.push("</" + list + ">"); list = null; } }
     while (i < lines.length) {
       var line = lines[i];
@@ -44,7 +44,16 @@
         continue;
       }
       var h = line.match(/^(#{1,6})\s+(.*)$/);
-      if (h) { closeList(); var lv = Math.min(h[1].length + 3, 6), cls = ["hxr-h2", "hxr-h3", "hxr-h4"][Math.min(h[1].length, 3) - 1]; out.push("<h" + lv + ' class="' + cls + '">' + inline(h[2]) + "</h" + lv + ">"); i++; continue; }
+      if (h) {
+        closeList();
+        var depth = h[1].length;
+        // Each heading nests one level below its closest surviving parent.
+        while (headingLevels.length && headingLevels[headingLevels.length - 1] >= depth) headingLevels.pop();
+        headingLevels.push(depth);
+        var lv = Math.min(headingLevels.length + 3, 6), cls = "hxr-h" + (lv - 2);
+        out.push("<h" + lv + ' class="' + cls + '">' + inline(h[2]) + "</h" + lv + ">");
+        i++; continue;
+      }
       if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { closeList(); out.push("<hr>"); i++; continue; }
       var ul = line.match(/^\s*[-*+]\s+(.*)$/), ol = line.match(/^\s*(\d+)[.)]\s+(.*)$/);
       if (ul || ol) {

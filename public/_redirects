@@ -22,3 +22,6 @@ https://craft-content-mcp.netlify.app/llms.txt  https://craft-content.gtmhelix.c
 # Old page address on the new site (no rule for /privacy: Netlify treats /privacy and /privacy/ as one path, so it would loop)
 /privacy.html  /privacy/  301!
 
+# The webpage snapshot also uses the apex mount path for this renderer.
+/tools/craft-content/assets/app.js  /assets/app.js  200
+

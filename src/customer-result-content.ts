@@ -87,7 +87,8 @@ const MONTH = 'January|February|March|April|May|June|July|August|September|Octob
 const DATE = new RegExp(String.raw`\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(?:${MONTH})\.?(?:\s+\d{1,2}(?:st|nd|rd|th)?)?(?:,?\s+\d{4})?|(?:in|since|during|FY|Q[1-4])\s*\d{4})\b`, 'gi');
 const SAMPLE_COUNT = String.raw`(?:\p{Nd}[\p{Nd},]*|(?:${NUMBER_WORDS})(?:[ -](?:${NUMBER_WORDS}))*)`;
 const SAMPLE_MEMBER = 'accounts?|customers?|users?|participants?|respondents?|companies|teams?|sites?|records?|pilot(?:s| sites)?|cases?';
-const SAMPLE = new RegExp(String.raw`\b(?:(?:sample size(?: of)?[:=]?|(?:sample|cohort|pilot|survey) (?:of|with|across|involving)|n\s*=)\s*${SAMPLE_COUNT}|(?:among|across|with|in|for|surveyed)\s+${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\b|${SAMPLE_COUNT}[- ](?:${SAMPLE_MEMBER})\s+(?:sample|cohort|pilot|survey)\b|${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\s+(?:(?:in|from) the (?:pilot|survey|sample|cohort)\s+)?(?=said|reported|agreed|noted)\b|${SAMPLE_COUNT}\s+pilots?\b)`, 'giu');
+const SAMPLE_SIZE = String.raw`sample size(?:\s+(?:of|is|was))?(?:\s*[:=]\s*|\s+)`;
+const SAMPLE = new RegExp(String.raw`\b(?:${SAMPLE_SIZE}${SAMPLE_COUNT}|(?:(?:sample|cohort|pilot|survey) (?:of|with|across|involving)|n\s*=)\s*${SAMPLE_COUNT}|(?:among|across|with|in|for|surveyed)\s+${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\b|${SAMPLE_COUNT}[- ](?:${SAMPLE_MEMBER})\s+(?:sample|cohort|pilot|survey)\b|${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\s+(?:(?:in|from) the (?:pilot|survey|sample|cohort)\s+)?(?=said|reported|agreed|noted)\b|${SAMPLE_COUNT}\s+pilots?\b)`, 'giu');
 const MISSING_NUMBER = 'The result is missing a number.';
 
 function approvedEvidence(a: CustomerResultInput): { result: ApprovedResult; gaps: string[] } {

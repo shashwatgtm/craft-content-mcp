@@ -1,12 +1,44 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { setImmediate } from 'node:timers/promises';
 import { runInNewContext } from 'node:vm';
 import { parseHTML } from 'linkedom';
 import { answerText, call, fixture } from './helpers/field-evals.mjs';
 
-const app = readFileSync(new URL('../public/assets/app.js', import.meta.url), 'utf8');
+const publicDir = new URL('../public/', import.meta.url);
+const rendererPaths = ['/assets/app.js', '/tools/craft-content/assets/app.js'];
+const routes = readFileSync(new URL('_redirects', publicDir), 'utf8').split('\n')
+  .map(line => line.trim()).filter(line => line && !line.startsWith('#')).map(line => line.split(/\s+/));
+
+function pageRenderer(page) {
+  const { document } = parseHTML(readFileSync(new URL(page, publicDir), 'utf8'));
+  return [...document.querySelectorAll('script[src]')]
+    .map(script => new URL(script.getAttribute('src'), 'https://craft-content.gtmhelix.com'))
+    .find(url => rendererPaths.includes(url.pathname));
+}
+
+function connectorAsset(pathname) {
+  const rewrite = routes.find(([from, , status]) => from === pathname && status === '200');
+  return readFileSync(new URL((rewrite?.[1] ?? pathname).slice(1), publicDir), 'utf8');
+}
+
+const app = connectorAsset(pageRenderer('tools/newsletter-builder/index.html').pathname);
+
+test('every page using the report renderer loads the version in the connector tree', () => {
+  const assets = new Set();
+  for (const file of readdirSync(publicDir, { recursive: true }).filter(file => file.endsWith('.html'))) {
+    const script = pageRenderer(file);
+    if (!script) continue;
+    const content = connectorAsset(script.pathname);
+    assert.equal(script.origin, 'https://craft-content.gtmhelix.com', file);
+    assert.equal(script.searchParams.get('v'), createHash('sha256').update(content).digest('hex').slice(0, 10), file);
+    assert.equal(content, app, file);
+    assets.add(script.pathname);
+  }
+  assert.deepEqual(assets, new Set(rendererPaths));
+});
 
 async function renderAnswer(text) {
   const { document, window } = parseHTML(`

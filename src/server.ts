@@ -269,7 +269,7 @@ export function createServer(): Server {
     }
   });
 
-  // Result widget for the Content Repurposer: last, after every safety, reader and widget wrapper (adds _meta only).
+  // Results views for Content Repurposer and CRAFT Content Improver, after the safety and reader wrappers.
   // The widget domain follows the same build switch as the existing widget layer.
   attachHelixResults(server, BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? WIDGET_ORIGIN : undefined);
   attachCustomerResult(server);

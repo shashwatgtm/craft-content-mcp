@@ -1,23 +1,30 @@
-// Helix results view for account_prioritization, pmf_scorecard and content_repurposer (register C46).
+// Shared Helix results view, with CRAFT Content Improver enabled in the current build.
 // Source: shashwatgtm/gtmhelix-tools-hub branch feat/widgets-names-20261105, commit 413e3fc48cef8579b5c8e6e7f3afcf7765e32ac4,
 // lane-f/widgets/src/projection.mjs (git blob 365d5186976b0e61793efb5d72fb0579a694135d). names, URI, RESOURCE_NAME, MIME,
-// project, attachWidget, resourceMetadata and toolMetadata keep that file's logic; only TypeScript types were added.
+// project, attachWidget, resourceMetadata and toolMetadata follow that file's logic.
 // registerResource(server, html, domain) is replaced by attachHelixResults(server, domain) below, because this server uses
 // the low level Server, not McpServer. It is additive: tool names, descriptions and input schemas are untouched, the one
 // widget tool gains _meta (the link to the view), and its successful answer gains _meta.helixResults. Text is never changed.
 // Presentation only. Original server text and calculations remain authoritative.
 import type { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
+import { BUILD_PROFILE } from "./build-profile.js";
 import { HELIX_RESULTS_HTML } from "./helix-results-html.js";
 
 type Response = { content?: Array<{ type: string; text?: string }>; structuredContent?: any; isError?: boolean; _meta?: Record<string, unknown>; [key: string]: unknown };
 
-export const names: Record<string, string> = { account_prioritization: 'Account Prioritization', pmf_scorecard: 'Product Market Fit Scorecard', content_repurposer: 'Content Repurposer' };
+export const names: Record<string, string> = {
+ account_prioritization: 'Account Prioritization',
+ pmf_scorecard: 'Product Market Fit Scorecard',
+ content_repurposer: 'Content Repurposer',
+ // The Wave profile already serves its own view and output schema for this tool.
+ ...(BUILD_PROFILE.profile === 'current' ? { craft_content_improver: 'CRAFT Content Improver' } : {}),
+};
 export const URI = 'ui://helix/results/v1.html';
 export const RESOURCE_NAME = 'helix-results';
 export const MIME = 'text/html;profile=mcp-app';
 export function project(name: string, response: Response | undefined) {
- if (!names[name] || response?.isError) return null;
+ if (!Object.hasOwn(names, name) || response?.isError) return null;
  const text = response?.content?.filter(x => x.type === 'text').map(x => x.text).join('\n');
  if (typeof text !== 'string' || !text.trim()) return null;
  const s = response!.structuredContent;

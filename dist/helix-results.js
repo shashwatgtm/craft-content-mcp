@@ -1,11 +1,18 @@
 import { McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
+import { BUILD_PROFILE } from "./build-profile.js";
 import { HELIX_RESULTS_HTML } from "./helix-results-html.js";
-export const names = { account_prioritization: 'Account Prioritization', pmf_scorecard: 'Product Market Fit Scorecard', content_repurposer: 'Content Repurposer' };
+export const names = {
+    account_prioritization: 'Account Prioritization',
+    pmf_scorecard: 'Product Market Fit Scorecard',
+    content_repurposer: 'Content Repurposer',
+    // The Wave profile already serves its own view and output schema for this tool.
+    ...(BUILD_PROFILE.profile === 'current' ? { craft_content_improver: 'CRAFT Content Improver' } : {}),
+};
 export const URI = 'ui://helix/results/v1.html';
 export const RESOURCE_NAME = 'helix-results';
 export const MIME = 'text/html;profile=mcp-app';
 export function project(name, response) {
-    if (!names[name] || response?.isError)
+    if (!Object.hasOwn(names, name) || response?.isError)
         return null;
     const text = response?.content?.filter(x => x.type === 'text').map(x => x.text).join('\n');
     if (typeof text !== 'string' || !text.trim())

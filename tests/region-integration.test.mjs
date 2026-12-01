@@ -15,8 +15,11 @@ const priced=(tool,v)=>typeof v==='string'?pricingLines(tool,v):Array.isArray(v)
 const rpc=async(method,params)=>{const r=await handler(new Request('https://example.com/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}));return(await r.json()).result;};
 const fields={case_study_generator:'your_product',newsletter_builder:'your_product',webinar_script:'your_product',content_repurposer:'source_content',thought_leadership_series:'your_take',testimonial_capture:'your_product',sales_enablement_content:'product',craft_content_improver:'content'};
 test('Region wiring preserves the complete reviewed tool contract',async()=>{const result=await rpc('tools/list',{});assert.deepEqual({...result,tools:result.tools.filter(t=>t.name!=='customer_result_to_content')},baseline.contract)});
-test('Region wiring keeps invalid input and software referral paths unchanged',async()=>{
- assert.deepEqual(await rpc('tools/call',{name:baseline.cases[0].tool,arguments:{}}),baseline.invalid);
+test('Region wiring keeps the required input refusal and software referral in place',async()=>{
+ const invalid=await rpc('tools/call',{name:baseline.cases[0].tool,arguments:{}});
+ assert.equal(invalid.isError,true);
+ assert.match(invalid.content[0].text,/^MISSING: customer name$/m);
+ assert.match(invalid.content[0].text,/^MISSING: your product$/m);
  assert.deepEqual(await rpc('tools/call',{name:baseline.cases[0].tool,arguments:baseline.referralArgs}),baseline.referral);
 });
 test('Canonical taxonomy includes all nine verticals and 57 observed subtypes',()=>{

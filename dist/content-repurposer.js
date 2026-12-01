@@ -2,7 +2,7 @@ import { readSignal, illustrativeProof, clauses } from './text-signals.js';
 import { readerAction } from './reader-action.js';
 import { countWords } from './utils.js';
 import { splitItems, pickKeyPoints, readContext, audienceLine, firstSentence, sentencesOf, q } from "./sector.js";
-import { parseProof, fixNumbers, endSentence, shortenClauses, proseJoin, brandFrom, softenClaims, dropTail, KIND_NOTE, FIGURE } from "./draft.js";
+import { parseProof, splitProof, fixNumbers, endSentence, shortenClauses, proseJoin, brandFrom, softenClaims, dropTail, KIND_NOTE, FIGURE } from "./draft.js";
 // Run 21c (draft rewrite): the kit is a set of finished pieces, one per channel, built from the source, the key message, the proof and the
 // voice. Each piece uses whole sentences of the source (a long one is shortened at a clause boundary in posts and tweets only). Nothing is
 // added that the inputs or src/verticals.ts do not hold: no figure, no quote, no customer (B82). What the notes below the pieces say about
@@ -70,6 +70,8 @@ export function tagsFor(text, brand, v) {
     return uniq.map((x) => `#${x}`).join(' ');
 }
 const VENDOR_SENTENCE = /^(?:[A-Z][\w&.-]*(?:\s[A-Z][\w&.-]*)?\s+(?:is|are|helps?|gives|lets|makes|provides|offers|builds|sells|runs|sends|turns|connects|automates)\b|At [A-Z][\w&.-]*(?:\s[A-Z][\w&.-]*)? we (?:built|build|make|made|offer|sell))/;
+const COMPARISON_VALUE = '(?:\\d+(?:\\.\\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)';
+const RESULT_COMPARISON = new RegExp(`\\bfrom\\s+${COMPARISON_VALUE}\\s+(?:[a-z]+\\s+){0,3}to\\s+${COMPARISON_VALUE}\\b|\\b(?:took|recorded|measured)\\s+${COMPARISON_VALUE}\\s+(?:[a-z]+\\s+){0,4}instead of\\s+${COMPARISON_VALUE}\\b`, 'i');
 export function generateContentRepurposer(args) {
     const claimsRemoved = [];
     const clean = (t) => { const r = cleanClaims(t); claimsRemoved.push(...r.removed); return r.text; };
@@ -93,12 +95,10 @@ export function generateContentRepurposer(args) {
     const proof = parseProof(proofParas.map((l) => l.replace(/^[A-Za-z ]+:\s*/, '')).join('\n'));
     const body = paras.filter((l) => !proofParas.includes(l)).join('\n');
     if (!proofParas.length) {
-        const value = '(?:\\d+(?:\\.\\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)';
-        const comparison = new RegExp('\\bfrom\\s+' + value + '\\s+(?:[a-z]+\\s+){0,3}to\\s+' + value + '\\b|\\b(?:took|recorded|measured)\\s+' + value + '\\s+(?:[a-z]+\\s+){0,4}instead of\\s+' + value + '\\b', 'i');
         for (const sentence of sentencesOf(body)) {
-            if (!/\b(?:pilot|customer|team|cohort|study)\b/i.test(sentence) || !comparison.test(sentence))
+            if (!/\b(?:pilot|customer|team|cohort|study)\b/i.test(sentence) || !RESULT_COMPARISON.test(sentence))
                 continue;
-            if (readSignal(sentence, comparison).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' || /\b(?:if|would|could|might|aim|target|expect|forecast|promise|not|never|no)\b/i.test(sentence))
+            if (readSignal(sentence, RESULT_COMPARISON).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' || /\b(?:if|would|could|might|aim|target|expect|forecast|promise|not|never|no)\b/i.test(sentence))
                 continue;
             const recognized = parseProof(sentence).filter(p => p.kind === 'result');
             // An ordinary word-number comparison may not match the shared proof parser.
@@ -131,7 +131,7 @@ export function generateContentRepurposer(args) {
     const otherProof = proof.filter((p) => !customerProof.includes(p));
     const tags = hashtags(content, keyMessage, ctx.v);
     const kind = sourceType.replace(/_/g, ' ');
-    const k = { points, pointsFull, proof, bestProof, secondProof, hook, title, voice, keyMessage, kind, v: ctx.v, tags, content, action, sourceUrl, sender };
+    const k = { points, pointsFull, proof, bestProof, secondProof, hook, title, voice, keyMessage, kind, v: ctx.v, tags, content, source: args.source_content, action, sourceUrl, sender };
     // What the user must supply or add by hand, once.
     const notGiven = [];
     if (!proof.length)
@@ -522,13 +522,21 @@ ${k.v ? `- Measures this audience watches: ${proseJoin(k.v.metrics.slice(0, 3))}
 
 `,
         quote_cards: () => {
-            const cards = extractQuotes(k);
+            const cards = extractCards(k);
+            const scope = sentencesOf(k.content).filter(sentence => /^(?:this|the) (?:measurement|result|sample) (?:came|comes|is) from\b|\b(?:has|have) not measured\b/i.test(sentence.trim()));
+            const rendered = cards.map((card, i) => {
+                const copy = card.stat ? `**Stat Card ${i + 1}:**\n> ${card.text}\n` : `**Quote Card ${i + 1}:**\n> "${card.text}"\n>\n> ${card.by}\n`;
+                const limits = missingIn([card.text]);
+                if (card.stat)
+                    limits.push(...scope.filter(sentence => !norm(card.text).includes(norm(sentence))).map(endSentence));
+                return copy + dedupe(limits).map(sentence => `Source limit: ${sentence}\n`).join('');
+            });
             return `
 ### Quote Cards
 
 ---
 
-${cards.length ? cards.map((qt, i) => (qt.stat ? `**Stat Card ${i + 1}:**\n> ${qt.text}\n` : `**Quote Card ${i + 1}:**\n> "${qt.text}"${qt.by ? `\n>\n> ${qt.by}` : ''}\n`) + missingIn([qt.text]).map(c => `Source limit: ${c}\n`).join('')).join('\n') : 'No sentence of 180 characters or less was found, so there is no card text. Add a short line to the source or a key message.\n'}
+${rendered.length ? rendered.join('\n') : 'No cards are ready. Supply the exact words with the speaker’s name, or add a measured result with its scope.\n'}
 ---
 
 `;
@@ -566,41 +574,45 @@ ${[proof, msg, k.action ? endSentence(capFirstChar(k.action)) : '', k.sourceUrl 
     const at = piece.lastIndexOf('\n---\n');
     return add.length && at > 0 ? `${piece.slice(0, at)}\n${add.join(' ')}\n${piece.slice(at)}` : piece;
 }
-// Quote cards: customer quotes in your proof, sentences already in quotation marks in the source, then whole key points that fit
-// on a card (180 characters). A card is never cut mid-sentence.
-function extractQuotes(k) {
-    const out = [];
-    for (const p of k.proof) {
-        if (isPartnerItem(p))
-            continue;
-        const prefixed = /^customer (?:quote|words)\b/i.test(p.text);
-        const marked = /^(?:customer|partner) (?:quote|words)(?: from)?\s*(.*?):\s*["“](.+?)["”]\.?$/i.exec(p.text);
-        const labelled = p.kind === 'quote' && /customer quote|customer words/i.test(p.label);
-        if (!(prefixed || (labelled && /\b(?:we|our|us|my|I)\b/.test(p.text.replace(/^[^:]{0,60}:\s*/, '')))))
-            continue;
-        if (marked) {
-            if (marked[2].length <= 220)
-                out.push({ text: marked[2], by: [marked[1].replace(/^from\s+/i, '').trim(), p.label ? `(${p.label})` : ''].filter(Boolean).join(' ') || undefined });
-            continue;
+const NAME_PART = String.raw `\p{Lu}(?:[\p{L}\p{M}'’\-]*|\.)`;
+const PERSON_NAME = String.raw `${NAME_PART}(?:[ \t]+${NAME_PART}){1,4}`;
+const FULL_NAME = new RegExp(`^${PERSON_NAME}$`, 'u');
+const QUOTED_WORDS = /^(?:"([^"\r\n]+)"|“([^”\r\n]+)”)[.]?$/u;
+const QUOTE_LABEL = /^(?:(?:customer|client|user)\s+)?(?:quote|words|testimonial)(?:\s+(?:from|by)\s+|:\s*)/i;
+const ROLE_OR_GROUP = /\b(?:anonymous|unknown|unnamed|withheld|redacted|customer|client|team|staff|spokesperson|speaker|company|manager|officer|founder|director|controller|consultant|lead|head|vp|ceo|cfo|cto|cmo|inc|ltd|llc)\b/i;
+const NAMED_SPEECH = new RegExp(String.raw `(?<![\p{L}\p{M}])(${PERSON_NAME})[ \t]+(?:said|says|wrote|added|recalled)[ \t,:]*("[^"\r\n]+"|“[^”\r\n]+”)|("[^"\r\n]+"|“[^”\r\n]+”)(?:[ \t,]+(?:said|says|wrote)[ \t]+|[ \t]*[\u2013\u2014][ \t]*)(${PERSON_NAME})`, 'gu');
+function extractCards(k) {
+    const quotes = [];
+    const addQuote = (by, raw, labelled = false) => {
+        const name = by.split(',')[0].trim().replace(/^(?:Dr|Mr|Mrs|Ms|Prof)\.?\s+/, '');
+        if (!FULL_NAME.test(name) || ROLE_OR_GROUP.test(name))
+            return;
+        const marked = QUOTED_WORDS.exec(raw);
+        const text = marked?.[1] ?? marked?.[2] ?? (labelled && !/^["“]/.test(raw) ? raw : '');
+        // A quote card uses the actual words. Claims that need editing stay in the source.
+        if (text && text.length <= 220 && !softenClaims(text).removed.length)
+            quotes.push({ text, by });
+    };
+    for (const rawLine of k.source.split(/\r?\n/)) {
+        const line = rawLine.trim();
+        const proof = /^(?:proof|results?|evidence|customer results?)\s*:\s*/i;
+        const items = proof.test(line) ? splitProof(line.replace(proof, '')) : [line];
+        for (const item of items) {
+            if (/\bpartner (?:quote|words)\b/i.test(item))
+                continue;
+            const label = QUOTE_LABEL.exec(item);
+            const attributed = /^([^:"“]{3,120}):[ \t]+(.+?)(?:\s+\((?:customer|client|user) (?:quote|words)\)[.]?)?$/i.exec(label ? item.slice(label[0].length) : item);
+            if (attributed)
+                addQuote(attributed[1].trim(), attributed[2], Boolean(label));
+            for (const match of item.matchAll(NAMED_SPEECH))
+                addQuote(match[1] ?? match[4], match[2] ?? match[3]);
         }
-        const bare = p.text.replace(/^customer (?:quote|words):\s*/i, '');
-        const sp = /^([^:"]{3,90}):\s+(.+)$/.exec(bare);
-        const text = (sp ? sp[2] : bare).trim();
-        if (text.length > 220)
-            continue;
-        out.push({ text: text.charAt(0).toUpperCase() + text.slice(1), by: [sp ? sp[1].trim() : 'customer quote', p.label && sp ? `(${p.label})` : ''].filter(Boolean).join(' ') });
     }
-    for (const m of k.content.match(/"[^"]{20,180}"/g) || [])
-        out.push({ text: m.replace(/"/g, '') });
-    const short = k.points.filter((p) => p.length <= 180 && !/^(?:The problem|The obstacle|What [\w&.\s-]+ built):/.test(p));
-    for (const p of short)
-        out.push({ text: p });
-    // a result with a figure is a stat card when the source gives fewer than three quotes
-    if (out.length < 3)
-        for (const p of k.proof)
-            if (!isPartnerItem(p) && p.kind === 'result' && p.figure && !/^customer (?:quote|words)\b/i.test(p.text) && p.shown.length <= 220)
-                out.push({ text: endSentence(p.shown), stat: true });
-    return out.filter((x, i, a) => a.findIndex((y) => norm(y.text) === norm(x.text)) === i).slice(0, 5);
+    const unique = quotes.filter((quote, i) => quotes.findIndex(other => norm(other.text) === norm(quote.text) && other.by === quote.by) === i);
+    const stats = unique.length < 3 ? k.proof
+        .filter(p => !isPartnerItem(p) && p.kind === 'result' && (p.figure || RESULT_COMPARISON.test(p.text)) && p.shown.length <= 220)
+        .map(p => ({ text: endSentence(p.shown), stat: true })) : [];
+    return [...unique, ...stats].slice(0, 5);
 }
 // Hashtags: the brand named in the key message or in "At X we built" (never a random word of the text), the sector's own terms that the
 // source uses, then the sector's name. With none of them, no hashtag is invented.

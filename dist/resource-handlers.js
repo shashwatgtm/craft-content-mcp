@@ -1,4 +1,4 @@
-import { ListResourcesRequestSchema, ReadResourceRequestSchema, McpError, ErrorCode, } from "@modelcontextprotocol/sdk/types.js";
+import { ListResourcesRequestSchema, ListResourceTemplatesRequestSchema, ReadResourceRequestSchema, McpError, ErrorCode, } from "@modelcontextprotocol/sdk/types.js";
 // SDK 1.x has no public handler getter. Fail explicitly if this pinned internal
 // registry changes, rather than silently replacing resources from another module.
 export function composeResources(server, listWidgets, readWidget) {
@@ -12,6 +12,9 @@ export function composeResources(server, listWidgets, readWidget) {
     if (beforeRead)
         reads.push(beforeRead);
     const register = server.setRequestHandler.bind(server);
+    if (!handlers.has("resources/templates/list")) {
+        register(ListResourceTemplatesRequestSchema, async () => ({ resourceTemplates: [] }));
+    }
     register(ListResourcesRequestSchema, async (request, extra) => {
         const results = [];
         for (const handler of lists)

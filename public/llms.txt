@@ -2,29 +2,29 @@
 
 > CRAFT Content is a free web app and AI connector with nine content tools, by Shashwat Ghosh of Helix GTM Consulting, for demand generation heads and marketing teams. Give it a customer story, a topic or a draft, and it returns a case study, a newsletter or a webinar script. Add https://craft-content.gtmhelix.com/mcp in Claude, ChatGPT, Cursor, VS Code and Windsurf, no sign-in. In ChatGPT, you can also install the Helix Content Studio plugin from the ChatGPT plugin directory: https://chatgpt.com/plugins/plugin_asdk_app_6ae0ffcb37a88191b85db4318d40edb5 The hosted CRAFT Content MCP server has 9 tools. Use the web app or direct MCP connection for Turn this customer result into content.
 
-- Web app (no sign-in): https://craft-content.gtmhelix.com/
+- Web app (no sign-in): https://gtmhelix.com/tools/craft-content/
 - MCP server URL (Streamable HTTP, no sign-in, read-only tools): https://craft-content.gtmhelix.com/mcp
 - Connect to Claude, ChatGPT, Cursor, VS Code, Windsurf: https://craft-content.gtmhelix.com/connect/
 - Use it in ChatGPT: install the Helix Content Studio plugin from the ChatGPT plugin directory: https://chatgpt.com/plugins/plugin_asdk_app_6ae0ffcb37a88191b85db4318d40edb5
-- Docs (MCP and REST, every field): https://craft-content.gtmhelix.com/docs/
+- Docs (MCP and REST, every field): https://gtmhelix.com/tools/craft-content/docs/
 - FAQ: https://craft-content.gtmhelix.com/faq/
 - Privacy policy: https://craft-content.gtmhelix.com/privacy/
 - Terms of use: https://craft-content.gtmhelix.com/terms/
 - Local npm package: @shashwatgtmalpha/craft-content-mcp
 - Source code: https://github.com/shashwatgtm/craft-content-mcp
 - Built by: Shashwat Ghosh, Helix GTM Consulting (https://www.gtmexpert.com)
-- All connectors and Helix skills packages: https://tools.gtmhelix.com/
+- All connectors and Helix skills packages: https://gtmhelix.com/tools/
 
 ## Tools
 
-- [Case Study Generator](https://craft-content.gtmhelix.com/tools/case-study-generator/) (`case_study_generator`): Generate case studies with DISCOVERY MODE. If you have the full story, get a complete case study. If not, get interview questions to gather the story first.
-- [Newsletter Builder](https://craft-content.gtmhelix.com/tools/newsletter-builder/) (`newsletter_builder`): Build newsletter content. Just have a topic? We'll suggest key points. Have key points? We'll craft the content.
-- [Webinar Script](https://craft-content.gtmhelix.com/tools/webinar-script/) (`webinar_script`): Generate webinar scripts. Know your takeaways? Get a complete script. Still planning? We'll suggest takeaways based on topic and type.
-- [Content Repurposer](https://craft-content.gtmhelix.com/tools/content-repurposer/) (`content_repurposer`): Transform source content into multiple formats. Just paste content: we'll generate the 5 most useful formats by default, or specify exactly what you need.
-- [Thought Leadership Series](https://craft-content.gtmhelix.com/tools/thought-leadership-series/) (`thought_leadership_series`): Generate thought leadership article drafts from your topic, your take and your proof points. Without proof points, the drafts include suggested proof points to gather. Drafts contain placeholders to complete before publishing.
-- [Testimonial Capture](https://craft-content.gtmhelix.com/tools/testimonial-capture/) (`testimonial_capture`): Generate testimonial request emails, interview questions, and formatted outputs. Discovery-focused by design.
-- [Sales Enablement Content](https://craft-content.gtmhelix.com/tools/sales-enablement-content/) (`sales_enablement_content`): Generate sales content. Know your objections? Get complete handlers. New product with no sales data yet? We'll suggest likely objections based on your product type.
-- [CRAFT Content Improver](https://craft-content.gtmhelix.com/tools/craft-content-improver/) (`craft_content_improver`): Analyze content for clarity, structure and engagement, score each area, and return suggestions, including a version with common jargon replaced and long sentences split.
+- [Case Study Generator](https://gtmhelix.com/tools/craft-content/case-study-generator/) (`case_study_generator`): Generate case studies with DISCOVERY MODE. If you have the full story, get a complete case study. If not, get interview questions to gather the story first.
+- [Newsletter Builder](https://gtmhelix.com/tools/craft-content/newsletter-builder/) (`newsletter_builder`): Build newsletter content. Just have a topic? We'll suggest key points. Have key points? We'll craft the content.
+- [Webinar Script](https://gtmhelix.com/tools/craft-content/webinar-script/) (`webinar_script`): Generate webinar scripts. Know your takeaways? Get a complete script. Still planning? We'll suggest takeaways based on topic and type.
+- [Content Repurposer](https://gtmhelix.com/tools/craft-content/content-repurposer/) (`content_repurposer`): Transform source content into multiple formats. Just paste content: we'll generate the 5 most useful formats by default, or specify exactly what you need.
+- [Thought Leadership Series](https://gtmhelix.com/tools/craft-content/thought-leadership-series/) (`thought_leadership_series`): Generate thought leadership article drafts from your topic, your take and your proof points. Without proof points, the drafts include suggested proof points to gather. Drafts contain placeholders to complete before publishing.
+- [Testimonial Capture](https://gtmhelix.com/tools/craft-content/testimonial-capture/) (`testimonial_capture`): Generate testimonial request emails, interview questions, and formatted outputs. Discovery-focused by design.
+- [Sales Enablement Content](https://gtmhelix.com/tools/craft-content/sales-enablement-content/) (`sales_enablement_content`): Generate sales content. Know your objections? Get complete handlers. New product with no sales data yet? We'll suggest likely objections based on your product type.
+- [CRAFT Content Improver](https://gtmhelix.com/tools/craft-content/craft-content-improver/) (`craft_content_improver`): Analyze content for clarity, structure and engagement, score each area, and return suggestions, including a version with common jargon replaced and long sentences split.
 
 ## Questions and answers
 
@@ -78,11 +78,11 @@ Email shashwat@gtmhelix.com or open an issue at https://github.com/shashwatgtm/c
 
 ## Other connectors by Helix GTM Consulting
 
-- GTM Alpha: https://gtmalpha.gtmhelix.com/
-- CRAFT GTM: https://craft-gtm.gtmhelix.com/
-- IMPACT: https://impact.gtmhelix.com/
-- ICP Intelligence: https://icp-intelligence.gtmhelix.com/
-- Revenue Enablement: https://revenue-enablement.gtmhelix.com/
+- GTM Alpha: https://gtmhelix.com/tools/gtm-alpha/
+- CRAFT GTM: https://gtmhelix.com/tools/craft-gtm/
+- IMPACT: https://gtmhelix.com/tools/impact/
+- ICP Intelligence: https://gtmhelix.com/tools/icp-intelligence/
+- Revenue Enablement: https://gtmhelix.com/tools/revenue-enablement/
 
 ## Supported apps and skills package
 
@@ -92,6 +92,6 @@ Individual plugin install instructions remain specific to the plugin.
 
 ## Buyer routes
 
-- [All Helix tools](https://tools.gtmhelix.com/tools/): 52 tools and 37 different skills, 89 in all, in six connectors and nine plugins.
-- [Case Study Generator](https://craft-content.gtmhelix.com/tools/case-study-generator/): Build a B2B case study from one customer result you can support with evidence. Enter the challenge, work done and measured change, then review the draft against the source. Keep the period and limits beside each figure. Collect a real approved quote before sharing customer words in the finished story.
-- [Turn this customer result into content](https://craft-content.gtmhelix.com/tools/customer-result-to-content/) (`customer_result_to_content`): One proof card, an approval gate, four first drafts and an exact sentence check. Use in chat; there is no form.
+- [All Helix tools](https://gtmhelix.com/tools/all/): 52 tools and 37 different skills, 89 in all, in six connectors and nine plugins.
+- [Case Study Generator](https://gtmhelix.com/tools/craft-content/case-study-generator/): Build a B2B case study from one customer result you can support with evidence. Enter the challenge, work done and measured change, then review the draft against the source. Keep the period and limits beside each figure. Collect a real approved quote before sharing customer words in the finished story.
+- [Turn this customer result into content](https://gtmhelix.com/tools/craft-content/customer-result-to-content/) (`customer_result_to_content`): One proof card, an approval gate, four first drafts and an exact sentence check. Use in chat; there is no form.

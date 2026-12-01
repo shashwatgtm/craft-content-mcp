@@ -1,3 +1,4 @@
+import { missingInput } from './missing-input.js';
 import { isPlaceholder } from './input-evidence.js';
 import { frictionReading, readSignal, illustrativeProof } from './text-signals.js';
 import { quotedPassages } from './text-signals.js';
@@ -53,16 +54,15 @@ export function generateCaseStudy(args, approvedResult) {
     // Run 15 (R15-11, D35): mode "full", no interview notes, and a fact left out: the discovery interview kit,
     // with a first line that names what is missing. A part that is only spaces counts as missing.
     if (mode === 'full' && !args.interview_notes) {
-        const missing = [];
-        if (!args.challenge?.trim())
-            missing.push('the challenge');
-        if (!args.solution?.trim())
-            missing.push('the solution');
-        if (!args.results?.trim())
-            missing.push('the results');
-        if (missing.length > 0) {
-            const names = missing.length === 1 ? missing[0] : missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1];
-            return `Full mode needs the challenge, the solution and the results. Missing: ${names}. Use the interview questions below to collect them.` + '\n\n' +
+        const evidence = {
+            challenge: 'the problem the customer faced',
+            solution: 'the change the customer made',
+            results: 'the observed outcomes and their evidence',
+        };
+        const gaps = Object.keys(evidence).filter(field => !args[field]?.trim());
+        if (gaps.length) {
+            return 'Full mode needs the challenge, the solution and the results. Use the interview questions below to collect them.' + '\n\n' +
+                gaps.map(field => missingInput(field, evidence[field])).join('\n\n') + '\n\n' +
                 generateDiscoveryKit(customerName, industry, product, args.results?.trim() ? args.results : undefined, ctx);
         }
     }

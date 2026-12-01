@@ -192,7 +192,7 @@ Tool names and input formats were checked against `tools/list` of craft-content-
 
 ## Author
 
-**Shashwat Ghosh**, Co-Founder and Fractional CMO, [Helix GTM Consulting](https://tools.gtmhelix.com), with 24+ years in B2B and 10+ years of fractional experience
+**Shashwat Ghosh**, Cofounder and Fractional CMO, [Helix GTM Consulting](https://gtmhelix.com/tools/), with 24+ years in B2B and 10+ years of fractional experience
 
 ## License
 

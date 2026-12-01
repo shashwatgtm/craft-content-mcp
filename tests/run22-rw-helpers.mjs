@@ -77,7 +77,11 @@ export function coverage(t, text) {
 
 // pool scenarios of the private work folder (skipped when it is not there)
 export const WORK = process.env.HELIX_WORK || "/home/user/directory-submission-work/work";
-export const poolAvailable = existsSync(`${WORK}/run20/eval/builders20.mjs`) && existsSync(`${WORK}/run22/eval/pool2.mjs`);
+export const poolAvailable = [
+  "run20/eval/builders20.mjs",
+  "run21/eval/common21.mjs",
+  "run22/eval/pool2.mjs",
+].every(file => existsSync(`${WORK}/${file}`));
 export async function poolInputs(tool, ids) {
   const { BUILD20 } = await import(pathToFileURL(`${WORK}/run20/eval/builders20.mjs`).href);
   const { loadSet } = await import(pathToFileURL(`${WORK}/run21/eval/common21.mjs`).href);

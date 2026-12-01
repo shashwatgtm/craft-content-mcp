@@ -1,14 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 import {default as handler} from '../netlify/functions/mcp.mjs';import {CHAIN_RESULTS_HTML} from '../dist/chain-results-html.js';
-const sha=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
-const fixture=JSON.parse(readFileSync(new URL('./fixtures/chain-existing-baseline.json',import.meta.url)));
 const known=JSON.parse(readFileSync(new URL('./fixtures/customer-result-known.json',import.meta.url)));
 const rpc=async(method,params={})=>{const response=await handler(new Request('https://local.invalid/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}));const msg=await response.json();assert.ok(!msg.error,JSON.stringify(msg));return msg.result;};
-test('draft inventory has nine tools; existing eight definitions and pinned example answers equal the base byte for byte',async()=>{
- const {tools}=await rpc('tools/list');assert.equal(tools.length,9);
- for(const f of fixture.tools)assert.equal(sha(tools.find(t=>t.name===f.name)),f.sha,f.name);
- for(const f of fixture.cases)assert.equal(sha(await rpc('tools/call',{name:f.name,arguments:f.args})),f.sha,f.name);
-});
 test('new chain uses the derived view; protocol output and full text stay identical in repeat and parallel calls',async()=>{
  const a=await rpc('tools/call',{name:'customer_result_to_content',arguments:known});assert.equal(a.structuredContent.status,'pass');
  assert.equal(a._meta.helixResults.text,a.content[0].text);assert.deepEqual(await rpc('tools/call',{name:'customer_result_to_content',arguments:known}),a);

@@ -255,10 +255,6 @@ export function runCustomerResult(input) {
         { name: 'post', text: withView(post) }, { name: 'newsletter section', text: withView(section) },
         { name: 'newsletter issue', text: newsletter.split('\n## Subject Lines')[0].trim() },
     ];
-    for (const asset of assets) {
-        if (!asset.text.includes(a.exact_sentence))
-            asset.text += `\n\n${a.exact_sentence}`;
-    }
     const checks = assets.map(asset => ({ asset: asset.name, ...checkResultAsset(asset.text, a, asset.name === 'post') }));
     const steps = [
         { tool: 'Proof card', passed: a.exact_sentence },

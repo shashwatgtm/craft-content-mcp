@@ -72,7 +72,7 @@ test('the sweep approved sentence is present and passes the lock check in all fo
   const { structuredContent } = await call('customer_result_to_content', args);
   assert.equal(structuredContent.assets.length, 4);
   for (const asset of structuredContent.assets) {
-    assert.ok(asset.text.includes(args.exact_sentence), asset.name);
+    assert.ok(asset.text.includes('**Reported wording**\n\n' + args.exact_sentence), asset.name);
     assert.equal(structuredContent.checks.find(check => check.asset === asset.name).sentence, true);
   }
   assert.equal(structuredContent.status, 'pass');

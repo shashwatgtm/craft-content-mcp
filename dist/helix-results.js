@@ -1,4 +1,4 @@
-import { McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
+import { ListResourceTemplatesRequestSchema, McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
 import { HELIX_RESULTS_HTML } from "./helix-results-html.js";
 export const names = { account_prioritization: 'Account Prioritization', pmf_scorecard: 'Product Market Fit Scorecard', content_repurposer: 'Content Repurposer' };
 export const URI = 'ui://helix/results/v1.html';
@@ -50,6 +50,9 @@ export function attachHelixResults(server, domain) {
         throw new Error("Register tools before the results view.");
     const listResources = handlers.get("resources/list"), readResource = handlers.get("resources/read");
     server.registerCapabilities({ resources: {} });
+    if (!handlers.has("resources/templates/list")) {
+        server.setRequestHandler(ListResourceTemplatesRequestSchema, async () => ({ resourceTemplates: [] }));
+    }
     handlers.set("tools/list", async (request, extra) => {
         const result = await listTools(request, extra);
         return { ...result, tools: result.tools.map((tool) => Object.prototype.hasOwnProperty.call(names, tool.name) ? { ...tool, _meta: toolMetadata(tool._meta) } : tool) };

@@ -178,8 +178,8 @@ const LABEL_END = new RegExp(`\\(\\s*(${LABEL_WORDS}[^()]*)\\)\\s*[.;]?\\s*$`, '
 // and a bare name or title (no verb) is never an item of its own.
 const QCOMMA = '', QSEMI = '', QNL = '';
 const QUOTED = /(?<=^|[\s:(\[])(?:"[^"\n]{8,}?"|'[^'\n]{8,}?'(?=[\s.,;:!?)]|$)|“[^”]{8,}?”|‘[^’]{8,}?’)/g;
-export function maskQuoted(t: string): string {
-  return t.replace(QUOTED, (m) => m.replace(/,/g, QCOMMA).replace(/;/g, QSEMI).replace(/\n/g, QNL));
+export function maskQuoted(t: string, mask = (m: string) => m.replace(/,/g, QCOMMA).replace(/;/g, QSEMI).replace(/\n/g, QNL)): string {
+  return t.replace(QUOTED, mask);
 }
 export function unmaskQuoted(t: string): string {
   return t.split(QCOMMA).join(',').split(QSEMI).join(';').split(QNL).join('\n');

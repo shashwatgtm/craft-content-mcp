@@ -4,7 +4,7 @@ import { generateNewsletter } from './newsletter-builder.js';
 import { softwareAdvice } from './software-policy.js';
 import { type Node, textField as t, validateChain, isoDate, httpsUrl, paragraphs } from './chain-inputs.js';
 import { LIST_COMMA } from './sector.js';
-import { type ApprovedResult, maskQuoted, splitOutsideParens, unmaskQuoted } from './draft.js';
+import { type ApprovedResult, maskQuoted, splitOutsideParens } from './draft.js';
 
 export const CUSTOMER_RESULT_TOOL = 'customer_result_to_content';
 const ASSETS = ['case study', 'post', 'newsletter section', 'newsletter issue'] as const;
@@ -77,41 +77,61 @@ type Check = { status: 'pass' | 'fail'; sentence: boolean; missing_view: string[
 const metricTokens = (s: string) => s.match(/(?:[$£₹€]|\b(?:INR|USD|GBP|EUR))\s*\d+(?:,\d+)*(?:\.\d+)?(?:\s*(?:lakhs?|crores?|million|billion)\b)?|\b\d+(?:,\d+)*(?:\.\d+)?\s*(?:%|(?:percent|days?|weeks?|months?|years?|hours?|minutes?|seconds?|times|x|FTEs?|tickets?|accounts?|requests?)\b)/gi) ?? [];
 const normalMetric = (s: string) => s.toLowerCase().replace(/\s+/g, '');
 
-const RESULT_VERBS = 'cut|raised|saved|reduced|increased|grew|fell|rose|dropped|declined|lowered|improved|boosted|halved|doubled|added|eliminated|resolved|closed|completed|made|helped|enabled|recorded|reached|achieved|remained|stayed|processed|handled|retained|moved|delivered|lost';
-const RESULT_CHANGE = new RegExp(String.raw`\b(?:${RESULT_VERBS}|up|down|faster|slower|fewer|higher|lower)\b|\bfrom\b[^,]*\bto\b`, 'i');
-const OUTCOME_SEPARATOR = new RegExp(String.raw`${LIST_COMMA.source}|\s+and\s+(?=(?:${RESULT_VERBS})\b)`, 'i');
+const RESULT_VERBS = [
+  '(?:rais|sav|reduc|increas|declin|improv|halv|doubl|eliminat|resolv|clos|complet|enabl|achiev|handl|mov)e[ds]?',
+  '(?:lower|boost|add|shorten|lengthen|help|record|remain|stay|retain|deliver)(?:ed|s)?',
+  'cuts?|makes?|drop(?:ped|s)?|(?:reach|process)(?:ed|es)?',
+  'grew|fell|rose|made|lost|became|felt|found|saw|agreed',
+].join('|');
+const RESULT_CHANGE = new RegExp(String.raw`\b(?:${RESULT_VERBS}|up|down|faster|slower|fewer|higher|lower|easier|harder|clearer|simpler|better|worse|smoother)\b|\bfrom\b[^,]*\bto\b`, 'i');
+const OUTCOME_SEPARATOR = new RegExp(String.raw`${LIST_COMMA.source}|;|\s+(?=(?:and|but|yet)\s)`, 'i');
+const COORDINATOR = /^(?:and|but|yet)\s+/i;
 const CONTINUATION = /^(?:according to|across|after|at|before|because|during|for|from|in|including|over|per|since|through|using|where|which|while|with|without)\b/i;
 const NUMBER_WORDS = 'zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|lakh|crore';
 const NUMBER = new RegExp(String.raw`(?<![\p{L}\p{N}])\p{Nd}+(?![\p{L}\p{N}])|\b(?:${NUMBER_WORDS}|half|twice|halved|doubled|tripled|an? (?:second|minute|hour|day|week|month|year))\b`, 'iu');
 const MONTH = 'January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec';
 const DATE = new RegExp(String.raw`\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(?:${MONTH})\.?(?:\s+\d{1,2}(?:st|nd|rd|th)?)?(?:,?\s+\d{4})?|(?:in|since|during|FY|Q[1-4])\s*\d{4})\b`, 'gi');
-const SAMPLE_COUNT = String.raw`(?:\p{Nd}[\p{Nd},]*|(?:${NUMBER_WORDS})(?:[ -](?:${NUMBER_WORDS}))*)`;
-const SAMPLE_MEMBER = 'accounts?|customers?|users?|participants?|respondents?|companies|teams?|sites?|records?|pilot(?:s| sites)?|cases?';
+const SAMPLE_COUNT = String.raw`(?:\p{Nd}+(?:,\p{Nd}{3})*|(?:${NUMBER_WORDS})(?:[ -](?:${NUMBER_WORDS}))*|an? dozen)`;
+const SAMPLE_MEMBER = 'accounts?|customers?|users?|participants?|respondents?|companies|teams?|sites?|records?|pilot(?:s| sites)?|cases?|invoices?|workflows?';
 const SAMPLE_SIZE = String.raw`sample size(?:\s+(?:of|is|was))?(?:\s*[:=]\s*|\s+)`;
-const SAMPLE = new RegExp(String.raw`\b(?:${SAMPLE_SIZE}${SAMPLE_COUNT}|(?:(?:sample|cohort|pilot|survey) (?:of|with|across|involving)|n\s*=)\s*${SAMPLE_COUNT}|(?:among|across|with|in|for|surveyed)\s+${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\b|${SAMPLE_COUNT}[- ](?:${SAMPLE_MEMBER})\s+(?:sample|cohort|pilot|survey)\b|${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\s+(?:(?:in|from) the (?:pilot|survey|sample|cohort)\s+)?(?=said|reported|agreed|noted)\b|${SAMPLE_COUNT}\s+pilots?\b)`, 'giu');
+const STUDY = 'sample|cohort|pilot|survey|trial|study|test group';
+const STUDY_SCOPE = String.raw`(?:${STUDY})\s+(?:(?:group|population)\s+)?(?:of|with|across|involv(?:ed|es|ing)|includ(?:ed|es|ing)|enroll(?:ed|s)|cover(?:ed|s)|comprised|consisted of|had)`;
+const SAMPLE = new RegExp(String.raw`\b(?:(?:${SAMPLE_SIZE}|${STUDY_SCOPE}\s+|n\s*=\s*)${SAMPLE_COUNT}\b(?:\s+(?:${SAMPLE_MEMBER})\b)?|(?:among|across|with|in|for|surveyed)\s+${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\b|${SAMPLE_COUNT}[- ](?:${SAMPLE_MEMBER})\s+(?:${STUDY})\b|${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\s+(?:(?:in|from) the (?:${STUDY})\s+)?(?=said|reported|agreed|noted|participated|took part)\b|${SAMPLE_COUNT}\s+pilots?\b)`, 'giu');
 const MISSING_NUMBER = 'The result is missing a number.';
+const withoutScope = (text: string) => text.replace(DATE, ' ').replace(SAMPLE, ' ');
+
+function outcomeClauses(claim: string): string[] {
+  const quotes: string[] = [];
+  const masked = maskQuoted(claim, quote => `(\uE003${quotes.push(quote) - 1}\uE003)`);
+  const restore = (text: string) => text.replace(/\(\uE003(\d+)\uE003\)/g, (_, i) => quotes[Number(i)]);
+  const clauses: string[] = [];
+  let start = 0;
+  let end = 0;
+  // Only split when both sides report an outcome. Keep list items, sample
+  // context, parentheticals and quoted evidence attached to their claim.
+  for (const piece of splitOutsideParens(masked, OUTCOME_SEPARATOR)) {
+    const offset = masked.indexOf(piece, end);
+    end = offset + piece.length;
+    const bare = piece.replace(COORDINATOR, '');
+    const next = restore(bare);
+    const previous = clauses.at(-1);
+    const separate = previous && RESULT_CHANGE.test(withoutScope(previous)) && RESULT_CHANGE.test(withoutScope(next)) && !CONTINUATION.test(next);
+    if (previous && !separate) {
+      clauses[clauses.length - 1] = restore(masked.slice(start, end));
+    } else {
+      start = previous ? end - bare.length : offset;
+      clauses.push(previous ? next : restore(piece));
+    }
+  }
+  return clauses.length ? clauses : [claim.trim()];
+}
 
 function approvedEvidence(a: CustomerResultInput): { result: ApprovedResult; gaps: string[] } {
   const sentence = a.exact_sentence;
   const attribution = /\s*\(([^()]*)\)[.!?]?\s*$/.exec(sentence);
   const claim = attribution?.[1].includes(a.source_label) ? sentence.slice(0, attribution.index) : sentence;
-  const clauses: string[] = [];
-  // Commas and coordinated result verbs can open a new outcome.
-  // Keep grouped amounts, parentheticals and quotes together.
-  for (const piece of splitOutsideParens(maskQuoted(claim), OUTCOME_SEPARATOR)) {
-    const clause = unmaskQuoted(piece);
-    const next = clause.replace(/^and\s+/i, '');
-    const previous = clauses.at(-1);
-    const separate = previous && RESULT_CHANGE.test(previous) && RESULT_CHANGE.test(next) && !CONTINUATION.test(next);
-    if (previous && !separate) {
-      clauses[clauses.length - 1] = `${previous}, ${clause}`;
-    } else {
-      clauses.push(previous ? next : clause);
-    }
-  }
-  if (!clauses.length) clauses.push(claim.trim());
-  const hasNumbers = clauses.map(clause => a.measured_result
-    && NUMBER.test(clause.replace(a.source_label, '').replace(DATE, '').replace(SAMPLE, '')));
+  const clauses = outcomeClauses(claim);
+  const hasNumbers = clauses.map(clause => a.measured_result && NUMBER.test(withoutScope(clause.replace(a.source_label, ''))));
   const parts = ['**Reported wording**', sentence];
   let gaps: string[] = [];
   if (clauses.length > 1) {
@@ -152,12 +172,12 @@ export function checkResultAsset(text: string, input: CustomerResultInput, check
   return { status: sentence && !missing_view.length && !derived_numbers.length && !date_issues.length ? 'pass' : 'fail', sentence, missing_view, derived_numbers, date_issues, flags };
 }
 const cell = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ');
-function proofCard(a: CustomerResultInput) {
+function proofCard(a: CustomerResultInput, hasFigure: boolean) {
   const d = a.proof_details ?? {}, gaps: string[] = [];
   const fields: [string, string][] = [
     ['Exact sentence', a.exact_sentence], ['Source', a.source_url], ['Source date', a.source_date], ['Source checked', a.source_checked_date || 'not stated'],
     ['Source kind', a.source_kind === 'second_hand' ? 'Second hand report, not independent verification' : a.source_kind === 'company_reported' ? 'Company reported, not independent verification' : 'Customer record, not independently verified'],
-    ['Measured result', a.measured_result ? 'Reported result, check its definition and scope' : 'No measured result'],
+    ['Measured result', !a.measured_result ? 'No measured result' : hasFigure ? 'Reported result, check its definition and scope' : 'MISSING: supply the outcome figure'],
     ...Object.entries(details).map(([key, schema]): [string, string] => {
       const value = d[key] || 'not stated';
       if (!d[key] || /^(?:not stated|unknown|none stated|i do not know)$/i.test(value.trim())) gaps.push(`Ask the customer: ${schema.description}`);
@@ -192,8 +212,8 @@ export function runCustomerResult(input: unknown) {
   // GTM stack software goes to the booking; other technology gets the plain decline, as on every other tool (13 Nov 2026).
   const advice = softwareAdvice(a);
   if (advice) return { content: [{ type: 'text', text: advice }] };
-  const { fields, gaps } = proofCard(a);
   const { result: evidence, gaps: resultGaps } = approvedEvidence(a);
+  const { fields, gaps } = proofCard(a, evidence.hasFigure);
   gaps.push(...resultGaps);
   const hold: string[] = [];
   if (!a.buyer_view?.trim() || /^(?:none|unknown|none yet|no view|i (?:do not|don.t) know|not (?:given|supplied|stated))\.?$/i.test(a.buyer_view.trim())) hold.push('Write your own view in whole sentences before drafting. The tool cannot supply it.');

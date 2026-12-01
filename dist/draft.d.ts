@@ -22,7 +22,7 @@ export interface ApprovedResult {
     hasFigure: boolean;
     headline?: string;
 }
-export declare function maskQuoted(t: string): string;
+export declare function maskQuoted(t: string, mask?: (m: string) => string): string;
 export declare function unmaskQuoted(t: string): string;
 export declare function isAttributed(x: string): boolean;
 export declare function splitProof(raw: unknown): string[];

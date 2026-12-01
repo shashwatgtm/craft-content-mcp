@@ -32,6 +32,11 @@ for(const c of baseline.cases){
   assert.ok(text.endsWith(NO_REGION_SUFFIX));
   result.content[0].text=text.slice(0,-NO_REGION_SUFFIX.length);
   for(const k of ['structuredContent','_meta'])if(result[k]){const strip=v=>typeof v==='string'?(v.endsWith(NO_REGION_SUFFIX)?v.slice(0,-NO_REGION_SUFFIX.length):v):Array.isArray(v)?v.map(strip):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,strip(x)])):v;result[k]=strip(result[k]);}
+  if (c.tool === 'craft_content_improver' && result._meta?.helixResults) {
+    assert.equal(result._meta.helixResults.text, result.content[0].text);
+    delete result._meta.helixResults;
+    if (Object.keys(result._meta).length === 0) delete result._meta;
+  }
   assert.deepEqual(result,priced(c.tool,c.result));
  });
  if(alpha&&c.tool==='generate_roadmap')continue; // All reviewed inputs are enums. Do not invent a hidden market field.

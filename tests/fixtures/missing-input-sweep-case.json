@@ -1,0 +1,41 @@
+{
+  "product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+  "customer_name": "Sample Alder Cooperative",
+  "challenge": "The revenue operations lead says renewal dates sit in three spreadsheets. In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings. Reduce late exceptions without adding another reviewer.",
+  "solution": "route renewal exceptions to the account owner",
+  "call_to_action": "Review five late exceptions with the revenue operations lead.",
+  "exact_sentence": "The Sample Alder pilot register reports that 12 of 40 reviewed contract renewal exceptions were late in October 2026, versus 20 of 40 in September 2026.",
+  "source_url": "https://example.org/fictional/pilot/1",
+  "source_date": "2026-11-02",
+  "source_checked_date": "2026-11-10",
+  "as_of_date": "2026-11-16",
+  "source_kind": "customer_record",
+  "source_label": "Sample Alder pilot register",
+  "measured_result": true,
+  "buyer_role": "vendor",
+  "relationship": "own_customer",
+  "approval": {
+    "status": "written",
+    "approver": "Pilot sponsor",
+    "date": "2026-11-10",
+    "uses": [
+      "case study",
+      "post",
+      "newsletter section",
+      "newsletter issue"
+    ]
+  },
+  "story_published": false,
+  "buyer_view": "Reduce late exceptions without adding another reviewer.",
+  "proof_details": {
+    "qualifier": "reviewed",
+    "counted": "late renewal exceptions",
+    "definition": "assigned after the one business day handoff deadline",
+    "denominator": "40 reviewed exceptions per month",
+    "period": "September and October 2026",
+    "before": "20 out of 40",
+    "fell_out": "all 40 eligible exceptions in each month were included",
+    "reporter": "Sample Alder pilot sponsor",
+    "review_by": "2027-01-15"
+  }
+}

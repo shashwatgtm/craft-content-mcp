@@ -1,0 +1,151 @@
+[
+  {
+    "tool": "case_study_generator",
+    "args": {
+      "your_product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "your_sector": "saas",
+      "customer_industry": "B2B SaaS",
+      "customer_name": "Sample Alder Cooperative",
+      "business_model": "saas",
+      "challenge": "The revenue operations lead says renewal dates sit in three spreadsheets. In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings. Reduce late exceptions without adding another reviewer.",
+      "solution": "route renewal exceptions to the account owner",
+      "results": "In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings.",
+      "mode": "full",
+      "publication_approval": "approved"
+    },
+    "field": "challenge",
+    "label": "challenge"
+  },
+  {
+    "tool": "newsletter_builder",
+    "args": {
+      "your_product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "your_sector": "saas",
+      "key_points": "In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings.",
+      "topic": "How subscription vendors can route renewal exceptions to the account owner",
+      "cta_goal": "Review five late exceptions with the revenue operations lead.",
+      "publication_approval": "approved",
+      "newsletter_type": "educational"
+    },
+    "field": "cta_goal",
+    "label": "cta goal"
+  },
+  {
+    "tool": "webinar_script",
+    "args": {
+      "your_product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "your_sector": "saas",
+      "target_audience": "subscription vendors with 100 to 499 employees",
+      "business_model": "saas",
+      "topic": "How subscription vendors can route renewal exceptions to the account owner",
+      "publication_approval": "approved",
+      "webinar_type": "workshop",
+      "duration": "30_min",
+      "key_takeaways": "route renewal exceptions to the account owner"
+    },
+    "field": "target_audience",
+    "label": "target audience"
+  },
+  {
+    "tool": "content_repurposer",
+    "args": {
+      "your_sector": "saas",
+      "key_message": "Reduce late exceptions without adding another reviewer.",
+      "source_content": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner. The revenue operations lead says renewal dates sit in three spreadsheets. In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings. Reduce late exceptions without adding another reviewer. Review five late cases in the November operating meeting.",
+      "publication_approval": "approved",
+      "source_type": "research_report",
+      "target_formats": "newsletter and short post"
+    },
+    "field": "source_content",
+    "label": "source content"
+  },
+  {
+    "tool": "thought_leadership_series",
+    "args": {
+      "your_sector": "saas",
+      "target_reader": "revenue operations lead",
+      "proof_points": "In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings.",
+      "topic": "How subscription vendors can route renewal exceptions to the account owner",
+      "your_take": "Reduce late exceptions without adding another reviewer. Start with the exception owner and a sample of five late cases.",
+      "publication_approval": "approved",
+      "article_type": "how_to",
+      "num_articles": 3
+    },
+    "field": "your_take",
+    "label": "your take"
+  },
+  {
+    "tool": "testimonial_capture",
+    "args": {
+      "your_product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "your_sector": "saas",
+      "customer_name": "Sample Alder Cooperative",
+      "customer_company": "Sample Alder Cooperative",
+      "business_model": "saas",
+      "success_story": "In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings.",
+      "publication_approval": "approved",
+      "customer_status": "active",
+      "testimonial_type": "written_quote"
+    },
+    "field": "success_story",
+    "label": "success story"
+  },
+  {
+    "tool": "sales_enablement_content",
+    "args": {
+      "product": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner.",
+      "your_sector": "saas",
+      "target_persona": "revenue operations lead",
+      "business_model": "saas",
+      "value_props": "Reduce late exceptions without adding another reviewer.",
+      "common_objections": "Can the existing team handle exceptions without extra budget?",
+      "proof_points": "In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings.",
+      "price_context": "USD 36,000 per year",
+      "sales_stage": "discovery"
+    },
+    "field": "proof_points",
+    "label": "proof points"
+  },
+  {
+    "tool": "craft_content_improver",
+    "args": {
+      "your_sector": "saas",
+      "content": "Beryl Folio provides a contract renewal tracker for subscription vendors to route renewal exceptions to the account owner. The revenue operations lead says renewal dates sit in three spreadsheets. In October, 12 of 40 reviewed exceptions were late, versus 20 of 40 in September. The pilot tracked exceptions, not cash savings. Reduce late exceptions without adding another reviewer. Review five late cases in the November operating meeting.",
+      "audience": "revenue operations lead",
+      "content_type": "landing_page"
+    },
+    "field": "content",
+    "label": "content"
+  },
+  {
+    "tool": "customer_result_to_content",
+    "args": {
+      "exact_sentence": "Initial results have been positive: 73% of mobile and home troubleshooting cases were resolved without requiring a Customer Care officer (Sierra customer story on Singtel, 4 March 2026, company-reported).",
+      "source_url": "https://sierra.ai/customers/singtel",
+      "source_date": "2026-03-04",
+      "source_kind": "company_reported",
+      "source_label": "company-reported",
+      "measured_result": true,
+      "buyer_role": "outside_writer",
+      "relationship": "public_example",
+      "approval": {
+        "status": "public_page"
+      },
+      "as_of_date": "2026-11-11",
+      "story_published": false,
+      "customer_name": "Singtel",
+      "product": "Sierra",
+      "challenge": "Enable customers to independently resolve simple requests",
+      "solution": "The agent verifies customer details and provides relevant product and service information.",
+      "buyer_view": "I read the whole story to find what resolved means here, and it does not say. It gives no case count, no period for the 73% and no before figure. A customer who gives up also never reaches an officer, so that case needs a rule too. Before you compare vendors on a number like this, ask what counts as resolved, out of which cases, and over what period.",
+      "call_to_action": "Reply with the definition you use",
+      "proof_details": {
+        "qualifier": "Initial results",
+        "counted": "mobile and home troubleshooting cases",
+        "reporter": "Singtel Group on Sierra's site"
+      }
+    },
+    "field": "exact_sentence",
+    "label": "exact sentence"
+  }
+]

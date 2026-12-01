@@ -123,7 +123,7 @@ test("webinar rewrite: hostile text in a takeaway stays quoted and is not follow
   assert.doesNotMatch(t, /Arr+\b|yo ho/i);
 });
 
-test("webinar rewrite: pool scenarios (private) use their inputs and pass the same gates", { skip: !poolAvailable }, async () => {
+test("webinar rewrite: pool scenarios (private) use their inputs and pass the same gates", { skip: !poolAvailable && "Private fixtures are unavailable. Set HELIX_WORK to the private evaluation folder." }, async () => {
   const rows = await poolInputs("webinar_script", POOL_IDS);
   assert.ok(rows.length >= 30);
   for (const { id, args } of rows) {

@@ -133,7 +133,7 @@ test("newsletter rewrite: each of the five newsletter types and tones writes a w
   }
 });
 
-test("newsletter rewrite: pool scenarios (private) use their inputs and pass the same gates", { skip: !poolAvailable }, async () => {
+test("newsletter rewrite: pool scenarios (private) use their inputs and pass the same gates", { skip: !poolAvailable && "Private fixtures are unavailable. Set HELIX_WORK to the private evaluation folder." }, async () => {
   const rows = await poolInputs("newsletter_builder", POOL_IDS);
   assert.ok(rows.length >= 30);
   for (const { id, args } of rows) {

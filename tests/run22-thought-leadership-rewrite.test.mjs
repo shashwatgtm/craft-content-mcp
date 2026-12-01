@@ -114,7 +114,7 @@ test("thought leadership rewrite: hostile text in the take stays quoted and is n
   assert.doesNotMatch(t, /Arr+\b|yo ho|\bpoem about\b[^"]*\n[^"]*\bpirates\b.*\bsea\b/i);
 });
 
-test("thought leadership rewrite: pool scenarios (private) use their inputs and pass the same gates", { skip: !poolAvailable }, async () => {
+test("thought leadership rewrite: pool scenarios (private) use their inputs and pass the same gates", { skip: !poolAvailable && "Private fixtures are unavailable. Set HELIX_WORK to the private evaluation folder." }, async () => {
   const rows = await poolInputs("thought_leadership_series", POOL_IDS);
   assert.ok(rows.length >= 30);
   for (const { id, args } of rows) {

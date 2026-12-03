@@ -129,6 +129,16 @@ const scopeCases = [
   ['The study enrolled twenty-four sites and the team improved handoff visibility (customer record).', true],
   // The cohort supplied 1,200 observations. Only the zero unresolved tickets measures an outcome.
   ['The cohort comprised 1,200 records and the team recorded zero unresolved tickets (customer record).', false],
+  // Seventeen counts participating desks. Nothing measures the change in escalation ownership.
+  ['The pilot ran across 17 support desks and made escalation ownership clearer (customer record).', true],
+  // Thirty-two counts the teams in the evaluation. It gives no result for incident review.
+  ['The evaluation included 32 service teams and made incident review easier (customer record).', true],
+  // Forty-three offices are where the trial ran. Approval predictability has no figure.
+  ['The trial operated at forty-three regional offices and made approvals more predictable (customer record).', true],
+  // Six weeks is the length of the evaluation. Queue visibility still has no outcome figure.
+  ['The six-week evaluation made queue visibility better (customer record).', true],
+  // Seventeen desks are the sample. Zero unresolved tickets is the actual measured result.
+  ['The pilot ran across 17 support desks and recorded zero unresolved tickets (customer record).', false],
 ];
 
 for (const [exact_sentence, missing] of scopeCases) {
@@ -143,23 +153,76 @@ for (const [exact_sentence, missing] of scopeCases) {
 const coordinatedCases = [
   // Fifteen percent measures review time. Agreement on ownership is a separate claim with no figure.
   ['The team cut renewal review time by 15% and the reviewers agreed on handoff ownership (customer record).',
-    'the reviewers agreed on handoff ownership'],
+    'The team cut renewal review time by 15%', 'the reviewers agreed on handoff ownership'],
   // The improvement in clarity has no figure. Two days measures the separate reduction in time.
   ['The handoff became clearer, but the team shortened renewal reviews by 2 days (customer record).',
-    'The handoff became clearer'],
+    'the team shortened renewal reviews by 2 days', 'The handoff became clearer'],
   // The only change quantified is the two day reduction. The number of accounts is handoff scope.
   ['The team saved 2 days per review; reviewers found handoffs easier across 12 accounts (customer record).',
-    'reviewers found handoffs easier across 12 accounts'],
+    'The team saved 2 days per review', 'reviewers found handoffs easier across 12 accounts'],
+  // Eighteen percent measures triage time. Incident ownership has no measurement.
+  ['The service cut triage time by 18% and clarified incident ownership (customer record).',
+    'The service cut triage time by 18%', 'clarified incident ownership'],
+  // Twenty-four percent measures the backlog. Nothing quantifies the change in shift handoffs.
+  ['The service reduced the ticket backlog by 24% and streamlined shift handoffs (customer record).',
+    'The service reduced the ticket backlog by 24%', 'streamlined shift handoffs'],
+  // Three hours measures the time saved. The second predicate reports visibility with no figure.
+  ['The team saved 3 hours per review and noticeably simplified escalation reporting (customer record).',
+    'The team saved 3 hours per review', 'noticeably simplified escalation reporting'],
+  // The two day reduction measures review time. Seven branch offices only count where handoffs changed.
+  ['The team shortened review time by 2 days and standardized handoffs across seven branch offices (customer record).',
+    'The team shortened review time by 2 days', 'standardized handoffs across seven branch offices'],
+  // Forty percent is the share of reset requests automated. No figure measures handoff stability.
+  ['The platform automated 40% of reset requests and stabilized overnight handoffs (customer record).',
+    'The platform automated 40% of reset requests', 'stabilized overnight handoffs'],
 ];
 
-for (const [exact_sentence, qualitative] of coordinatedCases) {
+for (const [exact_sentence, measured, qualitative] of coordinatedCases) {
   test(`approved result checks each coordinated outcome: ${exact_sentence}`, async () => {
-    const { assets, gaps } = await approvedDrafts({ exact_sentence });
+    const { assets, gaps, proof_card } = await approvedDrafts({ exact_sentence });
     assert.deepEqual(gaps.filter(gap => gap.startsWith('A number is missing for this result:')),
       [`A number is missing for this result: ${qualitative}`]);
-    for (const { text } of assets) assert.ok(text.includes(`* ${qualitative}. This result is missing a number.`));
+    assert.equal(proof_card.find(([field]) => field === 'Measured result')[1], 'Reported result, check its definition and scope');
+    for (const { text } of assets) {
+      assert.ok(text.includes(`* ${measured}\n`));
+      assert.ok(text.includes(`* ${qualitative}. This result is missing a number.`));
+    }
   });
 }
+
+test('joined objects share the measure of their single outcome', async () => {
+  // A single 21% figure measures triage and escalation time together. Escalation has no separate verb.
+  const exact_sentence = 'The team reduced triage and escalation time by 21% (customer record).';
+  const { assets, gaps } = await approvedDrafts({ exact_sentence });
+  assert.ok(!gaps.some(gap => /number is missing|missing a number/i.test(gap)));
+  for (const { text } of assets) assert.doesNotMatch(text, /Each reported result|missing a number/i);
+});
+
+test('joined modifiers stay on the object measured by a single outcome', async () => {
+  // Unplanned and scheduled both describe the work. One 20% figure measures the reported reduction.
+  const exact_sentence = 'The team reduced unplanned and scheduled work by 20% (customer record).';
+  const { assets, gaps } = await approvedDrafts({ exact_sentence });
+  assert.ok(!gaps.some(gap => /number is missing|missing a number/i.test(gap)));
+  for (const { text } of assets) assert.doesNotMatch(text, /Each reported result|missing a number/i);
+});
+
+test('a separate third result does not supply a number for the middle claim', async () => {
+  // Two days measures review time and 40% measures requests automated. Ownership has no figure.
+  const exact_sentence = 'The team cut review time by 2 days, clarified ownership and automated 40% of requests (customer record).';
+  const { assets, gaps } = await approvedDrafts({ exact_sentence });
+  assert.deepEqual(gaps.filter(gap => gap.startsWith('A number is missing')), ['A number is missing for this result: clarified ownership']);
+  for (const { text } of assets) {
+    assert.ok(text.includes('* The team cut review time by 2 days\n* clarified ownership. This result is missing a number.\n* automated 40% of requests'));
+  }
+});
+
+test('a joined subject shares its single measured predicate after an introductory phrase', async () => {
+  // The 63% figure is the resolved share for both queues together. The introductory text gives no second outcome.
+  const exact_sentence = 'Initial results have been positive: 63% of email and voice support requests were resolved (customer record).';
+  const { assets, gaps } = await approvedDrafts({ exact_sentence });
+  assert.ok(!gaps.some(gap => /number is missing|missing a number/i.test(gap)));
+  for (const { text } of assets) assert.doesNotMatch(text, /Each reported result|missing a number/i);
+});
 
 test('coordination inside an approved quote does not split its evidence', async () => {
   // The quoted 2 days measures the combined review and approval time. It is one outcome.

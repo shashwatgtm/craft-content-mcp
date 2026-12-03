@@ -9,7 +9,7 @@ import { cleanSectorLine, looksClause, readPoints, groupPhrases, sentenceOf, ren
 const lower = (s) => lowerFirstSafe(s);
 const VERB_START = /^(?:book|see|register|read|download|request|start|join|reply|share|try|get|talk|schedule|subscribe|sign|watch|explore|learn|contact|call|visit|take|view|ask|send|forward|review|apply|buy|order|claim|speak|meet|discover|compare|check|find|build|create|set|add|use|come|hear|listen|plan|count|record|measure|inspect|audit|name|identify)\b/i;
 const LABEL_CLAUSE = /\b(?:is|are|was|were|run|runs|combine|combines|means|rely|relies|chain|chains|sits|happens|hand|hands|can|will|must|should|have|has|do|does|break|breaks|fragments|drift|drifts)\b/i;
-export function generateNewsletter(args) {
+export function generateNewsletter(args, approvedResult) {
     const topic = fixNumbers(args.topic.trim());
     const segment = args.audience_segment || 'general';
     const type = args.newsletter_type || 'educational';
@@ -273,7 +273,7 @@ ${cleanSectorLine(ctx.line)}`;
 
 ${openLines.join('\n\n')}
 
-${sections.map((s, i) => `### ${i + 1}. ${s.heading}\n\n${s.body}`).join('\n\n')}
+${sections.map((s, i) => `### ${i + 1}. ${s.heading}\n\n${s.body}`).join('\n\n')}${approvedResult ? `\n\n### What the customer reported\n\n${approvedResult}` : ''}
 
 ---
 
@@ -301,7 +301,7 @@ ${sectorBlock}
 
 ${table}
 ${missing.length ? `\n${sharpenLine(missing)}\n` : ''}`;
-    return out.replace(/\n{3,}/g, '\n\n');
+    return approvedResult ? out : out.replace(/\n{3,}/g, '\n\n');
 }
 // The problem as the issue opens: a run of clauses is said as sentences of their own; a run of phrases is said as a list of problems.
 function openingSentences(opening, who) {

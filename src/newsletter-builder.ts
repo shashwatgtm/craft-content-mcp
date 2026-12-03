@@ -22,7 +22,7 @@ export function generateNewsletter(args: {
   tone?: string;
   previous_topics?: string;
   your_product?: string;
-}): string {
+}, approvedResult?: string): string {
   const topic = fixNumbers(args.topic.trim());
   const segment = args.audience_segment || 'general';
   const type = args.newsletter_type || 'educational';
@@ -248,7 +248,7 @@ ${cleanSectorLine(ctx.line)}`;
 
 ${openLines.join('\n\n')}
 
-${sections.map((s, i) => `### ${i + 1}. ${s.heading}\n\n${s.body}`).join('\n\n')}
+${sections.map((s, i) => `### ${i + 1}. ${s.heading}\n\n${s.body}`).join('\n\n')}${approvedResult ? `\n\n### What the customer reported\n\n${approvedResult}` : ''}
 
 ---
 
@@ -276,7 +276,7 @@ ${sectorBlock}
 
 ${table}
 ${missing.length ? `\n${sharpenLine(missing)}\n` : ''}`;
-  return out.replace(/\n{3,}/g, '\n\n');
+  return approvedResult ? out : out.replace(/\n{3,}/g, '\n\n');
 }
 
 // The problem as the issue opens: a run of clauses is said as sentences of their own; a run of phrases is said as a list of problems.

@@ -1,3 +1,4 @@
+import { missingInput, requiredInputMessages } from './missing-input.js';
 import { generateCaseStudy } from './case-study-generator.js';
 import { generateContentRepurposer } from './content-repurposer.js';
 import { generateNewsletter } from './newsletter-builder.js';
@@ -216,16 +217,9 @@ function formatPiece(kit, heading) {
     return kit.slice(start + heading.length + 5).split(/\n### |\n## Source Notes/)[0].trim().replace(/^---\s*|\s*---$/g, '').trim();
 }
 export function runCustomerResult(input) {
-    if (input && typeof input === 'object' && !Array.isArray(input)) {
-        const a = input;
-        const schema = customerResultDefinition.inputSchema;
-        const blank = schema.required.filter(k => {
-            const property = schema.properties[k];
-            return property.type === 'string' && !property.enum && (a[k] == null || typeof a[k] === 'string' && !a[k].trim());
-        });
-        if (blank.length)
-            return { content: [{ type: 'text', text: `Missing required input for Turn this customer result into content: ${blank.map(k => k.replace(/_/g, ' ')).join(', ')}. Supply these facts in the conversation.` }], isError: true };
-    }
+    const missing = requiredInputMessages(input, customerResultDefinition.inputSchema);
+    if (missing.length)
+        return { content: [{ type: 'text', text: missing.join('\n\n') }], isError: true };
     const errors = validateChain(input, customerResultDefinition.inputSchema);
     if (errors.length)
         return { content: [{ type: 'text', text: errors.join('\n') }], isError: true };
@@ -241,7 +235,7 @@ export function runCustomerResult(input) {
     gaps.push(...resultGaps);
     const hold = [];
     if (!a.buyer_view?.trim() || /^(?:none|unknown|none yet|no view|i (?:do not|don.t) know|not (?:given|supplied|stated))\.?$/i.test(a.buyer_view.trim()))
-        hold.push('Write your own view in whole sentences before drafting. The tool cannot supply it.');
+        hold.push(missingInput('buyer_view', 'your own view in whole sentences before drafting'));
     if (!a.exact_sentence.includes(a.source_label))
         hold.push('Keep the source label inside the exact sentence.');
     const qualifier = a.proof_details?.qualifier;
@@ -272,11 +266,13 @@ export function runCustomerResult(input) {
     else if (a.approval.status !== 'public_page')
         hold.push('Confirm the public page you are quoting or record written approval.');
     if (a.story_published && !a.published_story)
-        hold.push('Paste the published story. It will be used as the source, without rebuilding it.');
-    if (!a.story_published && (!a.challenge || !a.solution))
-        hold.push('Supply the approved challenge and solution before drafting an unpublished story.');
+        hold.push(missingInput('published_story', 'the published story to use as the source'));
+    if (!a.story_published && !a.challenge)
+        hold.push(missingInput('challenge', 'the approved customer challenge'));
+    if (!a.story_published && !a.solution)
+        hold.push(missingInput('solution', 'the approved change the customer made'));
     const cardText = fields.map(([k, v]) => `| ${k} | ${cell(v)} |`).join('\n');
-    const header = `# Turn this customer result into content\n\n## Answer card\n\n${hold.length ? 'Drafts held. Complete the proof card first.' : 'First drafts. The check below tests the sentence lock, not the meaning.'}\n\n## Check this first\n\n| Proof card field | Your evidence |\n|---|---|\n${cardText}\n\n${[...hold, ...gaps].map(g => `- ${g}`).join('\n')}\n`;
+    const header = `# Turn this customer result into content\n\n## Answer card\n\n${hold.length ? 'Drafts held. Complete the proof card first.' : 'First drafts. The check below tests the sentence lock, not the meaning.'}\n\n## Check this first\n\n| Proof card field | Your evidence |\n|---|---|\n${cardText}\n\n${[...hold, ...gaps].map(g => g.startsWith('MISSING:') ? `\n${g}\n` : `- ${g}`).join('\n')}\n`;
     if (hold.length)
         return { content: [{ type: 'text', text: header }], structuredContent: { tool: CUSTOMER_RESULT_TOOL, status: 'held', proof_card: fields, gaps: [...hold, ...gaps], assets: [], checks: [], steps: [], actions: [] } };
     const study = a.story_published ? a.published_story : generateCaseStudy({

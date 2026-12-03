@@ -6,6 +6,7 @@ import { softwareAdvice } from './software-policy.js';
 import { type Node, textField as t, validateChain, isoDate, httpsUrl, paragraphs } from './chain-inputs.js';
 import { LIST_COMMA } from './sector.js';
 import { type ApprovedResult, maskQuoted, splitOutsideParens } from './draft.js';
+import { looksClause } from './rw-content.js';
 
 export const CUSTOMER_RESULT_TOOL = 'customer_result_to_content';
 const ASSETS = ['case study', 'post', 'newsletter section', 'newsletter issue'] as const;
@@ -85,6 +86,11 @@ const RESULT_VERBS = [
   'grew|fell|rose|made|lost|became|felt|found|saw|agreed',
 ].join('|');
 const RESULT_CHANGE = new RegExp(String.raw`\b(?:${RESULT_VERBS}|up|down|faster|slower|fewer|higher|lower|easier|harder|clearer|simpler|better|worse|smoother)\b|\bfrom\b[^,]*\bto\b`, 'i');
+const PAST_PREDICATE = String.raw`(?:[a-z]+ly\s+)*[a-z]{2,}ed\s+\S`;
+const SHARED_SUBJECT_PAST = new RegExp(`^${PAST_PREDICATE}`, 'i');
+const SUBJECT_WORD = String.raw`(?!(?:of|for|in|on|at|with|from)\b)[a-z-]+\s+`;
+const EXPLICIT_SUBJECT_PAST = new RegExp(String.raw`^(?:(?:we|they|it|he|she)\s+|(?:the|this|our|their|its|an?)\s+(?:${SUBJECT_WORD}){1,4})${PAST_PREDICATE}`, 'i');
+const SUBJECT_START = /^(?:we|they|it|he|she|the|this|our|their|its|an?)\b/i;
 const OUTCOME_SEPARATOR = new RegExp(String.raw`${LIST_COMMA.source}|;|\s+(?=(?:and|but|yet)\s)`, 'i');
 const COORDINATOR = /^(?:and|but|yet)\s+/i;
 const CONTINUATION = /^(?:according to|across|after|at|before|because|during|for|from|in|including|over|per|since|through|using|where|which|while|with|without)\b/i;
@@ -93,13 +99,25 @@ const NUMBER = new RegExp(String.raw`(?<![\p{L}\p{N}])\p{Nd}+(?![\p{L}\p{N}])|\b
 const MONTH = 'January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec';
 const DATE = new RegExp(String.raw`\b(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|(?:\d{1,2}(?:st|nd|rd|th)?\s+)?(?:${MONTH})\.?(?:\s+\d{1,2}(?:st|nd|rd|th)?)?(?:,?\s+\d{4})?|(?:in|since|during|FY|Q[1-4])\s*\d{4})\b`, 'gi');
 const SAMPLE_COUNT = String.raw`(?:\p{Nd}+(?:,\p{Nd}{3})*|(?:${NUMBER_WORDS})(?:[ -](?:${NUMBER_WORDS}))*|an? dozen)`;
-const SAMPLE_MEMBER = 'accounts?|customers?|users?|participants?|respondents?|companies|teams?|sites?|records?|pilot(?:s| sites)?|cases?|invoices?|workflows?';
+const SAMPLE_MEMBER = String.raw`(?:(?!(?:and|but|yet|in|for|across|with)\b)[\p{L}-]+\s+){0,3}(?:accounts?|customers?|users?|participants?|respondents?|companies|teams?|sites?|desks?|offices?|locations?|departments?|records?|pilots?|cases?|invoices?|workflows?)`;
 const SAMPLE_SIZE = String.raw`sample size(?:\s+(?:of|is|was))?(?:\s*[:=]\s*|\s+)`;
-const STUDY = 'sample|cohort|pilot|survey|trial|study|test group';
-const STUDY_SCOPE = String.raw`(?:${STUDY})\s+(?:(?:group|population)\s+)?(?:of|with|across|involv(?:ed|es|ing)|includ(?:ed|es|ing)|enroll(?:ed|s)|cover(?:ed|s)|comprised|consisted of|had)`;
-const SAMPLE = new RegExp(String.raw`\b(?:(?:${SAMPLE_SIZE}|${STUDY_SCOPE}\s+|n\s*=\s*)${SAMPLE_COUNT}\b(?:\s+(?:${SAMPLE_MEMBER})\b)?|(?:among|across|with|in|for|surveyed)\s+${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\b|${SAMPLE_COUNT}[- ](?:${SAMPLE_MEMBER})\s+(?:${STUDY})\b|${SAMPLE_COUNT}\s+(?:${SAMPLE_MEMBER})\s+(?:(?:in|from) the (?:${STUDY})\s+)?(?=said|reported|agreed|noted|participated|took part)\b|${SAMPLE_COUNT}\s+pilots?\b)`, 'giu');
+const STUDY = 'sample|cohort|pilot|survey|trial|study|evaluation|assessment|experiment|test group';
+const STUDY_SCOPE = String.raw`(?:${STUDY})\s+(?:(?:group|population)\s+)?(?:of|with|across|involv(?:ed|es|ing)|includ(?:ed|es|ing)|enroll(?:ed|s)|cover(?:ed|s)|comprised|consisted of|had|(?:ran|runs|operated|operates|took place)\s+(?:across|at|in|with)|spans|spanned)`;
+const COUNT = String.raw`${SAMPLE_COUNT}\b(?![.,]\p{Nd}|\s*(?:%|percent\b))`;
+const SAMPLE = new RegExp([
+  String.raw`\b(?:${SAMPLE_SIZE}|${STUDY_SCOPE}\s+|n\s*=\s*)${COUNT}(?:\s+${SAMPLE_MEMBER}\b)?`,
+  String.raw`\b(?:among|across|at|with|in|for|surveyed)\s+(?:(?:the|all)\s+)?${COUNT}\s+${SAMPLE_MEMBER}\b`,
+  String.raw`\b${COUNT}[- ](?:${SAMPLE_MEMBER}|hours?|days?|weeks?|months?|years?)\s+(?:${STUDY})\b`,
+  String.raw`\b${COUNT}\s+${SAMPLE_MEMBER}\s+(?:(?:in|from) the (?:${STUDY})\s+)?(?=said|reported|agreed|noted|participated|took part)\b`,
+  String.raw`\b${COUNT}\s+pilots?\b`,
+].join('|'), 'giu');
 const MISSING_NUMBER = 'The result is missing a number.';
-const withoutScope = (text: string) => text.replace(DATE, ' ').replace(SAMPLE, ' ');
+const withoutScope = (text: string) => text.replace(DATE, ' ').replace(SAMPLE, ' ').trim();
+
+function reportsOutcome(text: string, sharedSubject = false): boolean {
+  return RESULT_CHANGE.test(text) || EXPLICIT_SUBJECT_PAST.test(text)
+    || (sharedSubject && SHARED_SUBJECT_PAST.test(text));
+}
 
 function outcomeClauses(claim: string): string[] {
   const quotes: string[] = [];
@@ -116,7 +134,14 @@ function outcomeClauses(claim: string): string[] {
     const bare = piece.replace(COORDINATOR, '');
     const next = restore(bare);
     const previous = clauses.at(-1);
-    const separate = previous && RESULT_CHANGE.test(withoutScope(previous)) && RESULT_CHANGE.test(withoutScope(next)) && !CONTINUATION.test(next);
+    const priorClaim = withoutScope(previous ?? '');
+    const nextClaim = withoutScope(next);
+    const inOutcomeList = clauses.length > 1;
+    // A quantified predicate or an established list can supply the subject for another predicate.
+    // Outside those contexts, a bare participle can be a modifier in a joined object.
+    const sharedSubject = inOutcomeList || NUMBER.test(priorClaim);
+    const separate = !CONTINUATION.test(next) && reportsOutcome(priorClaim, inOutcomeList)
+      && (reportsOutcome(nextClaim, sharedSubject) || (SUBJECT_START.test(nextClaim) && looksClause(nextClaim)));
     if (previous && !separate) {
       clauses[clauses.length - 1] = restore(masked.slice(start, end));
     } else {

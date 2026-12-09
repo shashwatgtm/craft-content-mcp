@@ -17,9 +17,18 @@
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" rel="nofollow noopener">$1</a>');
     return s;
   }
+  // T27 (9 Dec 2026): the answer sits under the report title (h3), so its headings start at h4. The tag level follows an
+  // outline stack, so a jump in the answer (# then ###) never skips a level on the page; the class still follows the
+  // answer's own depth, so the look is unchanged.
   function markdown(md) {
     var lines = String(md).replace(/\r\n/g, "\n").split("\n");
-    var out = [], i = 0, list = null;
+    var out = [], i = 0, list = null, outline = [];
+    function headingLevel(depth) {
+      while (outline.length && outline[outline.length - 1].depth >= depth) outline.pop();
+      var lv = Math.min((outline.length ? outline[outline.length - 1].lv : 3) + 1, 6);
+      outline.push({ depth: depth, lv: lv });
+      return lv;
+    }
     function closeList() { if (list) { out.push("</" + list + ">"); list = null; } }
     while (i < lines.length) {
       var line = lines[i];
@@ -44,7 +53,7 @@
         continue;
       }
       var h = line.match(/^(#{1,6})\s+(.*)$/);
-      if (h) { closeList(); var lv = Math.min(h[1].length + 3, 6), cls = ["hxr-h2", "hxr-h3", "hxr-h4"][Math.min(h[1].length, 3) - 1]; out.push("<h" + lv + ' class="' + cls + '">' + inline(h[2]) + "</h" + lv + ">"); i++; continue; }
+      if (h) { closeList(); var lv = headingLevel(h[1].length), cls = ["hxr-h2", "hxr-h3", "hxr-h4"][Math.min(h[1].length, 3) - 1]; out.push("<h" + lv + ' class="' + cls + '">' + inline(h[2]) + "</h" + lv + ">"); i++; continue; }
       if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { closeList(); out.push("<hr>"); i++; continue; }
       var ul = line.match(/^\s*[-*+]\s+(.*)$/), ol = line.match(/^\s*(\d+)[.)]\s+(.*)$/);
       if (ul || ol) {

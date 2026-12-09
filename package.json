@@ -14,7 +14,8 @@
     "dev": "tsc -w",
     "prepublishOnly": "npm run build",
     "test": "node --test",
-    "check:current-dist": "node scripts/check-current-dist.mjs"
+    "check:current-dist": "node scripts/check-current-dist.mjs",
+    "check:headings": "node --test tests/heading-order.test.mjs"
   },
   "keywords": [
     "mcp",

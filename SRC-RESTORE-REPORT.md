@@ -64,3 +64,5 @@ The suite still exits with 9 failures. The same 9 failed on the untouched base. 
 4. The private fixture check in `scripts/test-in-field.mjs` requires 7 files outside the repository. None were available. The same missing inputs caused the suite to skip 3 private scenarios automatically in all runs.
 
 Changing the first 8 results would change live responses or require revising the existing checks. The last check needs the private fixtures. No pull request, merge or deployment was made.
+
+The branch push also reported 1 moderate dependency alert on the default branch. I left dependencies unchanged.

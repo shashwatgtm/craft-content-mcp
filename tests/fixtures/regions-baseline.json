@@ -913,7 +913,7 @@
     "content": [
       {
         "type": "text",
-        "text": "Missing required input for Case Study Generator: customer name, your product. Provide them and call the tool again."
+        "text": "MISSING: customer name\nSupply the customer name.\n\nMISSING: your product\nSupply your product."
       }
     ],
     "isError": true

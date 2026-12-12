@@ -1,0 +1,18 @@
+{
+  "definitions": "faaf5f0263ebbcae6a6041ec7200e67af5551f3307d2b01abd370fb458dc06f0",
+  "serverInfo": {
+    "name": "craft-content-mcp",
+    "version": "2.2.25"
+  },
+  "answers": {
+    "case_study_generator": "496096b350ef48c5616f4228a53961983a3d692c87c54cb927858ade12a43c1a",
+    "newsletter_builder": "fa4184edb52ab1499080a8fd0ae3dd7142aa72f3b4d561d9aa347ded01f9bd7a",
+    "webinar_script": "6c1dd7e1f0599d913d4f567f646c833acf0eb92bb30330f4a88fb595e36166c6",
+    "content_repurposer": "660615ce700c9b5cfbf879ad95c91baa2455bc1711bbf10e2b71caff399a9180",
+    "thought_leadership_series": "af0e30446849fadec760182dac3d0d8756415ad705fc92047c860b7abba6245d",
+    "testimonial_capture": "3a07bed78d59fc90b74dd0e7bb40f45ab9ce3c80d4c0053c73c376fa6425dd5d",
+    "sales_enablement_content": "cbee0baf12c06404043949d7d7707173847d8c994617dc0b8558411ae26438be",
+    "craft_content_improver": "8bad777f85c36a877447e6eaad4f00237c5d69279f884d122d5054518d44884f",
+    "customer_result_to_content": "b343f7f09690c18a19dc169e9aaae718d22d69f15cc643382534aed84cc700fc"
+  }
+}

@@ -89,6 +89,12 @@ type Check = {
     date_issues: string[];
     flags: string[];
 };
+export type ApprovedResult = {
+    sentence: string;
+    hasFigure: boolean;
+    headline?: string;
+    text: string;
+};
 export declare function weekdayIssues(text: string): string[];
 export declare function checkResultAsset(text: string, input: CustomerResultInput, checkView?: boolean): Check;
 export declare function relockIssue(issue: string, exact: string): string;

@@ -1,3 +1,5 @@
+import { missingInput } from './missing-input.js';
+import type { ApprovedResult } from './customer-result-content.js';
 import { isPlaceholder } from './input-evidence.js';
 import { frictionReading, readSignal, illustrativeProof } from './text-signals.js';
 import { quotedPassages } from './text-signals.js';
@@ -63,7 +65,7 @@ export function generateCaseStudy(args: {
   business_model?: string;
   /** Internal only (customer_result_to_content): the results are one locked sentence. Not part of any tool schema. */
   locked_result?: boolean;
-}): string {
+}, approvedResult?: ApprovedResult): string {
   if (isPlaceholder(args.customer_quote)) return 'Missing input: customer quote. Supply the customer approved quote before using it in the case study.';
   const customerName = args.customer_name;
   // Run 12 (R12-20, B5): an industry the user did not give is printed as "[not supplied]", never guessed.
@@ -74,15 +76,17 @@ export function generateCaseStudy(args: {
   const ctx = readContext(args.business_model, { seller: [product, args.solution], context: [args.challenge, args.results, args.interview_notes], buyer: [args.customer_industry, args.customer_name] }, args.your_sector);
 
   // Run 15 (R15-11, D35): mode "full", no interview notes, and a fact left out: the discovery interview kit,
-  // with a first line that names what is missing. A part that is only spaces counts as missing.
+  // with a prompt for each missing fact. A part that is only spaces counts as missing.
   if (mode === 'full' && !args.interview_notes) {
-    const missing: string[] = [];
-    if (!args.challenge?.trim()) missing.push('the challenge');
-    if (!args.solution?.trim()) missing.push('the solution');
-    if (!args.results?.trim()) missing.push('the results');
-    if (missing.length > 0) {
-      const names = missing.length === 1 ? missing[0] : missing.slice(0, -1).join(', ') + ' and ' + missing[missing.length - 1];
-      return `Full mode needs the challenge, the solution and the results. Missing: ${names}. Use the interview questions below to collect them.` + '\n\n' +
+    const evidence = {
+      challenge: 'the problem the customer faced',
+      solution: 'the change the customer made',
+      results: 'the observed outcomes and their evidence',
+    };
+    const gaps = (Object.keys(evidence) as (keyof typeof evidence)[]).filter(field => !args[field]?.trim());
+    if (gaps.length) {
+      return 'Full mode needs the challenge, the solution and the results. Use the interview questions below to collect them.' + '\n\n' +
+        gaps.map(field => missingInput(field, evidence[field])).join('\n\n') + '\n\n' +
         generateDiscoveryKit(customerName, industry, product, args.results?.trim() ? args.results : undefined, ctx);
     }
   }
@@ -108,7 +112,8 @@ export function generateCaseStudy(args: {
     args.customer_quote,
     product,
     ctx,
-    args.interview_notes || args.locked_result ? { notes: args.interview_notes || '', locked: !!args.locked_result } : undefined
+    args.interview_notes || args.locked_result ? { notes: args.interview_notes || '', locked: !!args.locked_result } : undefined,
+    approvedResult
   );
 }
 
@@ -368,7 +373,8 @@ function generateFullCaseStudy(
   quote: string | undefined,
   product: string,
   ctx: Ctx,
-  extra?: { notes: string; locked?: boolean }
+  extra?: { notes: string; locked?: boolean },
+  approvedResult?: ApprovedResult
 ): string {
   const v = ctx.v;
   const w = startWords(ctx.model);
@@ -386,7 +392,7 @@ The supplied result does not support a success story. Keep this as an internal a
 
 ### Supplied result
 
-${bullets(items)}
+${approvedResult?.text ?? bullets(items)}
 
 ${quote ? `### Supplied quote, held from publication
 
@@ -402,12 +408,12 @@ ${q(quote)}
   const missing = grp(['missing', 'unclear']);
   // the lead result: a result with a figure, else a customer quote, else a story title that states an outcome
   const lead = outcomes.find((i) => i.figure) || quotes.find((i) => i.figure) || titles.find((i) => i.figure) || outcomes[0] || quotes[0] || titles[0];
-  const hasCustomerOutcome = !!lead;
+  const hasCustomerOutcome = !!(approvedResult || lead);
   // Run 42B round S: whether the results carry a figure is read from the customer's own results and quotes (a figure written in words,
   // "from a week to a day", counts), never from a company-wide count or an award year, so the notes do not contradict The Results.
   const WORD_FIGURE = /\bfrom (?:one|two|three|four|five|six|seven|eight|nine|ten) to (?:one|two|three|four|five|six|seven|eight|nine|ten) (?:seconds?|minutes?|hours?|days?|weeks?|months?|percent|accounts?|cases?)\b|\bfrom (?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|several)\s+\w+\s+to (?:a|an|one|two|three|four|five|six|seven|eight|nine|ten|minutes|hours|days|seconds)\b|\b(?:half|double|twice|tripled|doubled|halved)\b/i;
   const customerItems = [...outcomes, ...quotes, ...titles];
-  const figureState: 'figure' | 'none' | 'no-customer' = !items.length ? (/\d/.test(results) || WORD_FIGURE.test(results) ? 'figure' : 'none') : !customerItems.length ? 'no-customer' : customerItems.some((i) => i.figure || /\d/.test(i.text) || WORD_FIGURE.test(i.text)) ? 'figure' : 'none';
+  const figureState: 'figure' | 'none' | 'no-customer' = approvedResult ? (approvedResult.hasFigure ? 'figure' : 'none') : !items.length ? (/\d/.test(results) || WORD_FIGURE.test(results) ? 'figure' : 'none') : !customerItems.length ? 'no-customer' : customerItems.some((i) => i.figure || /\d/.test(i.text) || WORD_FIGURE.test(i.text)) ? 'figure' : 'none';
   const challengeText = challenge && challenge !== 'not supplied' ? fixNumbers(challenge.trim()) : '';
   const solutionText = solution && solution !== 'not supplied' ? fixNumbers(solution.trim()) : '';
   const industryText = industry || '';
@@ -425,7 +431,7 @@ ${q(quote)}
   const built = [
     `challenge: ${challengeText ? 'given' : 'not found'}`,
     `solution: ${solutionText ? 'given' : 'not found'}`,
-    `results: ${items.length ? `${items.length} ${plural(items.length, 'item')}${items.length > 1 ? ` (${[outcomes.length && `${outcomes.length} ${plural(outcomes.length, 'outcome')}`, quotes.length && `${quotes.length} ${plural(quotes.length, 'quote')}`, titles.length && `${titles.length} story ${plural(titles.length, 'title')}`, claims.length && `${claims.length} company-wide ${plural(claims.length, 'claim')}`, recognition.length && `${recognition.length} ${plural(recognition.length, 'recognition item')}`, missing.length && `${missing.length} evidence ${plural(missing.length, 'limit')}`].filter(Boolean).join(', ')})` : ''}` : 'not found'}`,
+    `results: ${approvedResult ? 'given' : items.length ? `${items.length} ${plural(items.length, 'item')}${items.length > 1 ? ` (${[outcomes.length && `${outcomes.length} ${plural(outcomes.length, 'outcome')}`, quotes.length && `${quotes.length} ${plural(quotes.length, 'quote')}`, titles.length && `${titles.length} story ${plural(titles.length, 'title')}`, claims.length && `${claims.length} company-wide ${plural(claims.length, 'claim')}`, recognition.length && `${recognition.length} ${plural(recognition.length, 'recognition item')}`, missing.length && `${missing.length} evidence ${plural(missing.length, 'limit')}`].filter(Boolean).join(', ')})` : ''}` : 'not found'}`,
     `customer quote: ${quote ? 'given' : quotes.length ? 'taken from the results' : 'not given'}`,
     `industry: ${industryText ? 'given' : 'not given'}`
   ].join('; ');
@@ -434,7 +440,7 @@ ${q(quote)}
   // no one company's result is shown as the story's own.
   const label = generic ? (() => { let x = customerName; for (let i = 0; i < 4; i++) x = x.replace(/\s*\([^()]*\)/g, ''); return x.replace(/\)+/g, '').replace(/^contact at /i, '').trim(); })() : customerName;
   const anonymousSingle = /^(?:anonymous\b|an? unnamed\b|confidential\b)/i.test(customerName) && !/\b(?:customers|companies|clients|teams|accounts)\b/i.test(customerName) && customerItems.length === 1;
-  const manySources = generic && !anonymousSingle && (outcomes.length + quotes.length + titles.length) >= 1;
+  const manySources = !approvedResult && generic && !anonymousSingle && (outcomes.length + quotes.length + titles.length) >= 1;
   const permissionDenied = /\b(?:permission|approval|consent)\b[^.;]{0,70}\b(?:not|never|unknown|pending|absent|declined|withdrawn|revoked)\b|\b(?:no|without)\b[^.;]{0,35}\b(?:permission|approval|consent)\b/i.test(results);
   const headline = manySources ? `${product}${industryText ? ` in ${industryText}` : ''}: what customers report` : lead ? capFirst(lead.text.replace(/^customer (?:quote|words):\s*/i, '')) : `${label} and ${product}`;
   const headlineOk = (lead && headline.length <= 160) || manySources;
@@ -488,7 +494,9 @@ ${bullets(quotes.slice(0, 2))}`
     const brief = (s: string): string => (s.split(/\s+/).length > 26 ? shortenClauses(s, 220) : s);
     if (solutionText) paras.push(`**The approach.** ${solutionText.startsWith(product) || /^(?:\S+\s+){0,3}\w+ed\b/.test(solutionText) ? `The team brought in ${product}. ${endSentence(capFirst(brief(strip(solutionText))))}` : `The team put ${product} in place: ${lowerFirstIfCommon(brief(strip(solutionText)))}.`}`);
     const quoteOf = (p: ProofItem) => { const m = /^([^:"“]{3,120}):\s+(.+)$/.exec(p.text); return m ? { who: m[1].trim(), words: strip(m[2]).replace(/^["“]|["”]$/g, '') } : { who: '', words: strip(p.text) }; };
-    if (!manySources && (outcomes.length || titles.length)) {
+    if (approvedResult) {
+      paras.push(`**The result.** ${approvedResult.sentence}`);
+    } else if (!manySources && (outcomes.length || titles.length)) {
       // Host review 29 Oct 2026: every supplied outcome is in the story (up to 6, then a pointer to the rest); story titles only fill up to 3
       const shownOutcomes = outcomes.slice(0, 6);
       const res = [...shownOutcomes, ...titles.slice(0, Math.max(0, 3 - shownOutcomes.length))].map((r) => `${strip(r.text)}${r.label ? ` (${r.label})` : ''}`);
@@ -509,7 +517,7 @@ ${bullets(quotes.slice(0, 2))}`
 
   return `# Case Study: ${customerName}
 
-## ${headlineOk ? headline : `${label} and ${product}`}
+## ${approvedResult ? approvedResult.headline || `Customer results with ${product}` : headlineOk ? headline : `${label} and ${product}`}
 
 ${ctx.line}
 
@@ -528,7 +536,7 @@ ${story}
 | **Customer** | ${customerName} |
 | **Industry** | ${industryText || 'not given (add customer industry)'} |
 | **Product** | ${product} |
-| **Lead result** | ${manySources ? 'none for one customer: see The Results' : lead ? endSentence(lead.shown) : 'none given'} |
+| **Lead result** | ${approvedResult ? 'see The Results' : manySources ? 'none for one customer: see The Results' : lead ? endSentence(lead.shown) : 'none given'} |
 ${genericNote}
 ---
 
@@ -555,7 +563,7 @@ ${v ? `- Words to use as the customer says them: ${v.vocabulary.slice(0, 5).join
 
 ## The Results
 
-${items.length ? outcomeBlocks.join('\n\n') : 'No results were given.'}
+${approvedResult?.text ?? (items.length ? outcomeBlocks.join('\n\n') : 'No results were given.')}
 ${noOutcome}
 **Before publication, the evidence owner should check each figure:** record the value before, the value after and the measurement period. ${v ? `A strong proof point here: ${v.proofShape}` : ''}${hasCustomerOutcome && v && missingMeasures(v, results).length < v.metrics.length ? ` Measures of this sector that the results do not yet show: ${proseJoin(missingMeasures(v, results).slice(0, 4))}. Add one if the customer tracks it.` : ''}
 
@@ -575,7 +583,7 @@ ${cta}
 ${v ? sectorBlock(v, results, figureState) : ''}${notUsed}
 ## Distribution Formats
 
-${permissionDenied ? 'Distribution held. Obtain written approval for the exact wording, attribution and intended channels before drafting public versions.' : manySources ? `### Until one customer is chosen
+${permissionDenied ? 'Distribution held. Obtain written approval for the exact wording, attribution and intended channels before drafting public versions.' : approvedResult ? 'Use the result wording and source above in the channels the customer approved.' : manySources ? `### Until one customer is chosen
 Use each result with its own source, never as one customer's story:
 ${reported.map((r) => `- ${endSentence(capFirst(clipEcho(r.shown, 260)))}`).join('\n')}
 ${reported.length ? '' : '- No result was given.'}

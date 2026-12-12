@@ -41,10 +41,10 @@ const singapore = lending('southeast-asia', 'SG');
 const uk = lending('uk', 'GB');
 const services = ['southeast-asia', 'SG', 'cybersecurity', 'soc-services'];
 const notes = {
-  SG: 'df0dc2f936fe7d61aebc627ab52f2e32ff26dd7d6f32cfa6b0ee96145a07c03e',
-  IN: 'd1405820a87da26d38ee2c1a4e350e30d2b09ede2f2b2e0354602cc5a8a4106e',
-  IN_SG: '57a7a8b0fa7f9a4840baaf7c5940308759b5c01c639b73cc35e717fcf17d8866',
-  GB: 'bb22cbad7a2482514d126b31681fc3f1d55b82effb0307c268f4c91d7cef4f27',
+  SG: '7726fd12791594849f978763a870ebcbccaa0bec220ff431cc029853687f6419',
+  IN: 'a21a73bb261f83ae2ed55e3beccb9276378858dc7e217f5d89630c2f08ebde16',
+  IN_SG: 'ce41bdf694a3e8704dfe85524282ddb962a7ed8984436a20f195451daf7c2bc6',
+  GB: '93eb279a63381bb606bba01d001b0aa9d9afd7633d6d575d42e4c54d5047c29c',
 };
 for (const [product_description, expected, proof] of [
   ['We receive payments into our India bank account and sell lending software in Singapore.', [singapore], 'Singapore.'],

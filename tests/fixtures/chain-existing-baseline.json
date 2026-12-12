@@ -1,37 +1,41 @@
 {
-  "base": "00ce77d73c6b85ff8a178e460184e60225bbe8a4",
+  "base": "fe1ed302fd37fbf9c6caabde838f09d18775d223",
   "tools": [
     {
       "name": "case_study_generator",
-      "sha": "af344fd5e48f18a79062b9168ddf690b8223d700199c8407a872b3a3039af16e"
+      "sha": "8c5584058633ad823ab61bc34005e39d0567c31baf7eb8ca407efd5d4ccbabef"
     },
     {
       "name": "newsletter_builder",
-      "sha": "b591ab0ba5d695efbd1833583b2b65c6bdf774743507d14c42b047358e163341"
+      "sha": "89c9cbf1a3e54992111f3e12b46228d095f4aed30b1acdd34ae0b0a3ff1e4402"
     },
     {
       "name": "webinar_script",
-      "sha": "a91a8b1c805800af561fff1570f1c6e6a85049776cfeffa049222cd12ac79440"
+      "sha": "56f9a6d5fb0eca02e9624598a8741564cc2b6cfa728837da9ac6a6cc763604f2"
     },
     {
       "name": "content_repurposer",
-      "sha": "f5232960bd58efb77e49520ea64c9d3a61fa457a4a11024591369a20bd4ec441"
+      "sha": "db8957c949032d49ef6bb0bce4e2cdd0eebc6a98224100e09a33aedb52910ae4"
     },
     {
       "name": "thought_leadership_series",
-      "sha": "c96d8fce4bfab0be49f1b38af0bc1719c92b4877b691d2a44ac687f099de55e6"
+      "sha": "7e137b74672f0159984262c8f7e335a29e7f4a2896e403384dc86e1399467fef"
     },
     {
       "name": "testimonial_capture",
-      "sha": "54f7ef3fa207b67449fc99b03f738ee6a7c06902abbcad6390a3689afafa021e"
+      "sha": "8815639794ffec56a23ba3ade4e31f958519510a85fe0babd560e93455469e56"
     },
     {
       "name": "sales_enablement_content",
-      "sha": "0d5707edbffb6daed09b4cbf4f8f35b322ab048254155448aeb5e5a4d478a42c"
+      "sha": "e10f1795c2fae022978c819a4723f454ef2b4a359f90fe89b3c799f5051b0981"
     },
     {
       "name": "craft_content_improver",
-      "sha": "aaeb9ed426009cedeff5e66575d57808069a4a753742bcbfdb40e6a3581b529a"
+      "sha": "7deccd47a3ea88e29117ecc79e9b8c92617ae824dee985ed8249b311743d8410"
+    },
+    {
+      "name": "customer_result_to_content",
+      "sha": "4e84c695bfb313fe6632e2f1371c90a90199c777b0fbf61b4e3e2e02393c201e"
     }
   ],
   "cases": [
@@ -44,7 +48,7 @@
         "solution": "Give each depot a shared exception queue",
         "results": "October pilot: route adjustment time fell from four to three hours across ten dispatch days. Customer publication permission has not been granted."
       },
-      "sha": "9c94ce804a92ce27bdf0aec93d10ff5a34d974148ea07c7c9ec04f5c5fd7443d"
+      "sha": "9040fd4a7180f54263f1f36ced9d83b138c8636e185e72cf3d78317dd15791e3"
     },
     {
       "name": "newsletter_builder",
@@ -54,7 +58,7 @@
         "key_points": "Name one owner per urgent alert. Separate false positives from delayed responses. Do not claim a measured improvement yet.",
         "your_product": "Alert triage software"
       },
-      "sha": "b3d950e1b36f63a2040dc0a2d0999b982ad35cd0178673688024487641cb62fb"
+      "sha": "6e21464772d470a05aa8b844930c1236532878b1ee6ab374579a956335cf4c13"
     },
     {
       "name": "webinar_script",
@@ -65,7 +69,7 @@
         "key_takeaways": "Count exceptions; name an approval owner; compare cycle time before and after one batch.",
         "your_product": "Invoice processing service"
       },
-      "sha": "95580f57386d04e99bd0e016c6e18a0ed86ba269cd97d4abef07a1b777740795"
+      "sha": "2819ca1999ecd129903a87154a9361d7399a3540d2ade72dac30d3158f98373b"
     },
     {
       "name": "content_repurposer",
@@ -74,7 +78,7 @@
         "source_type": "blog_post",
         "your_sector": "logistics_tech"
       },
-      "sha": "cf6d56e2927562df85b95f7d983bd43fda71173c60be6cb545bb7bc5d56fb64d"
+      "sha": "504357c219a76902262d672ee06b57777af4ca9ef4c991d9f97fbeda12d149a1"
     },
     {
       "name": "thought_leadership_series",
@@ -84,7 +88,7 @@
         "target_reader": "Legal operations leaders at SaaS companies",
         "proof_points": "In two interviews, reviewers said missing source references slowed review. No time saving study has been run."
       },
-      "sha": "71815f7019bdb810b042ae85628c92cb77519b6379034815b7c4ba480ba6b2d0"
+      "sha": "be0fbb756a090a2dd5c71dad2e12ff90f1d3f8ebcd77ca9ad2e7351a042ccabc"
     },
     {
       "name": "testimonial_capture",
@@ -96,7 +100,7 @@
         "your_product": "Invoice processing service",
         "customer_role": "Accounts payable head"
       },
-      "sha": "953403cefeadb5b6a0b5f76edbcb263c4e09e2da1d10f98e58e8da69c4ff0c0b"
+      "sha": "e32478cf251a0cccd3c1ea6d9a98df85e5601865559ba92bf7f7740b6d8c0ddf"
     },
     {
       "name": "sales_enablement_content",
@@ -106,7 +110,7 @@
         "proof_points": "One October pilot reduced median recovery time from 80 to 50 minutes across 12 incidents; not controlled.",
         "common_objections": "Our NOC already has an incident tool. We cannot risk automatic changes on the live network."
       },
-      "sha": "fddcdfc94d88bb9a40a25a85a6fb31d105bc0b011c8bbfe9869835589b6153d1"
+      "sha": "b401d238b0a45c54dd08d811db7c8b55add3aa6cc3527c101fdb1d4317450053"
     },
     {
       "name": "craft_content_improver",
@@ -116,7 +120,7 @@
         "goal": "Publish a defensible service page",
         "audience": "Claims operations heads at regional insurers"
       },
-      "sha": "e8411b1c934a885a53f71e636dd76dc5e819b9b7d6ccbc36f3927bcfcd960d4e"
+      "sha": "fbaf4c828b29982331f2769ec0f76332f5a3649dee2d66f8d0e85f9ff508634e"
     }
   ]
 }

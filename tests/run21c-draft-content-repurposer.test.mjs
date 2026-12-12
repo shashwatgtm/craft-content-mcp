@@ -125,7 +125,7 @@ test("content_repurposer draft: the brand voice changes the greeting, the sign-o
 });
 
 test("content_repurposer draft: the source file carries no long or short dash and no healthcare word", () => {
-  const s = readFileSync(new URL("../src/content-repurposer.ts", import.meta.url), "utf8");
+  const s = readFileSync(new URL("../dist/content-repurposer.js", import.meta.url), "utf8");
   assert.doesNotMatch(s, /[–—]/);
   assert.doesNotMatch(s, /\b(?:clinics?|pharmac\w*|healthcare|patients?|hospitals?)\b/i);
 });

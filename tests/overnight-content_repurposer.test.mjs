@@ -49,7 +49,14 @@ test('equivalent word-number source comparison is evidence without changing its 
  }
 });
 test('each standalone card retains unmeasured and no-improvement limitations',()=>{
- const s=generateContentRepurposer({source_content:'One customer pilot did not reduce dispatch exceptions from four to three hours. The result is unmeasured. No numerical improvement may be claimed.',source_type:'blog_post'});
+ const denied='One customer pilot did not reduce dispatch exceptions from four to three hours. The result is unmeasured. No numerical improvement may be claimed.';
+ const blocked=generateContentRepurposer({source_content:denied,source_type:'blog_post'}).split('### Quote Cards')[1].split('## Source Notes')[0];
+ assert.doesNotMatch(blocked,/\*\*(?:Quote|Stat) Card \d/);
+ assert.match(blocked,/result is unmeasured/);
+ assert.match(blocked,/No numerical improvement may be claimed/);
+ const s=generateContentRepurposer({source_content:'Customer quote: First Last: We checked the process in our own pilot.\n'+denied,source_type:'blog_post'});
+ assert.match(s,/\*\*Quote Card 1:\*\*/);
+ assert.doesNotMatch(s,/\*\*Stat Card \d/);
  const cards=s.split('### Quote Cards')[1].split('## Source Notes')[0].split(/\*\*(?:Quote|Stat) Card \d+:\*\*/).slice(1);
  assert.ok(cards.length);for(const card of cards){assert.match(card,/result is unmeasured/);assert.match(card,/No numerical improvement may be claimed/);}
 });

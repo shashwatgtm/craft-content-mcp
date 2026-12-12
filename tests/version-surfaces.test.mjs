@@ -1,5 +1,5 @@
 // Run 15 R15-14 (Codex C-IMP-01, Claude chat M1): every version statement in this repo equals package.json.
-// Surfaces: package-lock.json, manifest.json and server.json (when present), SERVER_VERSION in src, the serverInfo that /mcp
+// Surfaces: package-lock.json, manifest.json and server.json (when present), SERVER_VERSION in dist, the serverInfo that /mcp
 // initialize returns, README.md line 1 and its "newest version" sentence, the /docs/ "Server: ... version" line, and
 // softwareVersion in the home page JSON-LD. Release-history rows are exempt (they list every version on purpose).
 // The same file is in all 5 connector repos. Run: node --test (npm test).
@@ -30,9 +30,9 @@ test("manifest.json and server.json state the same version (when present)", () =
   }
 });
 
-test("SERVER_VERSION in src states the same version", () => {
-  const found = readdirSync(new URL("src/", root)).filter((f) => f.endsWith(".ts"))
-    .map((f) => read("src/" + f).match(/export const SERVER_VERSION = ['"]([^'"]+)['"]/)).filter(Boolean);
+test("SERVER_VERSION in dist states the same version", () => {
+  const found = readdirSync(new URL("dist/", root)).filter((f) => f.endsWith(".js"))
+    .map((f) => read("dist/" + f).match(/export const SERVER_VERSION = ['"]([^'"]+)['"]/)).filter(Boolean);
   assert.ok(found.length >= 1, "SERVER_VERSION found");
   for (const m of found) assert.equal(m[1], V);
 });

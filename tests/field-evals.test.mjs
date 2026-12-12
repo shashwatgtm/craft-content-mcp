@@ -1,6 +1,16 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { after, before, mock, test } from 'node:test';
 import { answerText, assertAnswerRules, assertBooking, blockNetwork, call, contractDigests, fixture, rpc } from './helpers/field-evals.mjs';
+
+test('the separate private release check refuses missing fixtures', () => {
+  const run = spawnSync(process.execPath, ['scripts/test-in-field.mjs'], {
+    cwd: new URL('../', import.meta.url), encoding: 'utf8',
+    env: { ...process.env, HELIX_WORK: '', HELIX_POOL_DIR: '' },
+  });
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /Missing fixtures fail this release gate/);
+});
 
 const sectors = fixture('field-eval-cases.json');
 const snapshot = fixture('field-eval-contract.json');
@@ -122,7 +132,12 @@ test('the booking grader replays the base observation and rejects a changed answ
 async function checkAssets(row, sentence) {
   const result = await call('customer_result_to_content', approvedResult(row, sentence));
   assert.ok(!result.isError);
-  const {assets, status} = result.structuredContent;
+  const {assets, status, checks} = result.structuredContent;
+  assert.deepEqual(checks.map(check => check.asset), assets.map(asset => asset.name));
+  for (const check of checks) {
+    assert.equal(check.status, 'pass', check.asset);
+    assert.equal(check.sentence, true, check.asset);
+  }
   assert.deepEqual(assets.map(asset => asset.name).sort(), ['case study', 'newsletter issue', 'newsletter section', 'post']);
   const missing = assets.filter(asset => !asset.text.includes(sentence)).map(asset => asset.name);
   assert.deepEqual(missing, [], 'Assets missing the exact recorded result');

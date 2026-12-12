@@ -70,10 +70,12 @@ export function tagsFor(text, brand, v) {
     return uniq.map((x) => `#${x}`).join(' ');
 }
 const VENDOR_SENTENCE = /^(?:[A-Z][\w&.-]*(?:\s[A-Z][\w&.-]*)?\s+(?:is|are|helps?|gives|lets|makes|provides|offers|builds|sells|runs|sends|turns|connects|automates)\b|At [A-Z][\w&.-]*(?:\s[A-Z][\w&.-]*)? we (?:built|build|make|made|offer|sell))/;
-export function generateContentRepurposer(args) {
+export function generateContentRepurposer(args, approvedResult) {
     const claimsRemoved = [];
     const clean = (t) => { const r = cleanClaims(t); claimsRemoved.push(...r.removed); return r.text; };
-    const sourceLines = args.source_content.split('\n');
+    // The evidence is inserted as a whole in each draft. Leave it out of the prose and proof extraction passes.
+    const source = approvedResult ? args.source_content.replace(approvedResult.text, '').replaceAll(approvedResult.sentence, '') : args.source_content;
+    const sourceLines = source.split('\n');
     const meta = (label) => sourceLines.find(l => new RegExp('^' + label + ':', 'i').test(l.trim()))?.replace(/^[^:]+:\s*/, '').trim() || '';
     // A labelled value can be retracted in the surrounding source notes.
     // Scope the correction to the metadata it names, not an unrelated product denial.
@@ -115,7 +117,7 @@ export function generateContentRepurposer(args) {
     const title = titleInfo.title;
     // a point is kept whole (a very long one is shortened at a clause boundary at 600 characters); a source label without a figure ("(page words)") is not left in public copy
     const pointsFull = dedupe(pickKeyPoints(body, keyMessage, titleInfo.fromSource ? title : '', 5)).filter(p => !action || !/^(?:ask|invite|encourage)\s+(?:the\s+)?readers?\s+to\b/i.test(p) || norm(readerAction(p)) !== norm(action)).map(cleanPoint).map(tidyLabel).map((p) => (p.length > 600 ? shortenClauses(p, 600) : p));
-    const points = pointsFull;
+    const points = approvedResult ? pointsFull.map(point => point.replace(/^[-*+]\s+/, '')) : pointsFull;
     const wordCount = countWords(content);
     // The sentence that says what the company is or sells ("X is ...", "X helps ...", "At X we built ...") is the seller's own description and is read first.
     const vendorSentence = sentencesOf(body).find((x) => VENDOR_SENTENCE.test(x)) || '';
@@ -131,10 +133,10 @@ export function generateContentRepurposer(args) {
     const otherProof = proof.filter((p) => !customerProof.includes(p));
     const tags = hashtags(content, keyMessage, ctx.v);
     const kind = sourceType.replace(/_/g, ' ');
-    const k = { points, pointsFull, proof, bestProof, secondProof, hook, title, voice, keyMessage, kind, v: ctx.v, tags, content, action, sourceUrl, sender };
+    const k = { points, pointsFull, proof, bestProof, secondProof, hook, title, voice, keyMessage, kind, v: ctx.v, tags, content, action, sourceUrl, sender, approvedResult: approvedResult?.text };
     // What the user must supply or add by hand, once.
     const notGiven = [];
-    if (!proof.length)
+    if (!proof.length && !approvedResult)
         notGiven.push('Not given: a proof line. No supported result was recognized in the source prose or its labelled proof; add a measured customer result with its scope and source.');
     if (!keyMessage)
         notGiven.push('Not given: key message. The hooks come from the source\'s title or first sentence; add key message to set the core message.');
@@ -192,7 +194,7 @@ ${points.length ? pointsFull.map((p, i) => `${i + 1}. ${p}`).join('\n') : 'None 
 **Brand voice (${voice}):** ${VOICE_NOTE[voice]}; the sentences taken from your source are kept as you wrote them.
 
 ### Proof Used
-${proof.length ? proof.map((p) => `- ${endSentence(capFirstChar(p.shown))} *(${isPartnerItem(p) ? 'a partner statement, not a customer\'s words' : KIND_NOTE[p.kind]}${customerProof.includes(p) ? '' : '; not used as a result'})*`).join('\n') : '- None: the source holds no proof line.'}
+${approvedResult?.text ?? (proof.length ? proof.map((p) => `- ${endSentence(capFirstChar(p.shown))} *(${isPartnerItem(p) ? 'a partner statement, not a customer\'s words' : KIND_NOTE[p.kind]}${customerProof.includes(p) ? '' : '; not used as a result'})*`).join('\n') : '- None: the source holds no proof line.')}
 ${tags ? '' : '\nNo hashtag is suggested: the text names no brand and no sector term. Add the brand name and one term your readers search for.\n'}
 ---
 
@@ -353,7 +355,7 @@ function generateFormat(format, k) {
     // the key message is said again only when the hook has not already said it
     const msg = msgRaw && !norm(msgRaw).includes(norm(k.hook)) && !norm(k.hook).includes(norm(msgRaw)) ? msgRaw : '';
     const leadContainsProof = !!k.bestProof && norm(lead).includes(norm(k.bestProof.shown));
-    const proof = leadContainsProof ? (k.secondProof ? proofLineOf(k.secondProof, 'Another result') : '') : proofLine(k);
+    const proof = k.approvedResult ?? (leadContainsProof ? (k.secondProof ? proofLineOf(k.secondProof, 'Another result') : '') : proofLine(k));
     const proofMissingFrom = (shown) => [k.bestProof, k.secondProof].filter((p) => !!p).filter(p => !shown.some(line => norm(line).includes(norm(p.shown)))).map(p => proofLineOf(p, 'Result')).join(' ');
     const close = k.action ? endSentence(capFirstChar(k.action)) : k.voice === 'authoritative' && k.bestProof ? 'That is the position, and the evidence above supports it.' : vc.close;
     const spoken = (s) => s.replace(/"/g, "'");
@@ -364,7 +366,7 @@ function generateFormat(format, k) {
 
 ---
 
-${[endSentence(lead), ...rest.slice(0, 4).map((p) => endSentence(p)), proofMissingFrom([lead, ...rest.slice(0, 4), msg]), msg, close, k.tags].filter(Boolean).join('\n\n')}
+${[endSentence(lead), ...rest.slice(0, 4).map((p) => endSentence(p)), k.approvedResult ?? proofMissingFrom([lead, ...rest.slice(0, 4), msg]), msg, close, k.tags].filter(Boolean).join('\n\n')}
 
 ---
 
@@ -555,7 +557,7 @@ ${[proof, msg, k.action ? endSentence(capFirstChar(k.action)) : '', k.sourceUrl 
         return '';
     let piece = generators[format]();
     // The source may already contain the closing reader action. Keep its final occurrence only.
-    if (k.action) {
+    if (k.action && !k.approvedResult) {
         const rows = piece.split('\n');
         const matches = rows.map((line, i) => norm(line) === norm(k.action) ? i : -1).filter(i => i >= 0);
         const last = matches[matches.length - 1];

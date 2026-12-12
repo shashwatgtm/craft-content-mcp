@@ -38,7 +38,7 @@ export function plural(n: number, one: string, many?: string): string {
 }
 
 // Split text at a separator that is not inside parentheses.
-function splitOutsideParens(text: string, sep: RegExp): string[] {
+export function splitOutsideParens(text: string, sep: RegExp): string[] {
   const out: string[] = [];
   let depth = 0;
   let start = 0;
@@ -159,6 +159,15 @@ export interface ProofItem {
   shown: string;         // text plus label, as typed
 }
 
+// The customer result chain supplies the already approved wording to the draft builders.
+export interface ApprovedResult {
+  sentence: string;
+  clauses: string[];
+  text: string;
+  hasFigure: boolean;
+  headline?: string;
+}
+
 const LABEL_WORDS = '(?:customer quote|partner quote|page claim|page banner|page teaser|page promo|case study title|case study|ebook title[^()]*|customer story title|success story title|story title|press release|analyst report|source|customer story|quote)';
 const LABEL_CLOSE = new RegExp(`\\(\\s*${LABEL_WORDS}[^()]*\\)\\s*[.;,]+\\s+(?=[A-Z0-9"“])`, 'g');
 const LABEL_END = new RegExp(`\\(\\s*(${LABEL_WORDS}[^()]*)\\)\\s*[.;]?\\s*$`, 'i');
@@ -169,8 +178,8 @@ const LABEL_END = new RegExp(`\\(\\s*(${LABEL_WORDS}[^()]*)\\)\\s*[.;]?\\s*$`, '
 // and a bare name or title (no verb) is never an item of its own.
 const QCOMMA = '', QSEMI = '', QNL = '';
 const QUOTED = /(?<=^|[\s:(\[])(?:"[^"\n]{8,}?"|'[^'\n]{8,}?'(?=[\s.,;:!?)]|$)|“[^”]{8,}?”|‘[^’]{8,}?’)/g;
-export function maskQuoted(t: string): string {
-  return t.replace(QUOTED, (m) => m.replace(/,/g, QCOMMA).replace(/;/g, QSEMI).replace(/\n/g, QNL));
+export function maskQuoted(t: string, mask = (m: string) => m.replace(/,/g, QCOMMA).replace(/;/g, QSEMI).replace(/\n/g, QNL)): string {
+  return t.replace(QUOTED, mask);
 }
 export function unmaskQuoted(t: string): string {
   return t.split(QCOMMA).join(',').split(QSEMI).join(';').split(QNL).join('\n');

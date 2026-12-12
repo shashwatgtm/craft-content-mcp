@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
 import {readFileSync,existsSync} from 'node:fs';
-const root=resolve(process.env.REGION_TEST_REPO||(existsSync('src/region-reader.ts')?'.':'icp'));
+const root=resolve(process.env.REGION_TEST_REPO||(existsSync('dist/region-reader.js')||existsSync('src/region-reader.ts')?'.':'icp'));
 const pkg=JSON.parse(readFileSync(resolve(root,'package.json'),'utf8'));
 const mode=pkg.name.includes('gtm-alpha')?'netlify/lib':pkg.type==='module'?'dist':'src';
 const modulePath=name=>resolve(root,mode,name+(mode==='src'?'.ts':'.js'));

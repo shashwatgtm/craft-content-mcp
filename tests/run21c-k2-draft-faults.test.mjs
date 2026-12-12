@@ -102,7 +102,16 @@ test("content repurposer k2: a long product list is never cut mid phrase in the 
 });
 
 test("content repurposer k2: quote cards are made from customer quotes typed without quotation marks, and a partner statement is no card", async () => {
-  const t = await call("content_repurposer", CR);
+  const anonymous = await call("content_repurposer", CR);
+  const held = anonymous.split("### Quote Cards")[1].split("\n## ")[0];
+  assert.doesNotMatch(held, /\*\*Quote Card \d|launch partner/);
+  assert.match(held, /speaker/);
+  const source_content = SRC.replace('Customer quote: expanded', 'Customer quote: First Last: expanded')
+    .replace('; Customer quote: launched', '\nCustomer quote: Given Family: launched')
+    .replace('; Accounting', '\nAccounting');
+  const t = await call("content_repurposer", { ...CR, source_content });
+  assert.match(t, /> First Last/);
+  assert.match(t, /> Given Family/);
   const cards = t.split("### Quote Cards")[1].split("\n### ")[0].split("\n## ")[0];
   assert.match(cards, /Expanded from 500 to 4,000 jobs/i);
   assert.match(cards, /launched Slabwise on 24 of our jobsites/i);

@@ -33,7 +33,7 @@ test("a take that shares no word with the sector's measures gives no measure lin
 // No real sector has an empty measure list, so the crash cannot be reached through the tool today; this reads the source to make sure the access stays guarded.
 test("the measure list is checked for items before it is indexed", async () => {
   const { readFileSync } = await import("node:fs");
-  const src = readFileSync(new URL("../src/thought-leadership.ts", import.meta.url), "utf8");
+  const src = readFileSync(new URL("../dist/thought-leadership.js", import.meta.url), "utf8");
   const at = src.indexOf("const m0 = pool[0]");   // run 22 rewrite: the pool of related measures replaced the ranked list
   assert.ok(at > 0);
   const before = src.slice(Math.max(0, at - 160), at);

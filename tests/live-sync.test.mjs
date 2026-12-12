@@ -67,8 +67,8 @@ for (const [kind, source] of [
   ['anonymous words', '"' + words + '"'],
   ['a paraphrase', 'Customer quote: ' + words],
   ['a title', 'Customer quote from Team Lead: "' + words + '"'],
-  ['a partner label', 'Partner quote from Alex Vale: "' + words + '"'],
-  ['a partner attribution', 'Alex Vale said, "' + words + '" (partner statement)'],
+  ['a partner label', 'Partner quote from Given Family: "' + words + '"'],
+  ['a partner attribution', 'Given Family said, "' + words + '" (partner statement)'],
   ['a quote with a number and no speaker', '“The customer pilot took 3 hours instead of 4.”'],
 ]) {
   test(kind + ' cannot be presented as a quote or a measured result', async () => {
@@ -77,16 +77,16 @@ for (const [kind, source] of [
 }
 
 for (const [kind, source] of [
-  ['a named quote label', 'Proof: Customer quote from Alex Vale: "' + words + '"'],
-  ['a comma after the speech verb', 'Proof: Alex Vale said, “' + words + '”'],
-  ['a speaker with a title', 'Alex Vale, Director of Finance, said, “' + words + '”'],
-  ['an attribution after the quote', '“' + words + '” said Alex Vale'],
+  ['a named quote label', 'Proof: Customer quote from Given Family: "' + words + '"'],
+  ['a comma after the speech verb', 'Proof: Given Family said, “' + words + '”'],
+  ['a speaker with a title', 'Given Family, Director of Finance, said, “' + words + '”'],
+  ['an attribution after the quote', '“' + words + '” said Given Family'],
 ]) {
   test(kind + ' keeps the exact words and the speaker', async () => {
     const result = await cards(source);
     assert.equal(result.match(/\*\*Quote Card \d/g)?.length, 1);
     assert.ok(result.includes('> "' + words + '"'));
-    assert.match(result, /> Alex Vale/);
+    assert.match(result, /> Given Family/);
     assert.doesNotMatch(result, /\*\*Stat Card \d/);
   });
 }

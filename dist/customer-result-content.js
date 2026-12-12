@@ -1,6 +1,7 @@
 import { generateCaseStudy } from './case-study-generator.js';
 import { generateContentRepurposer } from './content-repurposer.js';
 import { generateNewsletter } from './newsletter-builder.js';
+import { pricingLines } from './pricing-lines.js';
 import { softwareAdvice } from './software-policy.js';
 import { textField as t, validateChain, isoDate, httpsUrl, paragraphs } from './chain-inputs.js';
 export const CUSTOMER_RESULT_TOOL = 'customer_result_to_content';
@@ -112,6 +113,27 @@ function proofCard(a) {
         gaps.push('Ask when this source was published. The retrieval date is not its publication date.');
     return { fields, gaps };
 }
+// Fault T9 (19 to 21 Nov 2026): the newsletter builder rewords a sentence with a colon label ("Company-reported: ...") into
+// "What it brings: company-reported, namely ...", which breaks the locked sentence. The line that carries the sentence is
+// put back word for word; if no line carries it, the sentence is added as its own paragraph before the second section.
+export function relockIssue(issue, exact) {
+    if (!exact || issue.includes(exact))
+        return issue;
+    const norm = (s) => s.toLowerCase().replace(/[^a-z0-9%]+/g, ' ').trim();
+    const core = norm(exact.includes(': ') ? exact.slice(exact.indexOf(': ') + 2) : exact);
+    const lines = issue.split('\n');
+    const i = core.length >= 12 ? lines.findIndex((l) => norm(l).includes(core)) : -1;
+    if (i >= 0) {
+        lines[i] = exact;
+        return lines.join('\n');
+    }
+    const heads = lines.map((l, n) => (/^### /.test(l) ? n : -1)).filter((n) => n >= 0);
+    if (heads.length >= 2) {
+        lines.splice(heads[1], 0, exact, '');
+        return lines.join('\n');
+    }
+    return `${issue}\n\n${exact}`;
+}
 function formatPiece(kit, heading) {
     const start = kit.indexOf(`### ${heading}\n`);
     if (start < 0)
@@ -180,7 +202,9 @@ export function runCustomerResult(input) {
     const header = `# Turn this customer result into content\n\n## Answer card\n\n${hold.length ? 'Drafts held. Complete the proof card first.' : 'First drafts. The check below tests the sentence lock, not the meaning.'}\n\n## Check this first\n\n| Proof card field | Your evidence |\n|---|---|\n${cardText}\n\n${[...hold, ...gaps].map(g => `- ${g}`).join('\n')}\n`;
     if (hold.length)
         return { content: [{ type: 'text', text: header }], structuredContent: { tool: CUSTOMER_RESULT_TOOL, status: 'held', proof_card: fields, gaps: [...hold, ...gaps], assets: [], checks: [], steps: [], actions: [] } };
-    const study = a.story_published ? a.published_story : generateCaseStudy({ customer_name: a.customer_name, your_product: a.product, mode: 'full', challenge: a.challenge, solution: a.solution, results: a.exact_sentence });
+    // Wording fault (25 Nov 2026): this tool skips the server step that applies the 13 Nov owner rule, so the generated case study
+    // printed "Any priced offer below requires a written quote" in a tool with no price. The same rule is applied here.
+    const study = a.story_published ? a.published_story : pricingLines(CUSTOMER_RESULT_TOOL, generateCaseStudy({ customer_name: a.customer_name, your_product: a.product, mode: 'full', challenge: a.challenge, solution: a.solution, results: a.exact_sentence, locked_result: true }));
     // The case study really reaches the repurposer. Its extraction can drop the view;
     // preserve the buyer's supplied sentences explicitly, then check the final draft.
     const repurposeSource = `${a.buyer_view}\n\nResults: ${a.exact_sentence}\n\nReader action: ${a.call_to_action}\nSource URL: ${a.source_url}\nSender: ${a.buyer_role === 'vendor' ? a.product : 'Outside writer'}\n\nCase study:\n${study}`;
@@ -191,7 +215,7 @@ export function runCustomerResult(input) {
     const assets = [
         ...(!a.story_published ? [{ name: 'case study', text: study }] : []),
         { name: 'post', text: withView(post) }, { name: 'newsletter section', text: withView(section) },
-        { name: 'newsletter issue', text: newsletter.split('\n## Subject Lines')[0].trim() },
+        { name: 'newsletter issue', text: relockIssue(newsletter.split('\n## Subject Lines')[0].trim(), a.exact_sentence) },
     ];
     const checks = assets.map(asset => ({ asset: asset.name, ...checkResultAsset(asset.text, a, asset.name === 'post') }));
     const steps = [

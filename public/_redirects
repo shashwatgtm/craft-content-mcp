@@ -1,3 +1,50 @@
+# Subfolder move 30 Nov 2026 (https://gtmhelix.com/tools/craft-content/): only the indexable pages move. /mcp, /api, connect, FAQ, privacy and terms stay.
+# These rules sit at the top because Netlify applies the first match.
+https://craft-content.gtmhelix.com/  https://gtmhelix.com/tools/craft-content/  301!
+https://craft-content.gtmhelix.com/tools/case-study-generator/  https://gtmhelix.com/tools/craft-content/case-study-generator/  301!
+https://craft-content.gtmhelix.com/tools/case-study-generator/index.html  https://gtmhelix.com/tools/craft-content/case-study-generator/  301!
+https://craft-content.gtmhelix.com/tools/newsletter-builder/  https://gtmhelix.com/tools/craft-content/newsletter-builder/  301!
+https://craft-content.gtmhelix.com/tools/newsletter-builder/index.html  https://gtmhelix.com/tools/craft-content/newsletter-builder/  301!
+https://craft-content.gtmhelix.com/tools/webinar-script/  https://gtmhelix.com/tools/craft-content/webinar-script/  301!
+https://craft-content.gtmhelix.com/tools/webinar-script/index.html  https://gtmhelix.com/tools/craft-content/webinar-script/  301!
+https://craft-content.gtmhelix.com/tools/content-repurposer/  https://gtmhelix.com/tools/craft-content/content-repurposer/  301!
+https://craft-content.gtmhelix.com/tools/content-repurposer/index.html  https://gtmhelix.com/tools/craft-content/content-repurposer/  301!
+https://craft-content.gtmhelix.com/tools/thought-leadership-series/  https://gtmhelix.com/tools/craft-content/thought-leadership-series/  301!
+https://craft-content.gtmhelix.com/tools/thought-leadership-series/index.html  https://gtmhelix.com/tools/craft-content/thought-leadership-series/  301!
+https://craft-content.gtmhelix.com/tools/testimonial-capture/  https://gtmhelix.com/tools/craft-content/testimonial-capture/  301!
+https://craft-content.gtmhelix.com/tools/testimonial-capture/index.html  https://gtmhelix.com/tools/craft-content/testimonial-capture/  301!
+https://craft-content.gtmhelix.com/tools/sales-enablement-content/  https://gtmhelix.com/tools/craft-content/sales-enablement-content/  301!
+https://craft-content.gtmhelix.com/tools/sales-enablement-content/index.html  https://gtmhelix.com/tools/craft-content/sales-enablement-content/  301!
+https://craft-content.gtmhelix.com/tools/craft-content-improver/  https://gtmhelix.com/tools/craft-content/craft-content-improver/  301!
+https://craft-content.gtmhelix.com/tools/craft-content-improver/index.html  https://gtmhelix.com/tools/craft-content/craft-content-improver/  301!
+https://craft-content.gtmhelix.com/tools/customer-result-to-content/  https://gtmhelix.com/tools/craft-content/customer-result-to-content/  301!
+https://craft-content.gtmhelix.com/tools/customer-result-to-content/index.html  https://gtmhelix.com/tools/craft-content/customer-result-to-content/  301!
+https://craft-content.gtmhelix.com/docs/  https://gtmhelix.com/tools/craft-content/docs/  301!
+https://craft-content.gtmhelix.com/docs/index.html  https://gtmhelix.com/tools/craft-content/docs/  301!
+https://craft-content.gtmhelix.com/index.html  https://gtmhelix.com/tools/craft-content/  301!
+https://craft-content-mcp.netlify.app/  https://gtmhelix.com/tools/craft-content/  301!
+https://craft-content-mcp.netlify.app/tools/case-study-generator/  https://gtmhelix.com/tools/craft-content/case-study-generator/  301!
+https://craft-content-mcp.netlify.app/tools/case-study-generator/index.html  https://gtmhelix.com/tools/craft-content/case-study-generator/  301!
+https://craft-content-mcp.netlify.app/tools/newsletter-builder/  https://gtmhelix.com/tools/craft-content/newsletter-builder/  301!
+https://craft-content-mcp.netlify.app/tools/newsletter-builder/index.html  https://gtmhelix.com/tools/craft-content/newsletter-builder/  301!
+https://craft-content-mcp.netlify.app/tools/webinar-script/  https://gtmhelix.com/tools/craft-content/webinar-script/  301!
+https://craft-content-mcp.netlify.app/tools/webinar-script/index.html  https://gtmhelix.com/tools/craft-content/webinar-script/  301!
+https://craft-content-mcp.netlify.app/tools/content-repurposer/  https://gtmhelix.com/tools/craft-content/content-repurposer/  301!
+https://craft-content-mcp.netlify.app/tools/content-repurposer/index.html  https://gtmhelix.com/tools/craft-content/content-repurposer/  301!
+https://craft-content-mcp.netlify.app/tools/thought-leadership-series/  https://gtmhelix.com/tools/craft-content/thought-leadership-series/  301!
+https://craft-content-mcp.netlify.app/tools/thought-leadership-series/index.html  https://gtmhelix.com/tools/craft-content/thought-leadership-series/  301!
+https://craft-content-mcp.netlify.app/tools/testimonial-capture/  https://gtmhelix.com/tools/craft-content/testimonial-capture/  301!
+https://craft-content-mcp.netlify.app/tools/testimonial-capture/index.html  https://gtmhelix.com/tools/craft-content/testimonial-capture/  301!
+https://craft-content-mcp.netlify.app/tools/sales-enablement-content/  https://gtmhelix.com/tools/craft-content/sales-enablement-content/  301!
+https://craft-content-mcp.netlify.app/tools/sales-enablement-content/index.html  https://gtmhelix.com/tools/craft-content/sales-enablement-content/  301!
+https://craft-content-mcp.netlify.app/tools/craft-content-improver/  https://gtmhelix.com/tools/craft-content/craft-content-improver/  301!
+https://craft-content-mcp.netlify.app/tools/craft-content-improver/index.html  https://gtmhelix.com/tools/craft-content/craft-content-improver/  301!
+https://craft-content-mcp.netlify.app/tools/customer-result-to-content/  https://gtmhelix.com/tools/craft-content/customer-result-to-content/  301!
+https://craft-content-mcp.netlify.app/tools/customer-result-to-content/index.html  https://gtmhelix.com/tools/craft-content/customer-result-to-content/  301!
+https://craft-content-mcp.netlify.app/docs/  https://gtmhelix.com/tools/craft-content/docs/  301!
+https://craft-content-mcp.netlify.app/docs/index.html  https://gtmhelix.com/tools/craft-content/docs/  301!
+https://craft-content-mcp.netlify.app/index.html  https://gtmhelix.com/tools/craft-content/  301!
+
 # Old address: pages redirect to the gtmhelix.com address. /mcp and /api/* are NOT listed, so they keep answering directly.
 # These rules sit at the top because Netlify applies the first match.
 https://craft-content-mcp.netlify.app/  https://craft-content.gtmhelix.com/  301!

@@ -10,5 +10,7 @@ export declare function generateCaseStudy(args: {
     customer_quote?: string;
     your_product: string;
     business_model?: string;
+    /** Internal only (customer_result_to_content): the results are one locked sentence. Not part of any tool schema. */
+    locked_result?: boolean;
 }): string;
 //# sourceMappingURL=case-study-generator.d.ts.map

@@ -8,7 +8,15 @@ import { parseProof, shortenClauses, fixNumbers, endSentence, isGenericName, pro
 const SOLO_WORDS = /\b(?:freelancers?|solopreneurs?|sole traders?|self[- ]employed|small business(?:es)?|micro[- ]?business(?:es)?)\b/i;
 // Preserve a single observed comparison paragraph, including its period and limits.
 // Comma-separated list parsing must not detach "Across ten days in October".
-function caseResultItems(raw) {
+function caseResultItems(raw, locked = false) {
+    // Fault T9 (19 to 21 Nov 2026): customer_result_to_content passes one locked, approved sentence. Split at its commas,
+    // "Customer-reported: ... 80% ..., up from 55% in Q2 2026." lost its main figure ("Up from 55% in Q2 2026" became the
+    // headline and the lead result). A locked sentence stays one result item, word for word.
+    if (locked) {
+        const parsed = parseProof(raw);
+        const text = raw.trim().replace(/[.\s]+$/, '');
+        return [{ text, shown: text, label: '', kind: parsed.some((p) => p.kind === 'adverse') ? 'adverse' : 'result', figure: /\d/.test(raw) || parsed.some((p) => p.figure) }];
+    }
     const items = parseProof(raw).map(item => {
         // Zero cancelled orders is an observed count, not a cancelled customer relationship.
         // Mask only this metric while checking for any separate adverse event in the same item.
@@ -77,7 +85,7 @@ export function generateCaseStudy(args) {
     // FULL MODE - Generate complete case study
     return generateFullCaseStudy(customerName, industry, 
     // A missing part prints "not supplied" instead of crashing (mode "full" with a part left out).
-    args.challenge || 'not supplied', args.solution || 'not supplied', args.results || 'not supplied', args.customer_quote, product, ctx, args.interview_notes ? { notes: args.interview_notes } : undefined);
+    args.challenge || 'not supplied', args.solution || 'not supplied', args.results || 'not supplied', args.customer_quote, product, ctx, args.interview_notes || args.locked_result ? { notes: args.interview_notes || '', locked: !!args.locked_result } : undefined);
 }
 // A phrase ends with one full stop, whatever the user typed.
 function sentence(text) {
@@ -321,7 +329,7 @@ function generateFullCaseStudy(customerName, industry, challenge, solution, resu
     // 13 Nov 2026 red team (critical): one anonymised customer ("Customer A (a 3PL, name pending approval)", "Client X", "[Customer]")
     // is one named customer for the story: its results are its own, and the anonymised label is kept as given.
     const generic = isGenericName(customerName) && !anonymisedCustomer(customerName);
-    const items = results.trim() && results !== 'not supplied' ? caseResultItems(results) : [];
+    const items = results.trim() && results !== 'not supplied' ? caseResultItems(results, !!extra?.locked) : [];
     const grp = (k) => items.filter((i) => k.includes(i.kind));
     const adverse = grp(['adverse']);
     if (adverse.length)

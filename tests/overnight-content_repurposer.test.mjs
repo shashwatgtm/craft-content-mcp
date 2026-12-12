@@ -48,10 +48,12 @@ test('equivalent word-number source comparison is evidence without changing its 
   assert.match(t,/Proof Items Found\*\* \| 0/);
  }
 });
-test('each standalone card retains unmeasured and no-improvement limitations',()=>{
+test('a denied result produces no quote or stat card and retains all limitations',()=>{
  const s=generateContentRepurposer({source_content:'One customer pilot did not reduce dispatch exceptions from four to three hours. The result is unmeasured. No numerical improvement may be claimed.',source_type:'blog_post'});
- const cards=s.split('### Quote Cards')[1].split('## Source Notes')[0].split(/\*\*(?:Quote|Stat) Card \d+:\*\*/).slice(1);
- assert.ok(cards.length);for(const card of cards){assert.match(card,/result is unmeasured/);assert.match(card,/No numerical improvement may be claimed/);}
+ const section=s.split('### Quote Cards')[1].split('## Source Notes')[0];
+ assert.doesNotMatch(section,/\*\*(?:Quote|Stat) Card \d/);
+ assert.match(section,/result is unmeasured/);
+ assert.match(section,/No numerical improvement may be claimed/);
 });
 test('email copy separates missing metadata from the complete draft body',()=>{
  const s=generateContentRepurposer({source_content:source,source_type:'blog_post',target_formats:'email,newsletter_section'});

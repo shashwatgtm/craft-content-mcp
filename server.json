@@ -16,5 +16,12 @@
         "type": "stdio"
       }
     }
+  ],
+  "websiteUrl": "https://gtmhelix.com/tools/craft-content/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://craft-content.gtmhelix.com/mcp"
+    }
   ]
 }

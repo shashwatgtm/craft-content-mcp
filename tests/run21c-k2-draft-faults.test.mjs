@@ -101,11 +101,13 @@ test("content repurposer k2: a long product list is never cut mid phrase in the 
   assert.ok(norm(th).includes(norm("document systems from other vendors")), "the end of the list is in the thread");
 });
 
-test("content repurposer k2: quote cards are made from customer quotes typed without quotation marks, and a partner statement is no card", async () => {
+test("content repurposer k2: unattributed customer claims and partner statements are never direct quotes", async () => {
   const t = await call("content_repurposer", CR);
   const cards = t.split("### Quote Cards")[1].split("\n### ")[0].split("\n## ")[0];
-  assert.match(cards, /Expanded from 500 to 4,000 jobs/i);
-  assert.match(cards, /launched Slabwise on 24 of our jobsites/i);
+  assert.match(t, /Expanded from 500 to 4,000 jobs/i);
+  assert.match(t, /launched Slabwise on 24 of our jobsites/i);
+  assert.doesNotMatch(cards, /\*\*Quote Card \d/);
+  assert.match(cards, /speaker’s full name/);
   assert.doesNotMatch(cards, /launch partner/);
   assert.doesNotMatch(cards, /No sentence of 180 characters/);
 });

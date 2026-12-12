@@ -1,6 +1,6 @@
 import { McpError, ErrorCode } from "@modelcontextprotocol/sdk/types.js";
 import { HELIX_RESULTS_HTML } from "./helix-results-html.js";
-export const names = { account_prioritization: 'Account Prioritization', pmf_scorecard: 'Product Market Fit Scorecard', content_repurposer: 'Content Repurposer' };
+export const names = { account_prioritization: 'Account Prioritization', pmf_scorecard: 'Product Market Fit Scorecard', content_repurposer: 'Content Repurposer', craft_content_improver: 'CRAFT Content Improver' };
 export const URI = 'ui://helix/results/v1.html';
 export const RESOURCE_NAME = 'helix-results';
 export const MIME = 'text/html;profile=mcp-app';

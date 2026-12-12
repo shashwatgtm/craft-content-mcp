@@ -12,7 +12,7 @@ import { HELIX_RESULTS_HTML } from "./helix-results-html.js";
 
 type Response = { content?: Array<{ type: string; text?: string }>; structuredContent?: any; isError?: boolean; _meta?: Record<string, unknown>; [key: string]: unknown };
 
-export const names: Record<string, string> = { account_prioritization: 'Account Prioritization', pmf_scorecard: 'Product Market Fit Scorecard', content_repurposer: 'Content Repurposer' };
+export const names: Record<string, string> = { account_prioritization: 'Account Prioritization', pmf_scorecard: 'Product Market Fit Scorecard', content_repurposer: 'Content Repurposer', craft_content_improver: 'CRAFT Content Improver' };
 export const URI = 'ui://helix/results/v1.html';
 export const RESOURCE_NAME = 'helix-results';
 export const MIME = 'text/html;profile=mcp-app';

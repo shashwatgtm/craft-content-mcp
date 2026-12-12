@@ -111,7 +111,7 @@ export function generateContentRepurposer(args: {
       const recognized = parseProof(sentence).filter(p => p.kind === 'result');
       // An ordinary word-number comparison may not match the shared proof parser.
       // Preserve its complete source sentence and do not infer causation.
-      if (recognized.length) proof.push(...recognized);
+      if (recognized.length) proof.push(...recognized.map(item => ({ ...item, figure: true })));
       else {
         const text = sentence.trim().replace(/[.\s]+$/, '');
         proof.push({text,shown:text,label:'',kind:'result',figure:true});
@@ -138,7 +138,7 @@ export function generateContentRepurposer(args: {
   const otherProof = proof.filter((p) => !customerProof.includes(p));
   const tags = hashtags(content, keyMessage, ctx.v);
   const kind = sourceType.replace(/_/g, ' ');
-  const k: Kit = { points, pointsFull, proof, bestProof, secondProof, hook, title, voice, keyMessage, kind, v: ctx.v, tags, content, action, sourceUrl, sender };
+  const k: Kit = { original: args.source_content, points, pointsFull, proof, bestProof, secondProof, hook, title, voice, keyMessage, kind, v: ctx.v, tags, content, action, sourceUrl, sender };
 
   // What the user must supply or add by hand, once.
   const notGiven: string[] = [];
@@ -279,6 +279,7 @@ function extractTitle(content: string, keyMessage: string): { title: string; fro
 }
 
 interface Kit {
+  original: string;
   points: string[]; pointsFull: string[]; proof: ProofItem[]; bestProof: ProofItem | undefined; secondProof?: ProofItem; hook: string; title: string; voice: string;
   action: string; sourceUrl: string; sender: string; keyMessage: string; kind: string; v: Vertical | null; tags: string; content: string;
 }
@@ -331,7 +332,7 @@ function metricFor(k: Kit, text: string): string {
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 // Host review 28 Oct 2026: a sentence that qualifies the whole source (synthetic, hypothetical, illustrative, not verified) travels with
 // every piece, because each piece can be shared on its own. It is added as typed, once, to a piece that does not already carry it.
-const CAVEAT = /\b(?:uncontrolled|unmeasured|no numerical improvement|no promise|not a promise|not causal|synthetic|hypothetical|illustrative|fictional|fictitious|unverified|not (?:yet )?verified|not real|for review only|example only|made[- ]up|demonstration (?:statements?|data|inputs?|only|scenario)|no (?:customer )?(?:outcome|result|impact)(?: figure)? (?:is )?(?:available|supplied|confirmed)|(?:customer )?(?:outcome|result) (?:figure )?(?:is |has )?not (?:available|supplied|confirmed|been measured))\b/i;
+const CAVEAT = /\b(?:uncontrolled|unmeasured|(?:was|were|is|are) not measured|no numerical improvement|no promise|not a promise|not causal|synthetic|hypothetical|illustrative|fictional|fictitious|unverified|not (?:yet )?verified|not real|for review only|example only|made[- ]up|demonstration (?:statements?|data|inputs?|only|scenario)|no (?:customer )?(?:outcome|result|impact)(?: figure)? (?:is )?(?:available|supplied|confirmed)|(?:customer )?(?:outcome|result) (?:figure )?(?:is |has )?not (?:available|supplied|confirmed|been measured))\b/i;
 const caveatsOf = (k: Kit): string[] => sentencesOf(k.content).map((s) => s.trim()).filter((s) => CAVEAT.test(s)).slice(0, 2);
 
 function generateFormat(format: string, k: Kit): string {
@@ -513,7 +514,7 @@ ${k.v ? `- Measures this audience watches: ${proseJoin(k.v.metrics.slice(0, 3))}
 
 ---
 
-${cards.length ? cards.map((qt, i) => (qt.stat ? `**Stat Card ${i + 1}:**\n> ${qt.text}\n` : `**Quote Card ${i + 1}:**\n> "${qt.text}"${qt.by ? `\n>\n> ${qt.by}` : ''}\n`) + missingIn([qt.text]).map(c => `Source limit: ${c}\n`).join('')).join('\n') : 'No sentence of 180 characters or less was found, so there is no card text. Add a short line to the source or a key message.\n'}
+${cards.length ? cards.map((qt, i) => (qt.stat ? `**Stat Card ${i + 1}:**\n> ${qt.text}\n` : `**Quote Card ${i + 1}:**\n> "${qt.text}"${qt.by ? `\n>\n> ${qt.by}` : ''}\n`) + missingIn([qt.text]).map(c => `Source limit: ${c}\n`).join('')).join('\n') : 'Add an exact quote with the speaker’s full name or a measured result with its source.\n'}
 ---
 
 `;
@@ -552,29 +553,32 @@ ${[proof, msg, k.action ? endSentence(capFirstChar(k.action)) : '', k.sourceUrl 
   return add.length && at > 0 ? `${piece.slice(0, at)}\n${add.join(' ')}\n${piece.slice(at)}` : piece;
 }
 
-// Quote cards: customer quotes in your proof, sentences already in quotation marks in the source, then whole key points that fit
-// on a card (180 characters). A card is never cut mid-sentence.
+// Read the original text before any headline, grammar or number edits. A key
+// message, a paraphrase and an anonymous line must never become a direct quote.
 function extractQuotes(k: Kit): { text: string; by?: string; stat?: boolean }[] {
   const out: { text: string; by?: string; stat?: boolean }[] = [];
-  for (const p of k.proof) {
-    if (isPartnerItem(p)) continue;
-    const prefixed = /^customer (?:quote|words)\b/i.test(p.text);
-    const marked = /^(?:customer|partner) (?:quote|words)(?: from)?\s*(.*?):\s*["“](.+?)["”]\.?$/i.exec(p.text);
-    const labelled = p.kind === 'quote' && /customer quote|customer words/i.test(p.label);
-    if (!(prefixed || (labelled && /\b(?:we|our|us|my|I)\b/.test(p.text.replace(/^[^:]{0,60}:\s*/, ''))))) continue;
-    if (marked) { if (marked[2].length <= 220) out.push({ text: marked[2], by: [marked[1].replace(/^from\s+/i, '').trim(), p.label ? `(${p.label})` : ''].filter(Boolean).join(' ') || undefined }); continue; }
-    const bare = p.text.replace(/^customer (?:quote|words):\s*/i, '');
-    const sp = /^([^:"]{3,90}):\s+(.+)$/.exec(bare);
-    const text = (sp ? sp[2] : bare).trim();
-    if (text.length > 220) continue;
-    out.push({ text: text.charAt(0).toUpperCase() + text.slice(1), by: [sp ? sp[1].trim() : 'customer quote', p.label && sp ? `(${p.label})` : ''].filter(Boolean).join(' ') });
+  const person = /^[\p{Lu}][\p{L}'’.-]+(?:\s+[\p{Lu}][\p{L}'’.-]+){1,4}$/u;
+  const generic = /\b(?:customer|partner|client|director|lead|manager|team|speaker|staff|user|unknown|anonymous|reviewer|spokesperson|officer|founder|president|head|ceo|cto|vp|inc|llc|ltd)\b/i;
+  for (const match of k.original.matchAll(/"([^"\r\n]{1,220})"|“([^“”\r\n]{1,220})”/gu)) {
+    const before = k.original.slice(Math.max(0, match.index - 180), match.index);
+    const after = k.original.slice(match.index + match[0].length, match.index + match[0].length + 60);
+    if (/^\s*\(partner\b/i.test(after)) continue;
+    const line = before.split(/[;\n]|[.!?]\s+/).at(-1)!.trim().replace(/^(?:proof|evidence|results?):\s*/i, '');
+    const label = /^(?:customer\s+)?(?:quote|words|testimonial) (?:from|by) ([^:]{3,130}):$/i.exec(line);
+    const speech = /^([^:]{3,130}?)\s+(?:said|says|wrote)[,:]?$/i.exec(line);
+    const by = (label || speech)?.[1].replace(/,$/, '').trim();
+    if (!by || /\bpartner\b/i.test(by)) continue;
+    const name = by.split(',')[0].trim();
+    if (!person.test(name) || generic.test(name)) continue;
+    const text = match[1] ?? match[2];
+    if (text.trim()) out.push({ text, by });
   }
-  for (const m of k.content.match(/"[^"]{20,180}"/g) || []) out.push({ text: m.replace(/"/g, '') });
-  const short = k.points.filter((p) => p.length <= 180 && !/^(?:The problem|The obstacle|What [\w&.\s-]+ built):/.test(p));
-  for (const p of short) out.push({ text: p });
-  // a result with a figure is a stat card when the source gives fewer than three quotes
-  if (out.length < 3) for (const p of k.proof) if (!isPartnerItem(p) && p.kind === 'result' && p.figure && !/^customer (?:quote|words)\b/i.test(p.text) && p.shown.length <= 220) out.push({ text: endSentence(p.shown), stat: true });
-  return out.filter((x, i, a) => a.findIndex((y) => norm(y.text) === norm(x.text)) === i).slice(0, 5);
+  for (const item of k.proof) {
+    if (isPartnerItem(item) || item.kind !== 'result' || !item.figure || item.shown.length > 220) continue;
+    if (/["“”]|\b(?:quote|said|says|customer words)\b/i.test(item.text)) continue;
+    out.push({ text: endSentence(item.shown), stat: true });
+  }
+  return out.filter((x, i, a) => a.findIndex(y => norm(y.text) === norm(x.text)) === i).slice(0, 5);
 }
 
 // Hashtags: the brand named in the key message or in "At X we built" (never a random word of the text), the sector's own terms that the

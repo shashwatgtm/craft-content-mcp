@@ -10,7 +10,7 @@ const TOOL = 'content_repurposer';
 const URI = 'ui://helix/results/v1.html';
 const ARGS = {"source_content":"How a spend management platform for mid market finance teams cut weekly manual work. Teams that adopted the workflow reported fewer handoffs and faster review cycles. The approach has three steps: map the current process, remove duplicate approvals, and measure cycle time every week. A sample team saw review time fall from five days to two days over one quarter, based on its own internal tracking. The lesson is simple: fix the process first, then automate the steps that remain.","source_type":"webinar_transcript","target_formats":"linkedin_post, email, quote_cards","brand_voice":"friendly","key_message":"Fix the process first, then automate","your_sector":"fintech"};
 const BAD = {"source_content":"Short sample text","source_type":"not_a_type"};
-const fixture = JSON.parse(readFileSync(new URL('./fixtures/release-production-tools.json', import.meta.url), 'utf8'));
+const fixture = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261212.json', import.meta.url), 'utf8'));
 const { default: handler } = await import(new URL('../netlify/functions/mcp.mjs', import.meta.url));
 let id = 0;
 async function rpc(method, params = {}) {
@@ -21,12 +21,12 @@ async function rpc(method, params = {}) {
 }
 const text = (result) => result.content.filter((c) => c.type === 'text').map((c) => c.text).join('\n');
 
-test('tool names, descriptions and input schemas equal the pinned production contract; only the widget tool gains _meta', async () => {
+test('tool names, descriptions and input schemas equal the pinned production contract; only the two widget tools gain _meta', async () => {
   const inventory = await rpc('tools/list');
-  const tools = inventory.tools.filter(t => t.name !== 'customer_result_to_content');
-  assert.deepEqual(tools.map((t) => [t.name, t.description, t.inputSchema]), fixture.tools_list.tools.map((t) => [t.name, t.description, t.inputSchema]));
+  const tools = inventory.tools;
+  assert.deepEqual(tools.map((t) => [t.name, t.description, t.inputSchema]), fixture.result.tools.map((t) => [t.name, t.description, t.inputSchema]));
   for (const tool of tools) {
-    if (tool.name === TOOL) assert.deepEqual(tool._meta, { ...(fixture.tools_list.tools.find((t) => t.name === TOOL)._meta ?? {}), ui: { resourceUri: URI }, 'openai/outputTemplate': URI });
+    if ([TOOL, 'craft_content_improver'].includes(tool.name)) assert.deepEqual(tool._meta, { ...(fixture.result.tools.find((t) => t.name === tool.name)._meta ?? {}), ui: { resourceUri: URI }, 'openai/outputTemplate': URI });
     else assert.notEqual(tool._meta?.ui?.resourceUri, URI);
   }
 });

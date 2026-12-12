@@ -1,3 +1,4 @@
+import { requiredInputMessages } from './missing-input.js';
 import { guardInputs, holdBuyerCopy } from './input-evidence.js';
 import { attachCustomerResult } from './customer-result-registration.js';
 import { attachChainResults } from './chain-results.js';
@@ -134,14 +135,8 @@ function checkRequiredInputs(
   if (!tool) {
     return `Unknown tool: ${name}. Available tools: ${tools.map((t) => t.name).join(", ")}.`;
   }
-  const required = ((tool.inputSchema as { required?: string[] }).required ?? []) as string[];
-  // Run 16 R16-10 (rule B52): a required text (a string with no fixed list of choices) that is empty or only whitespace counts as missing.
-  const props = ((tool.inputSchema as { properties?: Record<string, { type?: string; enum?: unknown[] }> }).properties ?? {});
-  const blankText = (key: string) => typeof args?.[key] === "string" && (args[key] as string).trim() === "" && props[key]?.type === "string" && !Array.isArray(props[key]?.enum);
-  const missing = required.filter((key) => args?.[key] === undefined || args?.[key] === null || blankText(key));
-  if (missing.length > 0) {
-    return `Missing required input for ${readerLabel(name)}: ${missing.map(readerLabel).join(", ")}. Provide ${missing.length === 1 ? "it" : "them"} and call the tool again.`;
-  }
+  const missing = requiredInputMessages(args, tool.inputSchema);
+  if (missing.length) return missing.join('\n\n');
   // Decision N2 (run 6) and run 7: schema limits at any depth, choices, money text and single amounts.
   const problems: string[] = [];
   if (args) {

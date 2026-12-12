@@ -5,6 +5,7 @@
 // production fields only (your_product on newsletter_builder, webinar_script and testimonial_capture came with run 20 tool
 // changes that are not here), and no company or person is named (plain descriptions). Written before the change: on
 // pages-run24 30efd1ea it cannot load dist/echo-safe.js. Run: npm run build && node --test tests/run20-echo.test.mjs
+import { createHash } from 'node:crypto';
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -111,8 +112,10 @@ test("the dispatch neutralises arguments once, for the stdio path too (createSer
   await client.close();
 });
 
-test("src/echo-safe.ts is a byte for byte copy of work/run20/shared/echo-safe.ts (checked by sha256 in the report)", () => {
-  assert.ok(readFileSync(new URL("../src/echo-safe.ts", import.meta.url), "utf8").includes("export function neutraliseDeep"));
+test("the runtime echo safeguard matches the reviewed module byte for byte", () => {
+  const code = readFileSync(new URL("../dist/echo-safe.js", import.meta.url));
+  assert.ok(code.includes("export function neutraliseDeep"));
+  assert.equal(createHash('sha256').update(code).digest('hex'), '751c810ec89306f9b4e86bf92156553365599169eb2fcfc8a1a65e960be718b9');
 });
 
 test("the module keeps ordinary text unchanged", () => {

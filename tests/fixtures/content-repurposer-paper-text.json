@@ -1,0 +1,303 @@
+{
+  "baseline": "fe1ed302fd37fbf9c6caabde838f09d18775d223",
+  "cases": [
+    {
+      "label": "defaults",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use."
+      },
+      "textSha256": "227ad31555878c38fda97b3a10abbe5da860ee8f9ac8e9f51c2b74d33799cc93",
+      "isError": false
+    },
+    {
+      "label": "linkedin_post",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "linkedin_post"
+      },
+      "textSha256": "98ef90ffe4a1964fd0d2dafb492398f985c54b070c7d5e86da2bb7d6bbf50aad",
+      "isError": false
+    },
+    {
+      "label": "twitter_thread",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "twitter_thread"
+      },
+      "textSha256": "af75043d1b77fca0b5977b98c7af5d64a8338258637ffa301780bbf144263b2c",
+      "isError": false
+    },
+    {
+      "label": "email",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "email"
+      },
+      "textSha256": "902773568c9b76c8ad136b021d3b83437308f4e01db09282f50e14ea291aca5d",
+      "isError": false
+    },
+    {
+      "label": "blog_summary",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "blog_summary"
+      },
+      "textSha256": "ac92bc056fd1692cda59518b4c02f6ba65c5ccf25a439319dc29a8b9e768fa58",
+      "isError": false
+    },
+    {
+      "label": "quote_cards",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "quote_cards"
+      },
+      "textSha256": "669983e92bde501e8de048f9f6319c622684f9551339d898f642aff9014fcbbe",
+      "isError": false
+    },
+    {
+      "label": "infographic_outline",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "infographic_outline"
+      },
+      "textSha256": "87ec6e1061f29df55658853acc518de98be48cbd1d22cd1b892d976dea2d7605",
+      "isError": false
+    },
+    {
+      "label": "video_script",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "video_script"
+      },
+      "textSha256": "2de4d03d83ee945c554458bd8959e1b48d0b9b8110e2608b7383292290239786",
+      "isError": false
+    },
+    {
+      "label": "podcast_talking_points",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "podcast_talking_points"
+      },
+      "textSha256": "0c35d8f9584b623de3644206791b7728d122642f1d9d47f9cf3b28059f67db9d",
+      "isError": false
+    },
+    {
+      "label": "slide_deck_outline",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "slide_deck_outline"
+      },
+      "textSha256": "ca97f3c2c56684b10ebecf5b88a1849cf2b728c56c03f97675eb57983d6e6e60",
+      "isError": false
+    },
+    {
+      "label": "newsletter_section",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "newsletter_section"
+      },
+      "textSha256": "ed0ff92b09db6d4ab79ac9405789734c0d14d938d30437f07c30c16bf3b9a757",
+      "isError": false
+    },
+    {
+      "label": "unknown only",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "carrier_pigeon"
+      },
+      "textSha256": "fb39af2c9fd75a0976d509f8827482773620c866219f62d010c1d9740bdd069e",
+      "isError": false
+    },
+    {
+      "label": "unknown mixed",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "email, other_format, blog_summary"
+      },
+      "textSha256": "8d7239e2479dfcdcd87b28ec4c1e94f9c2e42844770bd4d11bcd332fb32405df",
+      "isError": false
+    },
+    {
+      "label": "duplicate formats",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "email,email,blog_summary"
+      },
+      "textSha256": "b58c52e750f489699c96637f2c55c643b7d397d61e9d0a6e24c6f4f8f816f88c",
+      "isError": false
+    },
+    {
+      "label": "no proof",
+      "args": {
+        "source_content": "Teams write down the decision and check the evidence before using a claim.",
+        "source_type": "presentation"
+      },
+      "textSha256": "c82e63f1091602b91043939ccbe6445b9d628726dd8d1614df5610d1d031ebaf",
+      "isError": false
+    },
+    {
+      "label": "no points",
+      "args": {
+        "source_content": "Short.",
+        "source_type": "presentation",
+        "target_formats": "blog_summary"
+      },
+      "textSha256": "98825ca3fadd4c623c0f4866ff13a0db7e8548c6032b808aa3de220efde82fe6",
+      "isError": false
+    },
+    {
+      "label": "partner statement",
+      "args": {
+        "source_content": "Teams need a clear review process before sharing a result.\nProof: We have worked together for years (partner quote)",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use."
+      },
+      "textSha256": "89f5a5bd1cbc6a0713a07a8b644cd3c28560b3d2c4451e795249d9153a59a48b",
+      "isError": false
+    },
+    {
+      "label": "unrecognized partner wording",
+      "args": {
+        "source_content": "Teams need a clear review process before sharing a result.\nProof: We have worked together for years (partner words).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use."
+      },
+      "textSha256": "350b64a85a106793ba8de07a49fc90a9f040d94ad64433b422df91bfb12266b0",
+      "isError": false
+    },
+    {
+      "label": "quoted customer and result",
+      "args": {
+        "source_content": "Teams review source material before publishing a draft.\nSynthetic demonstration statements only.\nProof: Customer quote: \"We reduced review work and kept our source notes\" (customer quote); Review time fell by 20% (customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use."
+      },
+      "textSha256": "c9e79a6dd5216b82d59f862159fc4f0c07b51ae0e7dfa4558d144f4c47798fba",
+      "isError": false
+    },
+    {
+      "label": "removed superlative",
+      "args": {
+        "source_content": "The world's first review process helps teams check every claim before use.\nThis is hypothetical and not verified.",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use."
+      },
+      "textSha256": "d9ae99289d3274bf725b556b825e8dd053e5b90dde1f3c513d0cfe67d616fa9c",
+      "isError": false
+    },
+    {
+      "label": "long thread",
+      "args": {
+        "source_content": "A review process helps teams check evidence before use. Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, Reviewers keep source notes and explanations alongside a decision, every time.\nSynthetic data only.",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "target_formats": "twitter_thread"
+      },
+      "textSha256": "119f96277e931583078eaea22f7b7ecc986d866af9c4d85c3094d44fb6fe5ccc",
+      "isError": false
+    },
+    {
+      "label": "duplicate sentences",
+      "args": {
+        "source_content": "Teams review source evidence before using a claim. Teams review source evidence before using a claim.\nHypothetical, not verified.",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use."
+      },
+      "textSha256": "995f2598bbe054f600a1d07900bbcbfff19846986dd04c6873464fb1757bd7f5",
+      "isError": false
+    },
+    {
+      "label": "source order",
+      "args": {
+        "source_content": "First the team records the original source. Next the team reads every qualification carefully. Finally the team asks the author about missing evidence.",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use."
+      },
+      "textSha256": "5680d2a3545585d18dbd0444d55ea38b91fd5333a8a8480fef83bc198c4ab92e",
+      "isError": false
+    },
+    {
+      "label": "casual",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "brand_voice": "casual"
+      },
+      "textSha256": "a42192cc6b9d4345f5f69ddc1bbb30a33fea1620749a4d2bda1a40df938f7b84",
+      "isError": false
+    },
+    {
+      "label": "authoritative",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "brand_voice": "authoritative"
+      },
+      "textSha256": "e17be50b96bbf0ee833770b4c05b6be87f2e85ea0dc1c78efeb52fac27858a74",
+      "isError": false
+    },
+    {
+      "label": "friendly",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "brand_voice": "friendly"
+      },
+      "textSha256": "5bc750796af9e6afcdca6684a6726adcebe866a40716e89d0499122cfadaf117",
+      "isError": false
+    },
+    {
+      "label": "bold",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "brand_voice": "bold"
+      },
+      "textSha256": "60e28d2703027eb6f88d6bc4c28cf6b9cd28db7de92ed4e2fefe189436fb969c",
+      "isError": false
+    },
+    {
+      "label": "sector override",
+      "args": {
+        "source_content": "A clearer review process\nTeams review changes in one shared queue. Owners check the source before approving a claim. A small weekly review helps the team identify unanswered questions.\nThese statements are synthetic and unverified, for review only.\nProof: Review time fell by 20% (synthetic customer result).",
+        "source_type": "blog_post",
+        "key_message": "Review claims against their source before use.",
+        "your_sector": "professional_services"
+      },
+      "textSha256": "3cdd80763e0a4df1091b75a4d6feef62f30ab206c08c70372370dba31567d1e6",
+      "isError": true
+    }
+  ]
+}

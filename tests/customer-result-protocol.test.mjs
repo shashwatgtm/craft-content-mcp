@@ -4,8 +4,10 @@ const sha=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex'
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/chain-existing-baseline.json',import.meta.url)));
 const known=JSON.parse(readFileSync(new URL('./fixtures/customer-result-known.json',import.meta.url)));
 const rpc=async(method,params={})=>{const response=await handler(new Request('https://local.invalid/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}));const msg=await response.json();assert.ok(!msg.error,JSON.stringify(msg));return msg.result;};
-test('draft inventory has nine tools; existing eight definitions and pinned example answers equal the base byte for byte',async()=>{
+test('nine reviewed definitions and eight example answers match the synced base byte for byte',async()=>{
  const {tools}=await rpc('tools/list');assert.equal(tools.length,9);
+ assert.deepEqual(tools.map(t=>t.name),fixture.tools.map(f=>f.name));
+ assert.equal(fixture.cases.length,8);
  for(const f of fixture.tools)assert.equal(sha(tools.find(t=>t.name===f.name)),f.sha,f.name);
  for(const f of fixture.cases)assert.equal(sha(await rpc('tools/call',{name:f.name,arguments:f.args})),f.sha,f.name);
 });

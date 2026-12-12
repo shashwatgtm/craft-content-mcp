@@ -1,5 +1,5 @@
 // Run 15 (R15-11, D35): Case Study Generator, mode "full" with no interview_notes and a fact left out.
-// The answer is the existing discovery interview kit, with a first line that names the missing facts.
+// The answer is the existing discovery interview kit, with a separate prompt naming each missing fact.
 // A complete input returns exactly the saved case study (tests/fixtures/). The fixture was regenerated in run 19 (R19-35, D80) and again in run 20 round 1b (the case study is now a draft with sorted results, no bracket placeholders and sector questions), because the answer changed on purpose; the file name keeps its old number.
 // In-process through the Netlify function handlers (no network, no deploy): /mcp (mcp.mjs) and the web form endpoint (api.mjs).
 // Run: npm run build, then node --test tests/case-study-missing-facts.test.mjs
@@ -40,9 +40,12 @@ async function viaForm(args) {
 
 const base = { customer_name: "FlowOps", customer_industry: "Logistics", your_product: "RouteIQ", mode: "full" };
 const FACTS = { challenge: FIXTURE_ARGS.challenge, solution: FIXTURE_ARGS.solution, results: FIXTURE_ARGS.results };
-const LABEL = { challenge: "the challenge", solution: "the solution", results: "the results" };
-const list = (miss) => (miss.length === 1 ? LABEL[miss[0]] : miss.slice(0, -1).map((k) => LABEL[k]).join(", ") + " and " + LABEL[miss[miss.length - 1]]);
-const firstLine = (miss) => `Full mode needs the challenge, the solution and the results. Missing: ${list(miss)}. Use the interview questions below to collect them.`;
+const guidance = {
+  challenge: 'the problem the customer faced',
+  solution: 'the change the customer made',
+  results: 'the observed outcomes and their evidence',
+};
+const firstLine = 'Full mode needs the challenge, the solution and the results. Use the interview questions below to collect them.';
 
 const CASES = [
   ["challenge left out", ["challenge"]],
@@ -55,16 +58,17 @@ const CASES = [
 ];
 
 for (const [label, missing] of CASES) {
-  test(`full mode, ${label}: first line names the missing facts, then the discovery kit`, async () => {
+  test(`full mode, ${label}: the prompts name only the missing facts, then the discovery kit`, async () => {
     const args = { ...base };
     for (const k of Object.keys(FACTS)) if (!missing.includes(k)) args[k] = FACTS[k];
     const out = await viaMcp(args);
     const lines = out.split("\n");
-    assert.equal(lines[0], firstLine(missing));
+    assert.equal(lines[0], firstLine);
+    const prompts = missing.map(field => `MISSING: ${field}\nSupply ${guidance[field]}.`);
     assert.equal(lines[1], "");
     // the existing discovery kit follows, exactly as mode "discovery" gives it for the same input
     const kit = await viaMcp({ ...args, mode: "discovery" });
-    assert.equal(lines.slice(2).join("\n"), kit);
+    assert.equal(out, [firstLine, ...prompts, kit].join("\n\n"));
     assert.ok(out.includes("# Case Study Discovery Kit"));
     assert.ok(out.includes("## Customer Interview Questions"));
     // no heading says "not supplied"
@@ -79,7 +83,8 @@ for (const [label, missing] of CASES) {
 test("full mode, a fact that is only spaces counts as missing (the web form trims it away, so both paths agree)", async () => {
   const args = { ...base, challenge: FACTS.challenge, solution: "   ", results: FACTS.results };
   const out = await viaMcp(args);
-  assert.equal(out.split("\n")[0], firstLine(["solution"]));
+  assert.equal(out.split("\n")[0], firstLine);
+  assert.match(out, /^MISSING: solution$/m);
   assert.equal(await viaForm(args), out);
 });
 

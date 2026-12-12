@@ -331,7 +331,7 @@ function metricFor(k: Kit, text: string): string {
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 // Host review 28 Oct 2026: a sentence that qualifies the whole source (synthetic, hypothetical, illustrative, not verified) travels with
 // every piece, because each piece can be shared on its own. It is added as typed, once, to a piece that does not already carry it.
-const CAVEAT = /\b(?:uncontrolled|unmeasured|no numerical improvement|no promise|not a promise|not causal|synthetic|hypothetical|illustrative|fictional|fictitious|unverified|not (?:yet )?verified|not real|for review only|example only|made[- ]up|demonstration (?:statements?|data|inputs?|only|scenario)|no (?:customer )?(?:outcome|result|impact)(?: figure)? (?:is )?(?:available|supplied|confirmed)|(?:customer )?(?:outcome|result) (?:figure )?(?:is |has )?not (?:available|supplied|confirmed|been measured))\b/i;
+const CAVEAT = /\b(?:uncontrolled|unmeasured|(?:was|were|is|are) not measured|no numerical improvement|no promise|not a promise|not causal|synthetic|hypothetical|illustrative|fictional|fictitious|unverified|not (?:yet )?verified|not real|for review only|example only|made[- ]up|demonstration (?:statements?|data|inputs?|only|scenario)|no (?:customer )?(?:outcome|result|impact)(?: figure)? (?:is )?(?:available|supplied|confirmed)|(?:customer )?(?:outcome|result) (?:figure )?(?:is |has )?not (?:available|supplied|confirmed|been measured))\b/i;
 const caveatsOf = (k: Kit): string[] => sentencesOf(k.content).map((s) => s.trim()).filter((s) => CAVEAT.test(s)).slice(0, 2);
 
 function generateFormat(format: string, k: Kit): string {
@@ -564,9 +564,9 @@ const PERSON_NAME = String.raw`${NAME_PART}(?:[ \t]+${NAME_PART}){1,4}`;
 const FULL_NAME = new RegExp(`^${PERSON_NAME}$`, 'u');
 const QUOTED_WORDS = /^(?:"([^"\r\n]+)"|“([^”\r\n]+)”)[.]?$/u;
 const QUOTE_LABEL = /^(?:(?:customer|client|user)\s+)?(?:quote|words|testimonial)(?:\s+(?:from|by)\s+|:\s*)/i;
-const ROLE_OR_GROUP = /\b(?:anonymous|unknown|unnamed|withheld|redacted|customer|client|team|staff|spokesperson|speaker|company|manager|officer|founder|director|controller|consultant|lead|head|vp|ceo|cfo|cto|cmo|inc|ltd|llc)\b/i;
+const ROLE_OR_GROUP = /\b(?:anonymous|unknown|unnamed|withheld|redacted|customer|client|partner|user|reviewer|president|team|staff|spokesperson|speaker|company|manager|officer|founder|director|controller|consultant|lead|head|vp|ceo|cfo|cto|cmo|inc|ltd|llc)\b/i;
 const NAMED_SPEECH = new RegExp(
-  String.raw`(?<![\p{L}\p{M}])(${PERSON_NAME})[ \t]+(?:said|says|wrote|added|recalled)[ \t,:]*("[^"\r\n]+"|“[^”\r\n]+”)|("[^"\r\n]+"|“[^”\r\n]+”)(?:[ \t,]+(?:said|says|wrote)[ \t]+|[ \t]*[\u2013\u2014][ \t]*)(${PERSON_NAME})`,
+  String.raw`(?<![\p{L}\p{M}])(${PERSON_NAME}(?:,[ \t]+[^,;:"“”\r\n]{1,100})?),?[ \t]+(?:said|says|wrote|added|recalled)[ \t,:]*("[^"\r\n]+"|“[^”\r\n]+”)|("[^"\r\n]+"|“[^”\r\n]+”)(?:[ \t,]+(?:said|says|wrote)[ \t]+|[ \t]*[\u2013\u2014][ \t]*)(${PERSON_NAME})`,
   'gu',
 );
 
@@ -574,7 +574,7 @@ function extractCards(k: Kit): ({ text: string; by: string; stat?: false } | { t
   const quotes: { text: string; by: string }[] = [];
   const addQuote = (by: string, raw: string, labelled = false) => {
     const name = by.split(',')[0].trim().replace(/^(?:Dr|Mr|Mrs|Ms|Prof)\.?\s+/, '');
-    if (!FULL_NAME.test(name) || ROLE_OR_GROUP.test(name)) return;
+    if (!FULL_NAME.test(name) || ROLE_OR_GROUP.test(name) || /\bpartner\b/i.test(by)) return;
     const marked = QUOTED_WORDS.exec(raw);
     const text = marked?.[1] ?? marked?.[2] ?? (labelled && !/^["“]/.test(raw) ? raw : '');
     // A quote card uses the actual words. Claims that need editing stay in the source.
@@ -586,17 +586,24 @@ function extractCards(k: Kit): ({ text: string; by: string; stat?: false } | { t
     const proof = /^(?:proof|results?|evidence|customer results?)\s*:\s*/i;
     const items = proof.test(line) ? splitProof(line.replace(proof, '')) : [line];
     for (const item of items) {
-      if (/\bpartner (?:quote|words)\b/i.test(item)) continue;
+      if (/\bpartner (?:quote|words|statement|testimonial)\b|\(partner\b/i.test(item)) continue;
       const label = QUOTE_LABEL.exec(item);
       const attributed = /^([^:"“]{3,120}):[ \t]+(.+?)(?:\s+\((?:customer|client|user) (?:quote|words)\)[.]?)?$/i.exec(label ? item.slice(label[0].length) : item);
       if (attributed) addQuote(attributed[1].trim(), attributed[2], Boolean(label));
-      for (const match of item.matchAll(NAMED_SPEECH)) addQuote(match[1] ?? match[4], match[2] ?? match[3]);
+    }
+    // A comma after "said" can split a proof item. Read direct speech from the original line.
+    for (const match of line.matchAll(NAMED_SPEECH)) {
+      const before = line.slice(0, match.index).split(/[;.!?]/).at(-1)!;
+      const after = line.slice(match.index + match[0].length);
+      if (/\bpartner\b/i.test(before) || /^\s*\(partner\b/i.test(after)) continue;
+      addQuote(match[1] ?? match[4], match[2] ?? match[3]);
     }
   }
 
   const unique = quotes.filter((quote, i) => quotes.findIndex(other => norm(other.text) === norm(quote.text) && other.by === quote.by) === i);
   const stats = unique.length < 3 ? k.proof
     .filter(p => !isPartnerItem(p) && p.kind === 'result' && (p.figure || RESULT_COMPARISON.test(p.text)) && p.shown.length <= 220)
+    .filter(p => !/["“”]|\b(?:quote|said|says|customer words)\b/i.test(p.text))
     .map(p => ({ text: endSentence(p.shown), stat: true as const })) : [];
   return [...unique, ...stats].slice(0, 5);
 }

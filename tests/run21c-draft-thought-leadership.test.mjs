@@ -132,7 +132,7 @@ test("thought_leadership_series draft: every article type writes finished articl
 });
 
 test("thought_leadership_series draft: the source files carry no long or short dash and no healthcare word", () => {
-  for (const f of ["../src/thought-leadership.ts"]) {
+  for (const f of ["../src/thought-leadership.ts", "../dist/thought-leadership.js"]) {
     const s = readFileSync(new URL(f, import.meta.url), "utf8");
     assert.doesNotMatch(s, /[–—]/, f);
     assert.doesNotMatch(s, /\b(?:clinics?|pharmac\w*|healthcare|patients?|hospitals?)\b/i, f);

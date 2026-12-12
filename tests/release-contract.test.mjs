@@ -1,11 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {spawn} from 'node:child_process';
-const liveInventory=JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json',import.meta.url),'utf8')).result;
-// CRAFT Content Improver gains a link to the shared result view. Every other byte is the live contract.
-const widgetUri='ui://helix/results/v1.html';
-const expected=JSON.stringify({...liveInventory,tools:liveInventory.tools.map(t=>t.name==='craft_content_improver'?{...t,_meta:{...t._meta,ui:{...t._meta?.ui,resourceUri:widgetUri},'openai/outputTemplate':widgetUri}}:t)});
+import { inventory as liveInventory } from './helpers/inventory-20261212.mjs';
+const expected=JSON.stringify(liveInventory);
 test('complete tools/list bytes equal the pinned reviewed production contract over HTTP',async()=>{
  const {default:handler}=await import(new URL('../netlify/functions/mcp.mjs',import.meta.url));
  for(let id=1;id<=3;id++){

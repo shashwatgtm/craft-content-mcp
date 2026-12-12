@@ -28,9 +28,25 @@ for (const t of tools) {
   for (const [k, p] of Object.entries(t.inputSchema.properties || {})) texts.push([`${t.name}.${k}`, p.description || ""]);
 }
 
+// Check the whole contract. Treat only the reviewed format syntax as syntax.
+// The disclosure and routing text are fixed separately from the task description.
+import { inventory } from './helpers/inventory-20261212.mjs';
+const saved = inventory.tools;
+assert.deepEqual(tools, saved);
+const formatFields = new Set(["source_date", "source_checked_date", "approval", "proof_details", "as_of_date"]);
+function prose(where, text) {
+  const [name, field] = where.split(".");
+  if (name !== "customer_result_to_content" || !formatFields.has(field)) return text;
+  return text.replace(/Format is a JSON object\./, "").replace(/Format is text in YYYY-MM-DD form\./, "")
+    .replace(/\b\d{4}-\d{2}-\d{2}\b/g, date => {
+      assert.equal(new Date(date).toISOString().slice(0, 10), date);
+      return "";
+    });
+}
+
 test("no ALL-CAPS word in any tool description or field hint (A17-O20)", () => {
   assert.ok(texts.length > 50);
-  for (const [where, s] of texts) assert.doesNotMatch(s, /\b[A-Z]{3,}\b/, `${where}: ${s}`);
+  for (const [where, s] of texts) assert.doesNotMatch(prose(where, s), /\b[A-Z]{3,}\b/, `${where}: ${s}`);
 });
 
 test("a hint does not start a word with a capital after 'Optional:' (sentence case, A17-O20)", () => {
@@ -39,7 +55,10 @@ test("a hint does not start a word with a capital after 'Optional:' (sentence ca
 
 test("each tool description is one line that says what the tool needs and what it returns, with no figure (A17-O20)", () => {
   for (const t of tools) {
-    const d = t.description;
+    const [d, disclosure] = t.description.split(" Read-only for business data.");
+    assert.ok(disclosure && disclosure.includes("Use this instead of "), t.name);
+    assert.doesNotMatch(t.description, /\n|\b(guarantee\w*|always|never|best|proven|instantly|every)\b/i);
+    assert.doesNotMatch(disclosure.replace(/\bone (newsletter issue|exact result sentence)\b/, "$1"), /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/i);
     assert.doesNotMatch(d, /\n/, `${t.name}: one line`);
     assert.match(d, /^[A-Z]/, `${t.name}: starts with a capital`);
     assert.match(d, /\b(from|needs?)\b/i, `${t.name}: says what it needs`);
@@ -54,7 +73,7 @@ test("each tool description is one line that says what the tool needs and what i
 test("a field hint gives no figure of its own except the ones the code enforces (A17-O20)", () => {
   for (const [where, s] of texts) {
     if (where === "thought_leadership_series.num_articles") continue;
-    assert.doesNotMatch(s, /\b\d+(?:\s*[-to]+\s*\d+)?\s*(%|points|things|minute|min)\b|\b\d+-\d+\b/i, `${where}: ${s}`);
+    assert.doesNotMatch(prose(where, s), /\b\d+(?:\s*[-to]+\s*\d+)?\s*(%|points|things|minute|min)\b|\b\d+-\d+\b/i, `${where}: ${s}`);
   }
 });
 

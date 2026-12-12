@@ -58,11 +58,38 @@ test("problem 1: no clinic or dummy-company word in src/ or in tools/list", asyn
   assert.doesNotMatch(JSON.stringify(tl.result.tools), B75);
 });
 
+test("problem 1: no clinic or dummy-company word in dist/ or in tools/list", async () => {
+  for (const f of readdirSync(new URL("../dist/", import.meta.url)).filter((x) => x.endsWith(".js"))) {
+    assert.doesNotMatch(readFileSync(new URL("../dist/" + f, import.meta.url), "utf8"), B75, f);
+  }
+  const tl = await rpc("tools/list", {});
+  assert.doesNotMatch(JSON.stringify(tl.result.tools), B75);
+});
+
 test("one data file: src/verticals.ts is shared and the nine verticals are in it", async () => {
   const v = await import("../dist/verticals.js");
   assert.equal(v.VERTICALS.length, 9);
   assert.deepEqual(v.VERTICALS.map((x) => x.id).sort(), ["ai-native", "cybersecurity", "fintech", "ites", "logistics-tech", "saas", "software", "telecom", "vertical-saas"]);
   assert.match(readFileSync(new URL("../tsconfig.json", import.meta.url), "utf8"), /"rewriteRelativeImportExtensions": true/);
+  assert.equal(v.detectModel("services", "managed SD-WAN").model, "services"); // the input wins over the text
+  assert.equal(v.detectModel(undefined, "managed SD-WAN for branches").model, "connectivity");
+});
+
+test("one data file: dist/verticals.js is shared and the nine verticals are in it", async () => {
+  const v = await import("../dist/verticals.js");
+  assert.equal(v.VERTICALS.length, 9);
+  assert.deepEqual(v.VERTICALS.map((x) => x.id).sort(), ["ai-native", "cybersecurity", "fintech", "ites", "logistics-tech", "saas", "software", "telecom", "vertical-saas"]);
+  // Verify the import extensions in the shipped files directly.
+  let imports = 0;
+  for (const file of readdirSync(new URL('../dist/', import.meta.url)).filter(x => x.endsWith('.js'))) {
+    const code = readFileSync(new URL('../dist/' + file, import.meta.url), 'utf8');
+    for (const [, path] of code.matchAll(/(?:from\s+|import\s*\(?\s*)['"](\.{1,2}\/[^'"]+)['"]/g)) {
+      assert.match(path, /\.js$/, file);
+      assert.ok(readFileSync(new URL('../dist/' + path, import.meta.url)).length, path);
+      imports++;
+    }
+  }
+  assert.ok(imports > 0);
   assert.equal(v.detectModel("services", "managed SD-WAN").model, "services"); // the input wins over the text
   assert.equal(v.detectModel(undefined, "managed SD-WAN for branches").model, "connectivity");
 });

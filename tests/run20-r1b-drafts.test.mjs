@@ -1,4 +1,4 @@
-// Run 20 round 1b (owner decision D92): the eight tools build a draft from the user's inputs plus the sector knowledge in src/verticals.ts,
+// Run 20 round 1b (owner decision D92): the eight tools build a draft from the user's inputs plus the sector knowledge in dist/verticals.js,
 // instead of pasting the inputs into fixed sentence frames. These tests were written for the causes the set T judges found (all 72 answers
 // scored 2): pasted input, cut-off or garbled sentences, bracket placeholders where an input or the sector file can supply the text,
 // other customers' results and recognition presented as one customer's success, one answer pattern for every objection, fake default
@@ -35,6 +35,16 @@ test("one sector reader: src/sector.ts has no reader of its own, and src/vertica
   const v = readFileSync(new URL("../src/verticals.ts", import.meta.url), "utf8");
   assert.match(v, /export function explainSector/);
   assert.match(v, /export interface ReaderInput/);
+});
+
+test("one sector reader: dist/sector.js has no reader of its own, and dist/verticals.js is the shared file", () => {
+  const sector = readFileSync(new URL("../dist/sector.js", import.meta.url), "utf8");
+  assert.doesNotMatch(sector, /pointed/, "the old confirm-only rule is gone");
+  assert.match(sector, /detectVertical\(input\)/);
+  assert.match(sector, /detectModel\(explicitModel, input\)/);
+  const v = readFileSync(new URL("../dist/verticals.js", import.meta.url), "utf8");
+  assert.match(v, /export function explainSector/);
+  assert.match(readFileSync(new URL("../dist/verticals.d.ts", import.meta.url), "utf8"), /export interface ReaderInput/);
 });
 
 test("the seller's fields go first: a security tool sold to banks is cybersecurity, not fintech", async () => {

@@ -40,6 +40,15 @@ test("the measure list is checked for items before it is indexed", async () => {
   assert.match(before, /if \(pool\.length\)/);
 });
 
+test("in the compiled runtime the measure list is checked for items before it is indexed", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../dist/thought-leadership.js", import.meta.url), "utf8");
+  const at = src.indexOf("const m0 = pool[0]");   // run 22 rewrite: the pool of related measures replaced the ranked list
+  assert.ok(at > 0);
+  const before = src.slice(Math.max(0, at - 160), at);
+  assert.match(before, /if \(pool\.length\)/);
+});
+
 // Run 21c round 3 (test first): a topic with a bracket note was cut inside the bracket in the headlines ("A Framework for X (customer Operations").
 test("no headline holds an unclosed bracket", async () => {
   for (const article_type of TYPES) {

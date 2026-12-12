@@ -129,3 +129,9 @@ test("content_repurposer draft: the source file carries no long or short dash an
   assert.doesNotMatch(s, /[–—]/);
   assert.doesNotMatch(s, /\b(?:clinics?|pharmac\w*|healthcare|patients?|hospitals?)\b/i);
 });
+
+test("content_repurposer draft: the compiled file carries no long or short dash and no healthcare word", () => {
+  const s = readFileSync(new URL("../dist/content-repurposer.js", import.meta.url), "utf8");
+  assert.doesNotMatch(s, /[–—]/);
+  assert.doesNotMatch(s, /\b(?:clinics?|pharmac\w*|healthcare|patients?|hospitals?)\b/i);
+});

@@ -196,6 +196,11 @@ export function createServer() {
             const value = request.params.arguments?.[key];
             if (value == null)
                 continue;
+            // Match the hosted limits in netlify/functions/mcp.mjs on stdio too.
+            const limit = ["interview_notes", "source_content", "content"].includes(key) ? 100000 : 4000;
+            if (typeof value === "string" && value.length > limit) {
+                return { isError: true, content: [{ type: "text", text: `Shorten ${readerLabel(key)} to ${limit} characters or fewer.` }] };
+            }
             const wrongType = (spec.type === "string" || spec.type === "boolean") && typeof value !== spec.type;
             const blankNumber = (spec.type === "integer" || spec.type === "number") && typeof value === "string" && !value.trim();
             if (wrongType || blankNumber) {

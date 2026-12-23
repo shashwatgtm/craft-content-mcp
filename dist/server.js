@@ -189,8 +189,22 @@ export function createServer() {
         // Run 20 (D086): the one place where a tools/call reaches a tool, on both the hosted path (netlify/functions/mcp.mjs and
         // api.mjs) and the stdio path (src/index.ts), because all use this server. Markup in what the user typed is made inert once,
         // here; the words stay (src/echo-safe.ts).
+        // Check raw scalar types before placeholder cleanup can erase invalid inputs.
+        // Numeric text still goes through the existing number and range checks.
+        const schema = listedTools.find(t => t.name === name)?.inputSchema;
+        for (const [key, spec] of Object.entries(schema?.properties ?? {})) {
+            const value = request.params.arguments?.[key];
+            if (value == null)
+                continue;
+            const wrongType = (spec.type === "string" || spec.type === "boolean") && typeof value !== spec.type;
+            const blankNumber = (spec.type === "integer" || spec.type === "number") && typeof value === "string" && !value.trim();
+            if (wrongType || blankNumber) {
+                const expected = spec.type === "string" ? "text" : spec.type === "boolean" ? "true or false" : "a number";
+                return { isError: true, content: [{ type: "text", text: `Invalid input. Supply ${expected} for ${readerLabel(key)}.` }] };
+            }
+        }
         let args = reshapeLists(neutraliseDeep(request.params.arguments));
-        const inputEvidence = guardInputs(args, listedTools.find(t => t.name === name)?.inputSchema);
+        const inputEvidence = guardInputs(args, schema);
         args = inputEvidence.args;
         const problem = checkRequiredInputs(name, args);
         if (problem || inputEvidence.stop) {

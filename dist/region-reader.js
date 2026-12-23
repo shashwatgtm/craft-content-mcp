@@ -62,6 +62,7 @@ const COUNTRY_SEEDS = [
     ['india', 'IN', ['India', 'Indian market']],
     ['southeast-asia', 'SG', ['Singapore']], ['southeast-asia', 'ID', ['Indonesia']], ['southeast-asia', 'MY', ['Malaysia']], ['southeast-asia', 'PH', ['Philippines']],
     ['middle-east', 'AE', ['United Arab Emirates', 'UAE']], ['middle-east', 'SA', ['Saudi Arabia']], ['middle-east', 'QA', ['Qatar']], ['middle-east', 'BH', ['Bahrain']], ['middle-east', 'OM', ['Oman']], ['middle-east', 'KW', ['Kuwait']],
+    ['middle-east', 'TN', ['Tunisia']], ['middle-east', 'DZ', ['Algeria']],
     ['middle-east', 'EG', ['Egypt']], ['middle-east', 'MA', ['Morocco']], ['middle-east', 'NG', ['Nigeria']], ['middle-east', 'KE', ['Kenya']],
     ['uk', 'GB', ['United Kingdom', 'UK', 'Britain']],
     ['western-europe', 'DE', ['Germany', 'German market']], ['western-europe', 'FR', ['France']], ['western-europe', 'NL', ['Netherlands']], ['western-europe', 'BE', ['Belgium']], ['western-europe', 'AT', ['Austria']], ['western-europe', 'CH', ['Switzerland']], ['western-europe', 'LU', ['Luxembourg']],
@@ -92,6 +93,7 @@ const GENERAL_ADVICE = ['Who decides and approves:', 'Which country, legal entit
 // Seeds make the named region reader usable before sourced data lands. They are only geography,
 // never legal applicability. Authored country hints extend this list without replacing it.
 const EXTRA_SEEDS = [
+    ['middle-east', 'TN', 'Tunis', 'city'], ['middle-east', 'DZ', 'Algiers', 'city'],
     ['india', 'IN', 'Bengaluru', 'city'], ['india', 'IN', 'Bangalore', 'city'], ['india', 'IN', 'Mumbai', 'city'], ['india', 'IN', 'New Delhi', 'city'], ['india', 'IN', 'INR', 'currency'], ['india', 'IN', 'Indian rupee', 'currency'], ['india', 'IN', 'Reserve Bank of India', 'regulator'], ['india', 'IN', 'RBI', 'regulator'],
     ['southeast-asia', 'SG', 'SGD', 'currency'], ['southeast-asia', 'SG', 'Singapore dollar', 'currency'], ['southeast-asia', 'SG', 'Monetary Authority of Singapore', 'regulator'], ['southeast-asia', 'SG', 'MAS', 'regulator'], ['southeast-asia', 'ID', 'Jakarta', 'city'],
     ['middle-east', 'AE', 'Dubai', 'city'], ['middle-east', 'AE', 'Abu Dhabi', 'city'], ['middle-east', 'AE', 'AED', 'currency'], ['middle-east', 'SA', 'Riyadh', 'city'], ['middle-east', 'SA', 'SAR', 'currency'], ['middle-east', 'SA', 'Saudi Central Bank', 'regulator'],
@@ -102,7 +104,7 @@ const EXTRA_SEEDS = [
 const AMBIGUOUS = /\b(?:USD|EUR|euro|euros|dollars?|Paris|Birmingham|Cambridge|Manchester|Georgia|SEC|APAC|EMEA|Europe|European Union)\b|[$€]/i;
 function clues() {
     const all = REGION_CHOICES.map(r => ({ region: r.id, value: r.name, kind: 'region' }));
-    for (const [region, value] of [['southeast-asia', 'South East Asia'], ['southeast-asia', 'South-East Asia'], ['middle-east', 'Middle Eastern market'], ['western-europe', 'Western European market'], ['north-america', 'North American market']])
+    for (const [region, value] of [['southeast-asia', 'South East Asia'], ['southeast-asia', 'South-East Asia'], ['middle-east', 'Middle Eastern market'], ['middle-east', 'Africa'], ['middle-east', 'East Africa'], ['middle-east', 'West Africa'], ['western-europe', 'Nordics'], ['western-europe', 'Nordic'], ['western-europe', 'Western European market'], ['north-america', 'North American market']])
         all.push({ region, value, kind: 'region' });
     for (const [region, country, names] of COUNTRY_SEEDS)
         for (const value of names)
@@ -228,6 +230,8 @@ function scan(texts, all) {
                     hits.push({ clue, start: m.index, end: m.index + m[0].length });
             const detailed = hits.filter(h => h.clue.kind !== 'region');
             for (const hit of hits) {
+                if (hit.clue.value === 'Africa' && /\b(?:central|southern|sub[ -]saharan)\s+$/i.test(clause.slice(0, hit.start)))
+                    continue;
                 // Longest place name owns its span: New Mexico must not also mean Mexico.
                 if (hits.some(h => h.start <= hit.start && h.end >= hit.end && (h.start < hit.start || h.end > hit.end)))
                     continue;
@@ -458,7 +462,11 @@ function renderNote(n, countries) {
     const again = !!sources && printedSources.has(sources);
     if (sources)
         printedSources.add(sources);
-    return countryScope + n.text + condition + (sources ? (again ? ' Same source as above.' : ' Source: ' + sources + '.') : '');
+    // Keep the dated California text distinct from current legal advice.
+    const text = n.source_ids.includes('HX:US-CA-CPPA-7051')
+        ? "California: the March 2023 text of section 7051 of the CCPA regulations required the business's contract with a service provider to prohibit selling or sharing the personal information, name the specific business purposes, bar use outside the direct business relationship and require the same level of privacy protection. Confirm the current requirements with the privacy reviewer before agreeing to contract terms."
+        : n.text;
+    return countryScope + text + condition + (sources ? (again ? ' Same source as above.' : ' Source: ' + sources + '.') : '');
 }
 export function regionNotes(args) {
     printedSources = new Set();
@@ -475,10 +483,19 @@ export function regionNotes(args) {
         const state = match.jurisdictions.find(j => j.startsWith('US-'));
         const stateName = state ? Object.entries(US_STATES).find(([, code]) => 'US-' + code === state)?.[0] : undefined;
         out.push('', `### ${choice.name}${countryName && countryName !== choice.name ? ' · ' + countryName : ''}${stateName ? ' · ' + stateName : ''}`);
+        if (!country && match.region_id === 'north-america') {
+            out.push('For North America, these notes cover only the United States. Canada and Mexico are outside coverage. Which buyer country applies?');
+            continue;
+        }
         if (!country)
             out.push('Which buyer country applies? Country specific rules are omitted until you name it.');
         if (!data) {
             out.push('Regional industry notes are awaiting source review. Confirm the buyer country and approval requirements before using regional advice.');
+            continue;
+        }
+        // Recognising a market does not authorise advice from a neighbouring country.
+        if (country && !data.reader_hints.countries.some(c => c.code === country)) {
+            out.push(`${countryName} is in scope but has no sourced notes yet. No other country has been substituted.`, '', ...GENERAL_ADVICE);
             continue;
         }
         const vertical = data.verticals.find(x => x.vertical_id === match.vertical_id), subtype = match.subtype_id ? data.subtypes.find(x => x.subtype_id === match.subtype_id) : undefined;

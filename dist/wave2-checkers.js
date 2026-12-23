@@ -1,3 +1,4 @@
+import { neutraliseDeep } from "./echo-safe.js";
 import { escapeText } from "./escape-inputs.js";
 import { text, num, choice, object, array, count, iso, day, validate, evidence, evidenceIssues, report, missingClaims, normalizeQuote, canonicalUrl, hasDash, superlative, placeholder, parseEmails, parseNewsletter, readerText, } from "./checker-common.js";
 const registry = {};
@@ -258,7 +259,8 @@ export function callWaveTool(name, args) {
             ],
         };
     try {
-        const result = entry.run(record);
+        // Keep the original evidence for analysis, then protect both output channels.
+        const result = neutraliseDeep(entry.run(record));
         return {
             content: [{ type: "text", text: readerText(result, escapeText) }],
             structuredContent: result,

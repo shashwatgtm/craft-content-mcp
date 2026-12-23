@@ -1,3 +1,9 @@
+type ApprovedResult = {
+    text: string;
+    sentence: string;
+    hasFigure: boolean;
+    headline?: string;
+};
 export declare function generateCaseStudy(args: {
     your_sector?: string;
     customer_name: string;
@@ -12,5 +18,6 @@ export declare function generateCaseStudy(args: {
     business_model?: string;
     /** Internal only (customer_result_to_content): the results are one locked sentence. Not part of any tool schema. */
     locked_result?: boolean;
-}): string;
+}, approvedResult?: ApprovedResult): string;
+export {};
 //# sourceMappingURL=case-study-generator.d.ts.map

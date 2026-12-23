@@ -30,7 +30,7 @@ const { r: listRes, j: listJson } = await rpc({ jsonrpc: "2.0", id: 0, method: "
 const tools = listJson.result.tools;
 const names = tools.map((t) => t.name);
 // D2: reader labels are independent of the machine schema identifiers.
-const fieldLabel = k => ({average_contract_value:'annual contract value in US dollars',total_potential_companies:'number of potential companies',your_sector:'your selected sector',business_model:'how you charge'}[k] || k.replace(/_/g,' '));
+const fieldLabel = k => ({buyer_view:'your view',buyer_role:'who is writing',average_contract_value:'annual contract value in US dollars',total_potential_companies:'number of potential companies',your_sector:'your selected sector',business_model:'how you charge'}[k] || k.replace(/_/g,' '));
 const toolLabel = name => {const t=tools.find(t=>t.name===name);return t?.title||t?.annotations?.title||name.replace(/_/g,' ')};
 
 

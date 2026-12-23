@@ -169,9 +169,8 @@ export function createServer() {
             tools: {},
         },
     });
-    // List tools handler
-    if (BUILD_PROFILE.profile !== "current")
-        attachWidgets(server);
+    // Cached wave panels remain readable after switching profiles.
+    attachWidgets(server);
     server.setRequestHandler(ListToolsRequestSchema, async () => {
         return { tools: [...listedTools, ...(BUILD_PROFILE.profile === "wave" ? waveTools : []), ...(BUILD_PROFILE.profile === "wave" ? reserveTools() : [])] };
     });

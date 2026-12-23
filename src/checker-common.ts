@@ -1,3 +1,4 @@
+import { euroAmount, euroKey } from './buyer-facts.js';
 // Shared mechanical checker methods. Generated copies stay in the two checker homes.
 export type Row = Record<string, any>;
 export type Schema = {
@@ -174,6 +175,7 @@ export type ClaimToken = {
 };
 export function claimTokens(value: string, includeSmall = false): ClaimToken[] {
   let s = value
+    .replace(new RegExp(euroAmount.source, "gi"), euroKey)
     .toLowerCase()
     .replace(/https?:\/\/\S+/g, " ")
     .replace(/\b\d{4}-\d{2}(?:-\d{2})?\b/g, " ");

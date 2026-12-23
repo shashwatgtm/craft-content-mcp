@@ -51,5 +51,6 @@ export function httpsUrl(s) {
         return false;
     }
 }
-export const paragraphs = (s) => s.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)?.map(x => x.trim()).filter(Boolean) ?? [];
+// A dot inside an amount is not the end of the buyer's sentence.
+export const paragraphs = (s) => s.split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean);
 //# sourceMappingURL=chain-inputs.js.map

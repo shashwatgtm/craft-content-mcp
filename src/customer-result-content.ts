@@ -1,3 +1,4 @@
+import { calendarDates, invalidDate, euroAmount, euroKey } from './buyer-facts.js';
 import { generateCaseStudy } from './case-study-generator.js';
 import { generateContentRepurposer } from './content-repurposer.js';
 import { generateNewsletter } from './newsletter-builder.js';
@@ -73,16 +74,21 @@ export type CustomerResultInput = {
   call_to_action: string; headline?: string;
 };
 type Check = { status: 'pass' | 'fail'; sentence: boolean; missing_view: string[]; derived_numbers: string[]; date_issues: string[]; flags: string[] };
-const metricTokens = (s: string) => s.match(/(?:[$£₹€]\s*)?\d[\d,]*(?:\.\d+)?\s*(?:%|percent|days?|weeks?|months?|years?|hours?|minutes?|seconds?|times|x\b)|[$£₹€]\s*\d[\d,]*(?:\.\d+)?/gi) ?? [];
-const normalMetric = (s: string) => s.toLowerCase().replace(/\s+/g, '');
+const otherMetric = /(?:[$£₹]\s*)?\d[\d,]*(?:\.\d+)?\s*(?:%|percent|days?|weeks?|months?|years?|hours?|minutes?|seconds?|times|x\b)|[$£₹]\s*\d[\d,]*(?:\.\d+)?/;
+const metrics = new RegExp(`${euroAmount.source}|${otherMetric.source}`, 'gi');
+const metricTokens = (s: string) => s.match(metrics) ?? [];
+const normalMetric = (s: string) => euroAmount.test(s) ? euroKey(s) : s.toLowerCase().replace(/\s+/g, '');
 export function weekdayIssues(text: string): string[] {
   const issues: string[] = [];
-  for (const m of text.matchAll(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+(\d{4}-\d{2}-\d{2})\b/g)) {
-    if (!isoDate(m[2]) || new Date(m[2]).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }) !== m[1]) issues.push(`Check the weekday beside ${m[2]}.`);
-  }
-  for (const m of text.matchAll(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+(\d{1,2}\s+[A-Z][a-z]+\s+\d{4}|[A-Z][a-z]+\s+\d{1,2},?\s+\d{4})\b/g)) {
-    const date = new Date(m[2] + ' UTC');
-    if (Number.isNaN(date.getTime()) || date.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }) !== m[1]) issues.push(`Check the weekday beside ${m[2]}.`);
+  for (const { span, index, iso } of calendarDates(text)) {
+    if (!iso) {
+      issues.push(`${span} is not a real date. Check the day, month and year.`);
+      continue;
+    }
+    const weekday = text.slice(0, index).match(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+$/i);
+    if (weekday && new Date(iso).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }).toLowerCase() !== weekday[1].toLowerCase()) {
+      issues.push(`Check the weekday beside ${span}.`);
+    }
   }
   return issues;
 }
@@ -151,6 +157,15 @@ export function runCustomerResult(input: unknown) {
   if (errors.length) return { content: [{ type: 'text', text: errors.join('\n') }], isError: true };
   const a = input as CustomerResultInput;
   if (!(isoDate(a.source_date) || a.source_date === 'not stated') || !isoDate(a.as_of_date) || (a.source_checked_date && !isoDate(a.source_checked_date)) || !httpsUrl(a.source_url)) return { content: [{ type: 'text', text: 'Supply valid dates as year, month and day and an https source link. Use not stated for an unknown publication date.' }], isError: true };
+  // Written approval and renewal dates already have specific hold messages below.
+  const requiresWrittenApproval = a.relationship === 'own_customer' || a.buyer_role === 'vendor' || a.approval.status === 'written';
+  const dateFields = { ...a, ...a.proof_details, approval_date: a.approval.date };
+  for (const [field, value] of Object.entries(dateFields)) {
+    if (requiresWrittenApproval && (field === 'approval_date' || field === 'review_by')) continue;
+    if (typeof value === 'string' && invalidDate(value)) {
+      return { content: [{ type: 'text', text: `The ${field.replace(/_/g, ' ')} contains an invalid date. Check the day, month and year.` }], isError: true };
+    }
+  }
   // GTM stack software goes to the booking; other technology gets the plain decline, as on every other tool (13 Nov 2026).
   const advice = softwareAdvice(a);
   if (advice) return { content: [{ type: 'text', text: advice }] };
@@ -163,9 +178,8 @@ export function runCustomerResult(input: unknown) {
   if (isoDate(a.source_date) && a.source_date > a.as_of_date) hold.push('Check the source date. It is after the run date.');
   if (a.source_checked_date && a.source_checked_date > a.as_of_date) hold.push('Check the source retrieval date. It is after the run date.');
   if (/\bindependent(?:ly)?\b/i.test(a.source_label)) hold.push('A company report, customer record or second hand report cannot be labelled independent verification.');
-  const own = a.relationship === 'own_customer' || a.buyer_role === 'vendor';
   const requiredUses = ASSETS.filter(use => !(a.story_published && use === 'case study'));
-  if (own || a.approval.status === 'written') {
+  if (requiresWrittenApproval) {
     if (a.approval.status !== 'written') hold.push('Written approval is required for your own customer. A public story does not approve new uses.');
     if (!a.approval.approver || /^(?:unknown|not stated|none|tbd|n\/?a|no approval|not approved)$/i.test(a.approval.approver.trim()) || !a.approval.date || !isoDate(a.approval.date) || a.approval.date > a.as_of_date) hold.push('Record who approved the uses and the valid written approval date.');
     for (const use of requiredUses) if (!a.approval.uses?.includes(use)) hold.push(`Get written approval for the ${use}.`);

@@ -1,3 +1,4 @@
+import { calendarDates, euroAmount, euroKey } from './buyer-facts.js';
 import { define, text, bool, choice, object, array, } from "./reserve-common.js";
 import { BANNED, REVIEW, PATTERNS, DATES } from "./voice-rules.js";
 const rx = (name, flags = "gu") => new RegExp(PATTERNS[name], flags);
@@ -156,6 +157,13 @@ export function voiceScan(input, skipQuotes = false, allowed = []) {
             if (!valid || real.slice(0, 3).toLowerCase() !== said)
                 add(input.slice(0, input.indexOf(m[0])).split("\n").length, "date", "banned", m[0], valid ? "that date is a " + real : "not a real date");
         }
+    // The pinned rules above cover weekday pairs. Also check standalone dates.
+    lines.forEach((line, i) => {
+        for (const { span, iso } of calendarDates(line)) {
+            if (!iso && !flags.some(f => f.kind === "date" && f.line === i + 1 && f.span.includes(span)))
+                add(i + 1, "date", "banned", span, "not a real date");
+        }
+    });
     flags.sort((a, b) => a.line - b.line || (a.kind < b.kind ? -1 : a.kind > b.kind ? 1 : 0));
     const g = grade(skipQuotes ? quoteMask(input) : input);
     return {
@@ -230,6 +238,9 @@ export function voiceAudit(a) {
                     !instructions.some((f) => f.line === i + 1))
                     issues.push("Unflagged line " + (i + 1) + " changed.");
             }
+        const euros = (s) => (s.match(new RegExp(euroAmount.source, "gi")) ?? []).map(euroKey);
+        if (JSON.stringify(euros(a.draft)) !== JSON.stringify(euros(a.proposed_revision)))
+            issues.push("The euro amount or currency changed. Check it with the writer.");
         const tokens = (s) => s.match(/https?:\/\/\S+|\b\d+(?:[.,]\d+)*%?\b/g) ?? [];
         if (JSON.stringify(tokens(a.draft)) !==
             JSON.stringify(tokens(a.proposed_revision)))
@@ -267,6 +278,8 @@ export function voiceAudit(a) {
                 proposal.issues.push('Rejected change was applied to the exact span: ' + d.span);
         if (before.flags.some(f => f.kind === 'date' && !decisionFor(f)) && a.proposed_revision !== a.draft)
             proposal.issues.push('Unresolved weekday and date conflict: writer must choose which fact to retain.');
+        if (proposal.after.flags.some((f) => f.kind === "date" && f.rule === "not a real date"))
+            proposal.issues.push("The revision contains an invalid date. Check the day, month and year.");
         if (proposal.issues.length)
             proposal.status = 'REQUIRES_CORRECTION';
     }
@@ -326,11 +339,13 @@ define("handcrafted_voice_check", "Audit a draft from your supplied prose with t
                         f.line,
                         f.span,
                         f.rule,
-                        f.kind === "date" || f.kind === "encoding"
-                            ? "Writer must choose the stated weekday or calendar date; neither is changed silently"
-                            : f.severity === "review"
-                                ? "Review literal meaning before changing"
-                                : "Review this flagged span only",
+                        f.rule === "not a real date"
+                            ? "Check the day, month and year with the writer."
+                            : f.kind === "date" || f.kind === "encoding"
+                                ? "Writer must choose the stated weekday or calendar date; neither is changed silently"
+                                : f.severity === "review"
+                                    ? "Review literal meaning before changing"
+                                    : "Review this flagged span only",
                     ]),
                 },
             },

@@ -1,3 +1,4 @@
+import { invalidDate } from './buyer-facts.js';
 import { guardInputs, holdBuyerCopy } from './input-evidence.js';
 import { attachCustomerResult } from './customer-result-registration.js';
 import { attachChainResults } from './chain-results.js';
@@ -86,6 +87,10 @@ function checkValue(schema, holder, key, path, problems) {
         // Run 12 (R12-21 item 26 and the testimonial_capture fix): a plain hint for the two values people type most.
         const hint = ENUM_HINTS[`${path}=${value.trim().toLowerCase()}`];
         problems.push(`${path} must be one of: ${schema.enum.join(", ")}${hint ? `. ${hint}` : ""}`);
+        return;
+    }
+    if (schema.type === "string" && !schema.enum && typeof value === "string" && invalidDate(value)) {
+        problems.push(`${path.replace(/_/g, " ")} contains an invalid date. Check the day, month and year.`);
         return;
     }
     if (schema.type !== "number" && schema.type !== "integer")

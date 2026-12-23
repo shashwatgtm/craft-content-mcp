@@ -1,3 +1,4 @@
+import { euroAmount, euroKey } from './buyer-facts.js';
 export const text = { type: "string", maxLength: 20000 };
 export const num = { type: "number", minimum: 0 };
 export const choice = (...values) => ({
@@ -139,6 +140,7 @@ const digitWords = {
 };
 export function claimTokens(value, includeSmall = false) {
     let s = value
+        .replace(new RegExp(euroAmount.source, "gi"), euroKey)
         .toLowerCase()
         .replace(/https?:\/\/\S+/g, " ")
         .replace(/\b\d{4}-\d{2}(?:-\d{2})?\b/g, " ");

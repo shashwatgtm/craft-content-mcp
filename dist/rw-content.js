@@ -1,3 +1,4 @@
+import { euroAmount } from './buyer-facts.js';
 import { frictionReading } from './text-signals.js';
 import { readerLabel } from "./text-signals.js";
 // Run 22 (content rewrite): shared writing helpers for newsletter_builder, thought_leadership_series and webinar_script.
@@ -482,7 +483,7 @@ export function readersFit(readers, v) {
     return [...mine].some((w) => theirs.has(w));
 }
 // A figure that is a statistic: a percentage, an amount of money, a multiple, or a count of something (not 24/7, 3PL or 4G).
-export const isStatistic = (t) => STAT.test(t) || /\b\d[\d,.]*\+?\s*(?:x|times|days?|weeks?|months?|years?|hours?|minutes?|seconds?|milliseconds|users|customers|businesses|companies|enterprises|brands|languages|countries|devices|networks|trucks|sites|points?)\b/i.test(t);
+export const isStatistic = (t) => euroAmount.test(t) || STAT.test(t) || /\b\d[\d,.]*\+?\s*(?:x|times|days?|weeks?|months?|years?|hours?|minutes?|seconds?|milliseconds|users|customers|businesses|companies|enterprises|brands|languages|countries|devices|networks|trucks|sites|points?)\b/i.test(t);
 // The shape of a point that is not a whole statement, for the word that has to lead it.
 const ADJ_LEAD = /^(?:accurate|fast|faster|slow|slower|secure|safer|reliable|scalable|compliant|flexible|simple|simpler|easy|easier|open|ready|available|transparent|predictable|cheaper|lower|higher|better|smarter|fully|highly)\s+(?:in|at|with|for|to|than|on|across|under|from|by)\b/i;
 export function shapeOf(p) {

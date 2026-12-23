@@ -33,4 +33,5 @@ export function isoDate(s: string): boolean {
 export function httpsUrl(s: string): boolean {
   try { const u = new URL(s); return u.protocol === 'https:' && !!u.hostname && !u.username && !u.password; } catch { return false; }
 }
-export const paragraphs = (s: string) => s.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g)?.map(x => x.trim()).filter(Boolean) ?? [];
+// A dot inside an amount is not the end of the buyer's sentence.
+export const paragraphs = (s: string) => s.split(/(?<=[.!?])\s+/).map(x => x.trim()).filter(Boolean);

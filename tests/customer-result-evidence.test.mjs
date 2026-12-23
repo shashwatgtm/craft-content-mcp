@@ -7,7 +7,7 @@ const sha = value => createHash('sha256').update(JSON.stringify(value)).digest('
 
 test('every other tool preserves its reviewed MCP response', async () => {
   // The eight reviewed answers include the current region question and the two results views.
-  // The fleet pilot has one measured result with its limit and no named speaker.
+  // Fix 1 renders three verbatim fleet excerpts with the pilot limit and no named speaker.
   const baseline = fixture('other-tool-outputs-20261212.json');
   const samples = fixture('round5-reader-cases.json');
   const { tools } = await rpc('tools/list');
@@ -17,7 +17,8 @@ test('every other tool preserves its reviewed MCP response', async () => {
   for (const { tool, args } of samples) {
     const result = await rpc('tools/call', { name: tool, arguments: args });
     assert.ok(!result.isError, tool);
-    assert.equal(sha(result), baseline.responses[tool], `${tool} changed since ${baseline.base}`);
+    const source = baseline.responseSources[tool] ?? baseline.base;
+    assert.equal(sha(result), baseline.responses[tool], `${tool} changed since ${source}`);
   }
 });
 

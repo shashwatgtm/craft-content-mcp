@@ -179,3 +179,10 @@ for (const [typed, digits] of amounts) {
     });
   }
 }
+
+test('euro normalization preserves currency scales and other outcome units', () => {
+  const exact_sentence = 'The team saved EUR 1.000,50 million and closed 30 tickets.';
+  const audit = text => checkResultAsset(exact_sentence + ' ' + text, { ...known, exact_sentence }).derived_numbers;
+  assert.deepEqual(audit('€1000.50 million across 30 tickets.'), []);
+  assert.deepEqual(audit('€1000.50 across 30 requests.'), ['€1000.50', '30 requests']);
+});

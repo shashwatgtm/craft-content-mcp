@@ -82,6 +82,8 @@ export function contract(tool) {
     if (result.isError) {
       assert.equal(s, undefined);
       assert.equal(meta?.helixResults, undefined);
+      assert.equal(meta?.sections, undefined);
+      assert.equal(meta?.plainText, undefined);
       return;
     }
     if (validate) {
@@ -93,7 +95,11 @@ export function contract(tool) {
       for (const key of Object.keys(expected)) assert.deepEqual(display[key], expected[key]);
       if (tool.name === 'handcrafted_voice_check') {
         const report = display.report;
-        assert.ok(report.data.before.stats);
+        const { stats } = report.data.before;
+        for (const key of ['characters', 'words', 'sentences']) {
+          assert.ok(Number.isInteger(stats[key]) && stats[key] >= 0);
+          assert.ok(text.includes('Stats / ' + key[0].toUpperCase() + key.slice(1) + ': ' + stats[key] + '\n'));
+        }
         assert.match(display.reportStringEncoding, /Markdown/);
         assert.ok(text.includes('# ' + report.title + '\n'));
         for (const section of report.sections) assert.ok(text.includes('## ' + section.heading));

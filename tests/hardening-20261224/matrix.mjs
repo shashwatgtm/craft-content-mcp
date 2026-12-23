@@ -51,10 +51,16 @@ const longFields = ['interview_notes', 'source_content', 'content'];
 function* mutations(path, node, sample) {
   yield ['missing', undefined];
   yield ['wrong type', node.type === 'object' ? 7 : { invalid: true }];
+  yield ['wrong scalar', node.type === 'boolean' ? 'false' : false];
   const empty = node.type === 'array' ? [] : node.type === 'object' ? {} : '';
   yield ['empty', empty];
   if (node.type === 'string') yield ['blank', '   '];
-  if (node.enum) yield ['unknown choice', 'outside_choices'];
+  if (node.enum) {
+    yield ['unknown choice', 'outside_choices'];
+    for (const option of node.enum) yield ['choice ' + option, option];
+  }
+  if (node.minimum !== undefined) yield ['at minimum', node.minimum];
+  if (node.maximum !== undefined) yield ['at maximum', node.maximum];
   if (node.minimum !== undefined) yield ['below minimum', node.minimum - 1];
   if (node.maximum !== undefined) yield ['above maximum', node.maximum + 1];
   if (node.type === 'integer') yield ['fraction', 1.5];
@@ -90,12 +96,18 @@ function parameters(tool, call, check) {
         const required = !validate(change(base, path, undefined)).valid;
         const blank = typeof value === 'string' && !value.trim();
         const refuse = invalid || rule === 'oversize' || (blank && required);
-        const expected = refuse ? true : pattern || blank ? undefined : false;
+        const expected = refuse ? true : (pattern || blank) ? undefined : false;
         const result = await call(name, args);
         check(result);
         outcome(result, expected);
         if (expected !== undefined) {
           assert.throws(() => outcome({ ...result, isError: !expected }, expected), /Unexpected error status/);
+        }
+        if (expected === undefined) {
+          // Either a safe success or a clean refusal. Neither may leak an exception.
+          const copy = structuredClone(result);
+          copy.content[0].text += '\nRangeError: invalid argument';
+          assert.throws(() => check(copy), /Unsafe response/);
         }
         if (pattern) {
           clean(result, pattern);
@@ -126,6 +138,12 @@ export async function suite(profile, payload) {
     const { name } = tool;
     if (profile === 'wave' && !wave.includes(name) && !WIDGETS[name]) continue;
     if (payload === 'full' && !WIDGETS[name]) continue;
+    if (profile === 'wave' && WIDGETS[name]) {
+      assert.deepEqual(tool.outputSchema.required, ['plainText']);
+      assert.equal(tool.outputSchema.properties.plainText.type, 'string');
+    } else {
+      assert.equal(tool.outputSchema, undefined, name);
+    }
     const check = contract(tool);
     test(name + ' result and tampered copies', async () => {
       assert.ok(validator(tool.inputSchema)(examples[name]).valid);
@@ -149,6 +167,9 @@ export async function suite(profile, payload) {
         reject(r => { r.structuredContent.plainText = 3; });
         reject(r => { r.structuredContent.plainText = 'Stale'; });
         reject(r => { (r._meta ?? r.structuredContent).sections = []; });
+        if (name === 'handcrafted_voice_check') {
+          reject(r => { (r._meta ?? r.structuredContent).report.data.before.stats.words = 123456; });
+        }
       } else if (name === 'customer_result_to_content') {
         reject(r => { r.structuredContent.assets[0].text = 'Altered'; r._meta.helixResults.chain = r.structuredContent; });
         reject(r => { r._meta.helixResults.chain = {}; });
@@ -164,7 +185,7 @@ export async function suite(profile, payload) {
       check(result);
       assert.equal(result.structuredContent.inputMode, 'pasted text');
     });
-    if (payload !== 'full') parameters(tool, call, check);
+    parameters(tool, call, check);
   }
   return { client, tools, call };
 }

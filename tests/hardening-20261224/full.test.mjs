@@ -1,2 +1,3 @@
 import { suite } from './matrix.mjs';
-await suite('wave', 'full');
+import { snapshots } from './snapshots.mjs';
+await snapshots(await suite('wave', 'full'), 'wave');

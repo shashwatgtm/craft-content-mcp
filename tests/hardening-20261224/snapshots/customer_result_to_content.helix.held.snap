@@ -1,0 +1,177 @@
+<header>
+<p>Helix GTM Consulting</p>
+<h1 id="title">Turn this customer result into content</h1>
+</header>
+<main>
+<p id="status" role="status" aria-live="polite">
+</p>
+<div id="result">
+<section>
+<h2>Answer card</h2>
+<p>Drafts held. Complete the proof card first.</p>
+</section>
+<section>
+<h2>Check this first</h2>
+<p>Written approval is required for your own customer. A public story does not approve new uses.</p>
+<p>Record who approved the uses and the valid written approval date.</p>
+<p>Get written approval for the case study.</p>
+<p>Get written approval for the post.</p>
+<p>Get written approval for the newsletter section.</p>
+<p>Get written approval for the newsletter issue.</p>
+<table>
+<thead>
+<tr>
+<th>Proof card field</th>
+<th>Your evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Proof card field">Exact sentence</td>
+<td data-label="Your evidence">The pilot report recorded a fall from 12 to 9 days in October 2026.</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Source</td>
+<td data-label="Your evidence">https://example.invalid/evidence</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Source date</td>
+<td data-label="Your evidence">2026-11-02</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Source checked</td>
+<td data-label="Your evidence">2026-11-02</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Source kind</td>
+<td data-label="Your evidence">Customer record, not independently verified</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Measured result</td>
+<td data-label="Your evidence">Reported result, check its definition and scope</td>
+</tr>
+<tr>
+<td data-label="Proof card field">qualifier</td>
+<td data-label="Your evidence">in October 2026</td>
+</tr>
+<tr>
+<td data-label="Proof card field">counted</td>
+<td data-label="Your evidence">Invoice approvals</td>
+</tr>
+<tr>
+<td data-label="Proof card field">definition</td>
+<td data-label="Your evidence">Time to approval</td>
+</tr>
+<tr>
+<td data-label="Proof card field">denominator</td>
+<td data-label="Your evidence">All eligible invoices</td>
+</tr>
+<tr>
+<td data-label="Proof card field">period</td>
+<td data-label="Your evidence">October 2026</td>
+</tr>
+<tr>
+<td data-label="Proof card field">before</td>
+<td data-label="Your evidence">12 days</td>
+</tr>
+<tr>
+<td data-label="Proof card field">fell out</td>
+<td data-label="Your evidence">No exclusions</td>
+</tr>
+<tr>
+<td data-label="Proof card field">reporter</td>
+<td data-label="Your evidence">Finance lead</td>
+</tr>
+<tr>
+<td data-label="Proof card field">review by</td>
+<td data-label="Your evidence">2027-01-31</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Approval</td>
+<td data-label="Your evidence">none</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Approved uses</td>
+<td data-label="Your evidence">not stated</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Approved by</td>
+<td data-label="Your evidence">not stated</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Approval date</td>
+<td data-label="Your evidence">not stated</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Review rule</td>
+<td data-label="Your evidence">The result comes off if no answer by this date.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Read before you use this</h2>
+<p>The server check preserves the supplied words. Read every factual sentence against its source. It does not establish meaning or independent verification. The full server response is below.</p>
+</section>
+</div>
+<section id="controls">
+<h2>Your next action</h2>
+<label for="role">Your role</label>
+<select id="role">
+<option>Founder</option>
+<option>CEO</option>
+<option>CMO</option>
+<option>CRO</option>
+<option>Demand generation head</option>
+</select>
+<p id="role-action">
+</p>
+<p>Use the input specific action above with this responsibility. Ask in the conversation to revise the inputs and run the same tool again.</p>
+<button id="copy" type="button">Copy full server response</button>
+</section>
+<details id="full-panel">
+<summary>Full server response</summary>
+<pre id="full"># Turn this customer result into content
+
+## Answer card
+
+Drafts held. Complete the proof card first.
+
+## Check this first
+
+| Proof card field | Your evidence |
+|---|---|
+| Exact sentence | The pilot report recorded a fall from 12 to 9 days in October 2026. |
+| Source | https://example.invalid/evidence |
+| Source date | 2026-11-02 |
+| Source checked | 2026-11-02 |
+| Source kind | Customer record, not independently verified |
+| Measured result | Reported result, check its definition and scope |
+| qualifier | in October 2026 |
+| counted | Invoice approvals |
+| definition | Time to approval |
+| denominator | All eligible invoices |
+| period | October 2026 |
+| before | 12 days |
+| fell out | No exclusions |
+| reporter | Finance lead |
+| review by | 2027-01-31 |
+| Approval | none |
+| Approved uses | not stated |
+| Approved by | not stated |
+| Approval date | not stated |
+| Review rule | The result comes off if no answer by this date. |
+
+- Written approval is required for your own customer. A public story does not approve new uses.
+- Record who approved the uses and the valid written approval date.
+- Get written approval for the case study.
+- Get written approval for the post.
+- Get written approval for the newsletter section.
+- Get written approval for the newsletter issue.
+</pre>
+</details>
+</main>
+<footer>
+<p>The server produces the result. This view helps you inspect it. No local recalculation or automatic sending.</p>
+<p>For software selection, <a href="https://calendly.com/shashwat-gtmhelix/45min" target="_blank" rel="noopener noreferrer">book 45 minutes</a>.</p>
+</footer>

@@ -1,0 +1,141 @@
+<header>
+<p>Helix GTM Consulting</p>
+<h1 id="title">Handcrafted Voice Check</h1>
+</header>
+<main id="sections">
+<section>
+<h2>Tool result</h2>
+<p>Scan: English wording, readability and date checks</p>
+<p>Banned flags: 0; review flags: 0</p>
+<p>Audience band: Secondary school; approximate grade 5.1</p>
+<p>Next: decide each flagged span while preserving facts and source quotes</p>
+</section>
+<section>
+<h2>Unresolved flags first</h2>
+<table class="evidence-ledger">
+<caption>Unresolved flags first table</caption>
+<thead>
+<tr>
+<th scope="col">Line</th>
+<th scope="col">Span</th>
+<th scope="col">Rule</th>
+<th scope="col">Action</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Supplied editorial decisions</h2>
+<p>No exact span and rule decisions supplied. Accept or reject each wording change; date conflicts also need a writer choice of weekday or calendar date.</p>
+</section>
+<section>
+<h2>Unmatched decisions</h2>
+<p>None supplied</p>
+</section>
+<section>
+<h2>Detailed scan findings</h2>
+<p>Stats / Characters: 204</p>
+<p>Stats / Words: 37</p>
+<p>Stats / Sentences: 5</p>
+<p>Stats / Approx reading grade: 5.1</p>
+<p>Stats / Approx band: secondary school</p>
+<p>Stats / Banned flags: 0</p>
+<p>Stats / Review flags: 0</p>
+<p>Flags: None supplied</p>
+</section>
+<section>
+<h2>Proposed revision check</h2>
+<p>Status: Structural checks pass meaning review required</p>
+<p>Changed Lines: None supplied</p>
+<p>Issues: None supplied</p>
+<p>After / Stats / Characters: 204</p>
+<p>After / Stats / Words: 37</p>
+<p>After / Stats / Sentences: 5</p>
+<p>After / Stats / Approx reading grade: 5.1</p>
+<p>After / Stats / Approx band: secondary school</p>
+<p>After / Stats / Banned flags: 0</p>
+<p>After / Stats / Review flags: 0</p>
+<p>After / Flags: None supplied</p>
+</section>
+<section>
+<h2>Limits</h2>
+<ul>
+<li>Only supplied data was assessed. No page was fetched, model called, message sent or fact independently verified.</li>
+<li>No detector result, authorship judgment or guarantee is made. Pattern matches are editing prompts, not proof that a machine wrote the text.</li>
+<li>Reading grade is an estimate; short texts under 60 words are unstable. Named audience ceilings are example writing guides, not measured standards.</li>
+<li>The scanner cannot verify semantic equivalence, invented causal links or factual truth. A structurally passing revision still requires meaning review.</li>
+<li>Explicit allowed words are kept by caller choice. Quoted source text is masked by default; date checks only flag a question and never modify the quote.</li>
+</ul>
+</section>
+</main>
+<p id="status" role="status">
+</p>
+<section id="viewer-controls">
+<div class="controls">
+<div>
+<label for="filter">Find a section</label>
+<input id="filter" type="search" maxlength="200" autocomplete="off">
+</div>
+<button type="button" id="clear-filter">Clear search</button>
+<button type="button" id="full-toggle" aria-expanded="false" aria-controls="full">Show full text</button>
+</div>
+<p id="filter-status" aria-live="polite">7 of 7 sections shown.</p>
+</section>
+<div id="full" hidden tabindex="0">
+<p>Scan: English wording, readability and date checks</p>
+<p>Banned flags: 0; review flags: 0</p>
+<p>Audience band: Secondary school; approximate grade 5.1</p>
+<p>Next: decide each flagged span while preserving facts and source quotes</p>
+<h1>Handcrafted voice review</h1>
+<h2>Unresolved flags first</h2>
+<table class="evidence-ledger">
+<thead>
+<tr>
+<th scope="col">Line</th>
+<th scope="col">Span</th>
+<th scope="col">Rule</th>
+<th scope="col">Action</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+<h2>Supplied editorial decisions</h2>
+<p>No exact span and rule decisions supplied. Accept or reject each wording change; date conflicts also need a writer choice of weekday or calendar date.</p>
+<h2>Unmatched decisions</h2>
+<p>None supplied</p>
+<h2>Detailed scan findings</h2>
+<p>Stats / Characters: 204</p>
+<p>Stats / Words: 37</p>
+<p>Stats / Sentences: 5</p>
+<p>Stats / Approx reading grade: 5.1</p>
+<p>Stats / Approx band: secondary school</p>
+<p>Stats / Banned flags: 0</p>
+<p>Stats / Review flags: 0</p>
+<p>Flags: None supplied</p>
+<h2>Proposed revision check</h2>
+<p>Status: Structural checks pass meaning review required</p>
+<p>Changed Lines: None supplied</p>
+<p>Issues: None supplied</p>
+<p>After / Stats / Characters: 204</p>
+<p>After / Stats / Words: 37</p>
+<p>After / Stats / Sentences: 5</p>
+<p>After / Stats / Approx reading grade: 5.1</p>
+<p>After / Stats / Approx band: secondary school</p>
+<p>After / Stats / Banned flags: 0</p>
+<p>After / Stats / Review flags: 0</p>
+<p>After / Flags: None supplied</p>
+<h2>Limits</h2>
+<ul>
+<li>Only supplied data was assessed. No page was fetched, model called, message sent or fact independently verified.</li>
+<li>No detector result, authorship judgment or guarantee is made. Pattern matches are editing prompts, not proof that a machine wrote the text.</li>
+<li>Reading grade is an estimate; short texts under 60 words are unstable. Named audience ceilings are example writing guides, not measured standards.</li>
+<li>The scanner cannot verify semantic equivalence, invented causal links or factual truth. A structurally passing revision still requires meaning review.</li>
+<li>Explicit allowed words are kept by caller choice. Quoted source text is masked by default; date checks only flag a question and never modify the quote.</li>
+</ul>
+</div>
+<footer>
+<p>The full text preserves the tool response. Table values are displayed without recalculation.</p>
+</footer>

@@ -1,2 +1,3 @@
 import { suite } from './matrix.mjs';
-await suite('current');
+import { snapshots } from './snapshots.mjs';
+await snapshots(await suite('current'), 'current');

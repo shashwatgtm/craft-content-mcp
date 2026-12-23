@@ -1,0 +1,220 @@
+<header>
+<p>Helix GTM Consulting</p>
+<h1 id="title">Content Repurposer</h1>
+</header>
+<main>
+<p id="status" role="status" aria-live="polite">
+</p>
+<div id="result">
+<section>
+<h2>Content Repurposing Kit</h2>
+<p>Draft only. Before you use it: confirm the source URL for the "Read the full blog post" line of the newsletter section before sending. Supply confirmed Reader action, Source URL and Sender as labelled lines in the source notes.</p>
+</section>
+<p>Pick a format to read. Nothing is sent or published. Check the source and the publication permission first.</p>
+<label>Format</label>
+<select id="format">
+<option value="0">LinkedIn Post</option>
+<option value="1">Newsletter Section</option>
+</select>
+<div>
+</div>
+<details>
+<summary>Source, proof and audience notes</summary>
+<section>
+<h2>Source Notes</h2>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Attribute">Source Type</td>
+<td data-label="Value">blog post</td>
+</tr>
+<tr>
+<td data-label="Attribute">Word Count</td>
+<td data-label="Value">37</td>
+</tr>
+<tr>
+<td data-label="Attribute">Key Points Found</td>
+<td data-label="Value">3</td>
+</tr>
+<tr>
+<td data-label="Attribute">Proof Items Found</td>
+<td data-label="Value">1 (1 usable as results or quotes, 0 kept out: none)</td>
+</tr>
+<tr>
+<td data-label="Attribute">Brand Voice</td>
+<td data-label="Value">professional</td>
+</tr>
+<tr>
+<td data-label="Attribute">Core Message</td>
+<td data-label="Value">Assign one reviewer to each queue.</td>
+</tr>
+<tr>
+<td data-label="Attribute">Formats</td>
+<td data-label="Value">Custom selection</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Key Points Extracted</h2>
+<p>1. Invoices wait in an unassigned queue</p>
+<p>2. A reviewer checks the queue each morning</p>
+<p>3. The pilot report recorded a fall from 12 to 9 days in October 2026</p>
+<p>*Chosen as whole sentences from your source, in its order. In the posts and tweets a sentence over 260 characters is shortened at a clause boundary; the list above and the blog summary keep the longer form.*</p>
+<p>Brand voice (professional): plain and formal greeting, sign-off and closing question; the sentences taken from your source are kept as you wrote them.</p>
+</section>
+<section>
+<h2>Proof Used</h2>
+<p>- The pilot report recorded a fall from 12 to 9 days in October 2026. *(a result)*</p>
+<p>No hashtag is suggested: the text names no brand and no sector term. Add the brand name and one term your readers search for.</p>
+</section>
+<section>
+<h2>Sector Notes</h2>
+</section>
+<section>
+<h2>Audience Notes</h2>
+<p>*Sector: not set: your selected sector is other, so the wording is neutral B2B.*</p>
+<p>- Name the audience or the product category in the source to get notes in the sector's own language.</p>
+</section>
+<section>
+<h2>Reading the answer</h2>
+<p>These drafts support reuse of “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026\. Assign one reviewer to each queue. Read the review guide”. Changing format does not validate the result or permit a broader claim. Preserve the sample, period and study limitations supplied in the source in every destination. The conclusion needs review if the original record contradicts the result, permission changes or a channel version drops a qualification.</p>
+</section>
+<section>
+<h2>Decisions by role</h2>
+<p>Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.</p>
+<p>Founder: ask the source owner to verify “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026\. Assign one reviewer to each queue. Read the review guide” before endorsing derived claims; keep each observation within its recorded scope.</p>
+<p>CEO: confirm the approver and permitted uses of “blog post” with the content owner; do not infer permission from having the source text.</p>
+<p>CMO: compare each draft with “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026\. Assign one reviewer to each queue. Read the review guide”; check that the baseline, period and caveat survive editing before approval.</p>
+<p>CRO: ask the buyer which decision “Assign one reviewer to each queue” supports; hold wider outcome promises until comparable evidence is available.</p>
+<p>Demand generation head: test the requested action from “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026\. Assign one reviewer to each queue. Read the review guide” in each destination; verify the link and that no channel implies stronger evidence than the source.</p>
+<p>Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</p>
+</section>
+</details>
+</div>
+<section id="controls">
+<div id="role-controls">
+<h2>Your next action</h2>
+<label for="role">Your role</label>
+<select id="role">
+<option>Founder</option>
+<option>CEO</option>
+<option>CMO</option>
+<option>CRO</option>
+<option>Demand generation head</option>
+</select>
+<p id="role-action">
+</p>
+<p>Use the input specific action above with this responsibility. Ask in the conversation to revise the inputs and run the same tool again.</p>
+</div>
+<button id="copy" type="button">Copy full server response</button>
+</section>
+<details id="full-panel">
+<summary>Full server response</summary>
+<pre id="full"># Content Repurposing Kit
+
+Draft only. Before you use it: confirm the source URL for the "Read the full blog post" line of the newsletter section before sending. Supply confirmed Reader action, Source URL and Sender as labelled lines in the source notes.
+
+## Repurposed Content
+
+
+### LinkedIn Post
+
+---
+
+Invoices wait in an unassigned queue.
+
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Assign one reviewer to each queue.
+
+---
+
+
+### Newsletter Section
+
+**Newsletter section held for completion:** confirm the reader action and source link before using this draft.
+
+---
+
+Invoices wait in an unassigned queue.
+
+- The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Result: The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Assign one reviewer to each queue.
+
+---
+
+
+---
+
+## Source Notes
+
+| Attribute | Value |
+|-----------|-------|
+| **Source Type** | blog post |
+| **Word Count** | 37 |
+| **Key Points Found** | 3 |
+| **Proof Items Found** | 1 (1 usable as results or quotes, 0 kept out: none) |
+| **Brand Voice** | professional |
+| **Core Message** | Assign one reviewer to each queue. |
+| **Formats** | Custom selection |
+
+### Key Points Extracted
+1. Invoices wait in an unassigned queue
+2. A reviewer checks the queue each morning
+3. The pilot report recorded a fall from 12 to 9 days in October 2026
+
+*Chosen as whole sentences from your source, in its order. In the posts and tweets a sentence over 260 characters is shortened at a clause boundary; the list above and the blog summary keep the longer form.*
+
+**Brand voice (professional):** plain and formal greeting, sign-off and closing question; the sentences taken from your source are kept as you wrote them.
+
+### Proof Used
+- The pilot report recorded a fall from 12 to 9 days in October 2026. *(a result)*
+
+No hashtag is suggested: the text names no brand and no sector term. Add the brand name and one term your readers search for.
+
+---
+
+## Sector Notes
+
+### Audience Notes
+
+*Sector: not set: your selected sector is other, so the wording is neutral B2B.*
+- Name the audience or the product category in the source to get notes in the sector's own language.
+
+
+## Reading the answer
+
+These drafts support reuse of “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026\. Assign one reviewer to each queue. Read the review guide”. Changing format does not validate the result or permit a broader claim. Preserve the sample, period and study limitations supplied in the source in every destination. The conclusion needs review if the original record contradicts the result, permission changes or a channel version drops a qualification.
+
+## Decisions by role
+
+Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.
+
+Founder: ask the source owner to verify “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026\. Assign one reviewer to each queue. Read the review guide” before endorsing derived claims; keep each observation within its recorded scope.
+
+CEO: confirm the approver and permitted uses of “blog post” with the content owner; do not infer permission from having the source text.
+
+CMO: compare each draft with “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026\. Assign one reviewer to each queue. Read the review guide”; check that the baseline, period and caveat survive editing before approval.
+
+CRO: ask the buyer which decision “Assign one reviewer to each queue” supports; hold wider outcome promises until comparable evidence is available.
+
+Demand generation head: test the requested action from “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026\. Assign one reviewer to each queue. Read the review guide” in each destination; verify the link and that no channel implies stronger evidence than the source.
+
+
+Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</pre>
+</details>
+</main>
+<footer>
+<p>The server produces the result. This view helps you inspect it. No local recalculation or automatic sending.</p>
+<p>For software selection, <a href="https://calendly.com/shashwat-gtmhelix/45min" target="_blank" rel="noopener noreferrer">book 45 minutes</a>.</p>
+</footer>

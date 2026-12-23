@@ -1,4 +1,5 @@
 import { missingInput } from './missing-input.js';
+import { euroAmount } from './buyer-facts.js';
 import { isPlaceholder } from './input-evidence.js';
 import { frictionReading, readSignal, illustrativeProof } from './text-signals.js';
 import { quotedPassages } from './text-signals.js';
@@ -275,7 +276,8 @@ function generateFromNotes(notes, customerName, industry, product, quote, given,
     const solution = given.solution?.trim() || solutionMatches.slice(0, 2).join(' ') || '';
     // Look for results indicators
     // a figure starts at its first digit: "99.5%" is never read from its "5%"
-    const resultsMatches = fromIndicator(notes, /(?<![\d.,])\d+(?:[.,]\d+)*%|\$\d+|(?<![\d.,])\d+x\b|reduced|increased|improved|saved|grew|achieved/i);
+    const resultIndicator = /(?<![\d.,])\d+(?:[.,]\d+)*%|\$\d+|(?<![\d.,])\d+x\b|reduced|increased|improved|saved|grew|achieved/i;
+    const resultsMatches = fromIndicator(notes, new RegExp(`${resultIndicator.source}|${euroAmount.source}`, 'i'));
     const results = given.results?.trim() || resultsMatches.slice(0, 3).join('; ') || '';
     // Look for quotes
     const foundQuotes = quotedPassages(notes);

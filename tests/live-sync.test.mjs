@@ -41,5 +41,7 @@ test('customer result links point directly to their destination without a 301', 
   const links = [...html.matchAll(/href="([^"]+)"/g)].filter(([,href]) => !href.startsWith('#')).map(([,href]) =>
     new URL(href, 'https://craft-content.gtmhelix.com/tools/customer-result-to-content/').href.split('#')[0]);
   assert.ok(links.length);
+  assert.ok(html.includes('property="og:url" content="' + root + 'customer-result-to-content/"'));
+  assert.doesNotMatch(html, /https:\/\/craft-content\.gtmhelix\.com\/tools\/customer-result-to-content\/(?=["#])/);
   assert.deepEqual(links.filter(url => redirects.has(url)), []);
 });

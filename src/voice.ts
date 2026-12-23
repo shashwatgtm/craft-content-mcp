@@ -1,3 +1,4 @@
+import { calendarDates, euroAmount, euroKey } from './buyer-facts.js';
 import {
   define,
   text,
@@ -267,6 +268,13 @@ export function voiceScan(
           valid ? "that date is a " + real : "not a real date",
         );
     }
+  // The pinned rules above cover weekday pairs. Also check standalone dates.
+  lines.forEach((line, i) => {
+    for (const { span, iso } of calendarDates(line)) {
+      if (!iso && !flags.some(f => f.kind === "date" && f.line === i + 1 && f.span.includes(span)))
+        add(i + 1, "date", "banned", span, "not a real date");
+    }
+  });
   flags.sort(
     (a, b) =>
       a.line - b.line || (a.kind < b.kind ? -1 : a.kind > b.kind ? 1 : 0),
@@ -354,6 +362,9 @@ export function voiceAudit(a: Row) {
         )
           issues.push("Unflagged line " + (i + 1) + " changed.");
       }
+    const euros = (s: string) => (s.match(new RegExp(euroAmount.source, "gi")) ?? []).map(euroKey);
+    if (JSON.stringify(euros(a.draft)) !== JSON.stringify(euros(a.proposed_revision)))
+      issues.push("The euro amount or currency changed. Check it with the writer.");
     const tokens = (s: string) =>
       s.match(/https?:\/\/\S+|\b\d+(?:[.,]\d+)*%?\b/g) ?? [];
     if (
@@ -396,6 +407,8 @@ export function voiceAudit(a: Row) {
   if (proposal) {
     for (const d of resolved.filter(d=>d.decision==='reject')) if (!a.proposed_revision.includes(d.span)) proposal.issues.push('Rejected change was applied to the exact span: '+d.span);
     if (before.flags.some(f=>f.kind==='date'&&!decisionFor(f)) && a.proposed_revision!==a.draft) proposal.issues.push('Unresolved weekday and date conflict: writer must choose which fact to retain.');
+    if (proposal.after.flags.some((f: Row) => f.kind === "date" && f.rule === "not a real date"))
+      proposal.issues.push("The revision contains an invalid date. Check the day, month and year.");
     if (proposal.issues.length) proposal.status='REQUIRES_CORRECTION';
   }
   return {
@@ -469,7 +482,9 @@ define(
               f.line,
               f.span,
               f.rule,
-              f.kind === "date" || f.kind === "encoding"
+              f.rule === "not a real date"
+                ? "Check the day, month and year with the writer."
+                : f.kind === "date" || f.kind === "encoding"
                 ? "Writer must choose the stated weekday or calendar date; neither is changed silently"
                 : f.severity === "review"
                   ? "Review literal meaning before changing"

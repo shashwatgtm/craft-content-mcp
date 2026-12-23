@@ -1,3 +1,4 @@
+import { invalidDate } from './buyer-facts.js';
 import { escapeText } from "./escape-inputs.js";
 import { text, num, choice, object, array, count, iso, day, validate, evidence, evidenceIssues, report, missingClaims, normalizeQuote, canonicalUrl, hasDash, superlative, placeholder, parseEmails, parseNewsletter, readerText, } from "./checker-common.js";
 const registry = {};
@@ -33,10 +34,18 @@ define("launch_copy_check", "Checks pasted draft lines or launch assets from you
     })),
 }, ["assets", "claims", "dates", "quotes"]), (a) => {
     const issues = evidenceIssues(a.claims, a.as_of), excerpts = a.claims.map((c) => c.excerpt).join("\n");
+    if (a.as_of && !iso(a.as_of) && !a.dates.length)
+        issues.push("The review date is invalid. Check the day, month and year.");
+    a.claims.forEach((claim, i) => {
+        if (invalidDate(claim.claim) || invalidDate(claim.excerpt))
+            issues.push(`Evidence ${i + 1} contains an invalid date.`);
+    });
     const counts = a.assets.map((x, i) => {
         const label = "Asset " + (i + 1) + ": ", characters = [...x.text].length;
         if (x.character_limit !== undefined && characters > x.character_limit)
             issues.push(label + "over supplied character limit");
+        if (invalidDate(x.text))
+            issues.push(label + "invalid date in the text");
         if (hasDash(x.text))
             issues.push(label + "contains a dash");
         if (superlative(x.text))
@@ -65,6 +74,8 @@ define("launch_copy_check", "Checks pasted draft lines or launch assets from you
         return { ...d, actual };
     });
     a.quotes.forEach((q, i) => {
+        if (invalidDate(q.text))
+            issues.push(`Quote ${i + 1} contains an invalid date.`);
         if (q.approval !== "approved_by_speaker")
             issues.push("Quote " + (i + 1) + ": speaker approval unresolved");
     });
@@ -112,6 +123,8 @@ define("newsletter_source_check", "Checks story records or pasted issue text fro
         seen.add(key);
         if (!iso(x.date ?? "") || x.date < a.cutoff || x.date > a.issue_date)
             issues.push(label + "outside recency window or invalid date");
+        if ([x.title, x.excerpt, x.quote, x.take, x.why_it_matters].some(value => value && invalidDate(value)))
+            issues.push(label + "invalid date in the story text");
         const matches = !x.quote || normalizeQuote(x.excerpt).includes(normalizeQuote(x.quote));
         if (!matches)
             issues.push(label +

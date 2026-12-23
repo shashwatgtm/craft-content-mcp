@@ -71,6 +71,7 @@ export function tagsFor(text, brand, v) {
 }
 const VENDOR_SENTENCE = /^(?:[A-Z][\w&.-]*(?:\s[A-Z][\w&.-]*)?\s+(?:is|are|helps?|gives|lets|makes|provides|offers|builds|sells|runs|sends|turns|connects|automates)\b|At [A-Z][\w&.-]*(?:\s[A-Z][\w&.-]*)? we (?:built|build|make|made|offer|sell))/;
 const COMPARISON_VALUE = '(?:\\d+(?:\\.\\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)';
+const UNMEASURED = /\b(?:unmeasured|no numerical improvement|not (?:yet )?(?:been )?measured)\b/i;
 const RESULT_COMPARISON = new RegExp(`\\bfrom\\s+${COMPARISON_VALUE}\\s+(?:[a-z]+\\s+){0,3}to\\s+${COMPARISON_VALUE}\\b|\\b(?:took|recorded|measured)\\s+${COMPARISON_VALUE}\\s+(?:[a-z]+\\s+){0,4}instead of\\s+${COMPARISON_VALUE}\\b`, 'i');
 export function generateContentRepurposer(args, approvedResult) {
     const claimsRemoved = [];
@@ -96,7 +97,13 @@ export function generateContentRepurposer(args, approvedResult) {
     const proofParas = paras.filter((l) => /^(?:proof|results?|evidence|customer results?)\s*:/i.test(l));
     const proof = parseProof(proofParas.map((l) => l.replace(/^[A-Za-z ]+:\s*/, '')).join('\n'));
     const body = paras.filter((l) => !proofParas.includes(l)).join('\n');
-    if (!proofParas.length) {
+    // A separate sentence can withdraw the apparent result of a comparison.
+    if (UNMEASURED.test(content)) {
+        for (const item of proof)
+            if (item.kind === 'result')
+                item.kind = 'missing';
+    }
+    else if (!proofParas.length) {
         for (const sentence of sentencesOf(body)) {
             if (!/\b(?:pilot|customer|team|cohort|study)\b/i.test(sentence) || !RESULT_COMPARISON.test(sentence))
                 continue;
@@ -525,13 +532,11 @@ ${k.v ? `- Measures this audience watches: ${proseJoin(k.v.metrics.slice(0, 3))}
 `,
         quote_cards: () => {
             const cards = extractCards(k);
-            const scope = sentencesOf(k.content).filter(sentence => /^(?:this|the) (?:measurement|result|sample) (?:came|comes|is) from\b|\b(?:has|have) not measured\b/i.test(sentence.trim()));
+            const scope = sentencesOf(k.content).filter(sentence => CAVEAT.test(sentence) || UNMEASURED.test(sentence) || /^(?:this|the) (?:measurement|result|sample) (?:came|comes|is) from\b/i.test(sentence));
             const rendered = cards.map((card, i) => {
-                const copy = card.stat ? `**Stat Card ${i + 1}:**\n> ${card.text}\n` : `**Quote Card ${i + 1}:**\n> "${card.text}"\n>\n> ${card.by}\n`;
-                const limits = missingIn([card.text]);
-                if (card.stat)
-                    limits.push(...scope.filter(sentence => !norm(card.text).includes(norm(sentence))).map(endSentence));
-                return copy + dedupe(limits).map(sentence => `Source limit: ${sentence}\n`).join('');
+                const copy = card.stat ? `**Stat Card ${i + 1}:**\n> ${card.text}\n` : `**Quote Card ${i + 1}:**\n> "${card.text}"${card.by ? `\n>\n> ${card.by}` : ''}\n`;
+                const limits = scope.filter(sentence => !norm(card.text).includes(norm(sentence))).map(endSentence);
+                return copy + [...new Set(limits)].map(sentence => `Source limit: ${sentence}\n`).join('');
             });
             return `
 ### Quote Cards
@@ -586,14 +591,17 @@ const NAMED_SPEECH = new RegExp(String.raw `(?<![\p{L}\p{M}])(${PERSON_NAME})[ \
 function extractCards(k) {
     const quotes = [];
     const addQuote = (by, raw, labelled = false) => {
-        const name = by.split(',')[0].trim().replace(/^(?:Dr|Mr|Mrs|Ms|Prof)\.?\s+/, '');
-        if (!FULL_NAME.test(name) || ROLE_OR_GROUP.test(name))
-            return;
+        if (by) {
+            const name = by.split(',')[0].trim().replace(/^(?:Dr|Mr|Mrs|Ms|Prof)\.?\s+/, '');
+            if (!FULL_NAME.test(name) || ROLE_OR_GROUP.test(name))
+                return;
+        }
         const marked = QUOTED_WORDS.exec(raw);
         const text = marked?.[1] ?? marked?.[2] ?? (labelled && !/^["“]/.test(raw) ? raw : '');
         // A quote card uses the actual words. Claims that need editing stay in the source.
-        if (text && text.length <= 220 && !softenClaims(text).removed.length)
-            quotes.push({ text, by });
+        if (text && text.length <= 220 && k.source.includes(text) && !softenClaims(text).removed.length) {
+            quotes.push({ text, by: by ?? 'Customer quote' });
+        }
     };
     for (const rawLine of k.source.split(/\r?\n/)) {
         const line = rawLine.trim();
@@ -606,13 +614,34 @@ function extractCards(k) {
             const attributed = /^([^:"“]{3,120}):[ \t]+(.+?)(?:\s+\((?:customer|client|user) (?:quote|words)\)[.]?)?$/i.exec(label ? item.slice(label[0].length) : item);
             if (attributed)
                 addQuote(attributed[1].trim(), attributed[2], Boolean(label));
+            else if (label && /^customer (?:quote|words):/i.test(label[0])) {
+                const words = item.slice(label[0].length).replace(/\s+\(customer (?:quote|words)\)\.?$/i, '').trim();
+                addQuote(undefined, words, true);
+            }
             for (const match of item.matchAll(NAMED_SPEECH))
                 addQuote(match[1] ?? match[4], match[2] ?? match[3]);
+        }
+    }
+    // A written source can be quoted without attributing its prose to a customer.
+    // Match complete original sentences so edited key points cannot become quotes.
+    const unmeasured = UNMEASURED.test(k.content);
+    const comparison = k.proof.some(p => p.kind === 'result' && RESULT_COMPARISON.test(p.text));
+    if (!quotes.length && !k.kind.endsWith('transcript') && (unmeasured || comparison)) {
+        for (const sentence of sentencesOf(k.source)) {
+            const text = sentence.replace(/\.$/, '');
+            if (text.length > 180 || /[:"“”]|\bpartner\b/i.test(text))
+                continue;
+            if (unmeasured ? !UNMEASURED.test(text) : !k.points.includes(text))
+                continue;
+            quotes.push({ text });
+            if (unmeasured)
+                break; // The remaining limitations accompany this excerpt.
         }
     }
     const unique = quotes.filter((quote, i) => quotes.findIndex(other => norm(other.text) === norm(quote.text) && other.by === quote.by) === i);
     const stats = unique.length < 3 ? k.proof
         .filter(p => !isPartnerItem(p) && p.kind === 'result' && (p.figure || RESULT_COMPARISON.test(p.text)) && p.shown.length <= 220)
+        .filter(p => !unique.some(q => norm(q.text) === norm(p.shown)))
         .map(p => ({ text: endSentence(p.shown), stat: true })) : [];
     return [...unique, ...stats].slice(0, 5);
 }

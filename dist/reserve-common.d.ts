@@ -76,7 +76,7 @@ export declare const reserveTools: () => {
         openWorldHint?: boolean | undefined;
     } | undefined;
     execution?: {
-        taskSupport?: "optional" | "required" | "forbidden" | undefined;
+        taskSupport?: "required" | "optional" | "forbidden" | undefined;
     } | undefined;
     _meta?: {
         [x: string]: unknown;

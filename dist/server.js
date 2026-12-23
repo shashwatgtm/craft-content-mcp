@@ -25,7 +25,7 @@ import { explainSector } from './verticals.js';
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { CallToolRequestSchema, ListToolsRequestSchema, } from "@modelcontextprotocol/sdk/types.js";
 import { tools } from "./tools.js";
-import { neutraliseDeep } from "./echo-safe.js";
+import { containsCodeMarker, neutraliseDeep } from "./echo-safe.js";
 import { reshapeLists } from "./list-shape.js";
 import { generateCaseStudy } from "./case-study-generator.js";
 import { generateNewsletter } from "./newsletter-builder.js";
@@ -181,6 +181,9 @@ export function createServer() {
     });
     // Call tool handler
     server.setRequestHandler(CallToolRequestSchema, async (request) => {
+        if (containsCodeMarker(request.params.arguments)) {
+            return { isError: true, content: [{ type: "text", text: "Supply plain text without code markers." }] };
+        }
         if (BUILD_PROFILE.profile === "wave" && isReserveTool(request.params.name))
             return callReserveTool(request.params.name, request.params.arguments);
         if (BUILD_PROFILE.profile === "wave" && isWaveTool(request.params.name))

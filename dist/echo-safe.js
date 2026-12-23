@@ -246,4 +246,12 @@ export function neutraliseDeep(value) {
     }
     return value;
 }
+// These tools pass text on to other writers. Reject SQL statement markers
+// without quoting or rewriting an immutable result sentence.
+export function containsCodeMarker(value) {
+    if (typeof value === "string") {
+        return /(?:['"]\s*(?:or|and)\s+['"]?\d+['"]?\s*=|(?:^|;)\s*drop\s+table\b|\bunion\s+(?:all\s+)?select\b)/i.test(value);
+    }
+    return !!value && typeof value === "object" && Object.values(value).some(containsCodeMarker);
+}
 //# sourceMappingURL=echo-safe.js.map

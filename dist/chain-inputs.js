@@ -1,3 +1,4 @@
+import { containsCodeMarker } from './echo-safe.js';
 import { quoteIfInstruction } from './escape-inputs.js';
 export const textField = (description, maxLength = 4000) => ({ type: 'string', minLength: 1, maxLength, description });
 export function validateChain(value, schema, path = 'Brief') {
@@ -34,6 +35,8 @@ export function validateChain(value, schema, path = 'Brief') {
     if (typeof value === 'string') {
         if (value.trim().length < (schema.minLength ?? 0) || value.length > (schema.maxLength ?? 12000))
             return [`${path}: supply complete text within the stated length.`];
+        if (containsCodeMarker(value))
+            return [`${path}: supply plain text without code markers.`];
         if (quoteIfInstruction(value) !== value)
             return [`${path}: supply evidence without instructions to the assistant.`];
         // Refuse markup rather than changing an immutable proof sentence during escaping.

@@ -8,5 +8,5 @@ export declare function generateNewsletter(args: {
     tone?: string;
     previous_topics?: string;
     your_product?: string;
-}): string;
+}, approvedResult?: string): string;
 //# sourceMappingURL=newsletter-builder.d.ts.map

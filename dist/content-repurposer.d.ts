@@ -11,5 +11,8 @@ export declare function generateContentRepurposer(args: {
     target_formats?: string;
     brand_voice?: string;
     key_message?: string;
+}, approvedResult?: {
+    text: string;
+    sentence: string;
 }): string;
 //# sourceMappingURL=content-repurposer.d.ts.map

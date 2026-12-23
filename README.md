@@ -211,6 +211,18 @@ The same tools are also available as a hosted MCP server, so they work in Claude
 
 The npm package (stdio) and the hosted server run the same `createServer()` code in `src/server.ts`.
 
+### Check result panel addresses
+
+From a source checkout with dependencies installed, run this against a stateless MCP server that returns JSON. Replace the example URL with the server you want to check.
+
+```sh
+scripts/check-panel-addresses http://localhost:3000/mcp
+```
+
+The script calls `tools/list`, then `resources/read` for each distinct panel in either metadata field and every recorded alias in `src/legacy-panel-addresses.ts`. It prints a result for each address and exits with a nonzero status on error, missing HTML, a mismatched URI or an empty panel inventory. It calls no tools.
+
+The default build still lists only `ui://helix/results/v1.html` and `ui://helix/results/chains/v1.html`. Wave adds `ui://helix/handcrafted_voice_check/v1.html` and `ui://helix/craft_content_improver/v1.html`. These views read the existing wave payload. All profiles can open the fixed addresses and previously cached wave addresses, including hashes from local builds.
+
 ## Privacy Policy
 
 Full policy: <https://craft-content.gtmhelix.com/privacy/> (also in [PRIVACY.md](PRIVACY.md)).

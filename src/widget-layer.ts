@@ -4,19 +4,22 @@ import { WIDGET_ORIGIN } from "./widget-origin.js";
 import { BUILD_PROFILE } from './build-profile.js';
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import {
-  ListResourcesRequestSchema,
+  type ReadResourceRequest,
   ReadResourceRequestSchema,
   McpError,
   ErrorCode,
 } from "@modelcontextprotocol/sdk/types.js";
 import { widgetPayload } from "./widget-model.js";
 import { WIDGET_HTML } from "./widget-document.js";
-import { WIDGETS } from "./widget-registry.js";
-const uri = (name: string) => `ui://helix-wave3-${BUILD_PROFILE.buildHash}/${name}.html`;
+import { WIDGETS, widgetUri } from "./widget-registry.js";
+import { legacyPanelName } from "./legacy-panel-addresses.js";
 export function attachWidgets(server: Server): void {
-  const selected = BUILD_PROFILE.profile === "wave" ? WIDGETS : Object.fromEntries(Object.entries(WIDGETS).filter(([name]) => name === null));
-  if (!Object.keys(selected).length) return;
   server.registerCapabilities({ resources: {} });
+  if (BUILD_PROFILE.profile !== "wave") {
+    // No extra tools, listings or tool wrappers on current and slice.
+    server.setRequestHandler(ReadResourceRequestSchema, readWidget);
+    return;
+  }
   const register = server.setRequestHandler.bind(server);
   server.setRequestHandler = ((schema: any, handler: any) =>
     register(schema, async (request: any, extra: any) => {
@@ -25,7 +28,7 @@ export function attachWidgets(server: Server): void {
         return {
           ...result,
           tools: result.tools.map((t: any) =>
-            Object.prototype.hasOwnProperty.call(selected, t.name)
+            Object.prototype.hasOwnProperty.call(WIDGETS, t.name)
               ? {
                   ...t,
                   outputSchema: widgetTextSchema(t.outputSchema),
@@ -33,10 +36,10 @@ export function attachWidgets(server: Server): void {
                     ...t._meta,
                     ui: {
                       ...t._meta?.ui,
-                      resourceUri: uri(t.name),
+                      resourceUri: widgetUri(t.name),
                       visibility: ["model"],
                     },
-                    "openai/outputTemplate": uri(t.name),
+                    "openai/outputTemplate": widgetUri(t.name),
                   },
                 }
               : t,
@@ -45,7 +48,7 @@ export function attachWidgets(server: Server): void {
       if (
         request.method === "tools/call" &&
         !result.isError &&
-        Object.prototype.hasOwnProperty.call(selected, request.params.name)
+        Object.prototype.hasOwnProperty.call(WIDGETS, request.params.name)
       ) {
         const text = result.content
           ?.filter((c: any) => c.type === "text")
@@ -63,41 +66,41 @@ export function attachWidgets(server: Server): void {
       return result;
     })) as typeof server.setRequestHandler;
   const listWidgets = async () => ({
-    resources: Object.entries(selected).map(([name, title]) => ({
-      uri: uri(name),
+    resources: Object.entries(WIDGETS).map(([name, title]) => ({
+      uri: widgetUri(name),
       name: title + " result",
       mimeType: "text/html;profile=mcp-app",
       description: name === "tam_sam_som_calculator" ? "Market sizing result; recalculate when the host enables tool calls." : "Result view with the complete source text.",
     })),
   });
-  const readWidget = async (request: any) => {
-    const entry = Object.entries(selected).find(
-      ([name]) => uri(name) === request.params.uri,
-    );
-    if (!entry)
-      throw new McpError(ErrorCode.InvalidParams, "Unknown result resource");
-    return {
-      contents: [
-        {
-          uri: request.params.uri,
-          mimeType: "text/html;profile=mcp-app",
-          text: WIDGET_HTML,
-          _meta: {
-            ui: {
-              prefersBorder: true,
-              ...(BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? {domain: WIDGET_ORIGIN} : {}),
-              csp: { connectDomains: [], resourceDomains: [] },
-            },
-            "openai/widgetDescription":
-              entry[1] + " result with source text and table views.",
-            "openai/widgetPrefersBorder": true,
-            ...(BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? {"openai/widgetDomain": WIDGET_ORIGIN} : {}),
-            "openai/widgetCSP": { connect_domains: [], resource_domains: [] },
-            "openai/ui": { availableDisplayModes: ["inline", "fullscreen"] },
-          },
-        },
-      ],
-    };
-  };
   composeResources(server, listWidgets, readWidget);
+}
+
+async function readWidget(request: ReadResourceRequest) {
+  const { uri } = request.params;
+  const name = Object.keys(WIDGETS).find(key => widgetUri(key) === uri) ?? legacyPanelName(uri);
+  if (!name)
+    throw new McpError(ErrorCode.InvalidParams, "Unknown result resource");
+  return {
+    contents: [
+      {
+        uri,
+        mimeType: "text/html;profile=mcp-app",
+        text: WIDGET_HTML,
+        _meta: {
+          ui: {
+            prefersBorder: true,
+            ...(BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? {domain: WIDGET_ORIGIN} : {}),
+            csp: { connectDomains: [], resourceDomains: [] },
+          },
+          "openai/widgetDescription":
+            WIDGETS[name] + " result with source text and table views.",
+          "openai/widgetPrefersBorder": true,
+          ...(BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? {"openai/widgetDomain": WIDGET_ORIGIN} : {}),
+          "openai/widgetCSP": { connect_domains: [], resource_domains: [] },
+          "openai/ui": { availableDisplayModes: ["inline", "fullscreen"] },
+        },
+      },
+    ],
+  };
 }

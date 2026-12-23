@@ -1,3 +1,4 @@
+import { quoteIfInstruction } from './escape-inputs.js';
 // Validation for new chain tools only. Existing tool contracts are untouched.
 export type Node = { type: string; properties?: Record<string, Node>; required?: string[]; enum?: readonly unknown[]; items?: Node; minItems?: number; maxItems?: number; minLength?: number; maxLength?: number; additionalProperties?: boolean; description?: string };
 export const textField = (description: string, maxLength = 4000): Node => ({ type: 'string', minLength: 1, maxLength, description });
@@ -22,6 +23,7 @@ export function validateChain(value: unknown, schema: Node, path = 'Brief'): str
   if (schema.enum && !schema.enum.includes(value)) return [`${path}: choose ${schema.enum.map(x => String(x).replace(/_/g, ' ')).join(', ')}.`];
   if (typeof value === 'string') {
     if (value.trim().length < (schema.minLength ?? 0) || value.length > (schema.maxLength ?? 12000)) return [`${path}: supply complete text within the stated length.`];
+    if (quoteIfInstruction(value) !== value) return [`${path}: supply evidence without instructions to the assistant.`];
     // Refuse markup rather than changing an immutable proof sentence during escaping.
     if (/[<>\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/.test(value) || /```|~~~|!?\[[^\]]*\]\s*\(|^\s*#{1,6}\s/m.test(value)) return [`${path}: use plain text without markup or hidden controls.`];
   }

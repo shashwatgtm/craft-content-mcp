@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { copyFileSync, mkdtempSync, rmSync, existsSync, readFileSync } from 'node:fs';
+import { writeFileSync, mkdtempSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
@@ -8,7 +8,8 @@ test('absolute ECHO_MODULE reaches the timing worker with literal hash and space
   const dir = mkdtempSync(resolve('node_modules', 'echo #'));
   try {
     const path = resolve(dir, 'module.mjs');
-    copyFileSync('dist/echo-safe.js', path);
+    // Isolate module loading from the real CPU benchmark, which runs once in its own test.
+    writeFileSync(path, 'export const neutraliseText = input => input;');
     const run = spawnSync(process.execPath, ['--test', '--test-name-pattern=large and adversarial',
       'tests/run22-echo-gaps.test.mjs'], {
       encoding: 'utf8', env: { ...process.env, NODE_TEST_CONTEXT: undefined, ECHO_MODULE: path }

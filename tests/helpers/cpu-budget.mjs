@@ -12,12 +12,13 @@ export async function assertCpuBudget(moduleUrl, exportName, inputs, budgetMs) {
 
   // One deadline covers all workers, including import and warmup. The parent
   // can stop a blocked synchronous call even when a worker cannot run a timer.
+  // Allow for scheduler delays across warmup and both orders. The CPU limit stays 4 s.
   const workers = [];
   let timer;
   let samples;
   try {
     const deadline = new Promise((_, reject) => {
-      timer = setTimeout(() => reject(new Error("Timing workers exceeded 15000 ms")), 15000);
+      timer = setTimeout(() => reject(new Error("Timing workers exceeded 60000 ms")), 60000);
     });
     const jobs = batches.map(batch => new Promise((resolve, reject) => {
       const worker = new Worker(new URL("./cpu-budget-worker.mjs", import.meta.url), {

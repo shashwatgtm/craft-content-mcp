@@ -51,6 +51,6 @@ export declare function toolMetadata(existing?: Record<string, any>): {
     ui: any;
     'openai/outputTemplate': string;
 };
-export declare function attachHelixResults(server: Server, domain?: string): void;
+export declare function attachHelixResults(server: Server, domain?: string, repurposerEditor?: boolean): void;
 export {};
 //# sourceMappingURL=helix-results.d.ts.map

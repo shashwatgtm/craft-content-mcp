@@ -164,7 +164,7 @@ function checkRequiredInputs(name, args) {
     }
     return null;
 }
-export function createServer() {
+export function createServer({ repurposerEditor = false } = {}) {
     const server = new Server({
         name: SERVER_NAME,
         version: SERVER_VERSION,
@@ -263,7 +263,7 @@ export function createServer() {
     });
     // Results views for Content Repurposer and CRAFT Content Improver, after the safety and reader wrappers.
     // The widget domain follows the same build switch as the existing widget layer.
-    attachHelixResults(server, BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? WIDGET_ORIGIN : undefined);
+    attachHelixResults(server, BUILD_PROFILE.domainEnabled && WIDGET_ORIGIN ? WIDGET_ORIGIN : undefined, repurposerEditor);
     attachCustomerResult(server);
     attachChainResults(server, 'customer_result_to_content', 'Turn this customer result into content');
     return server;

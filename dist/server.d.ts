@@ -40,7 +40,9 @@ export declare const listedTools: {
         theme?: "light" | "dark" | undefined;
     }[] | undefined;
 }[];
-export declare function createServer(): Server;
+export declare function createServer({ repurposerEditor }?: {
+    repurposerEditor?: boolean | undefined;
+}): Server;
 /** Run 21c round 4: a heading or subject line cut inside a bracket note ends before the bracket (no unclosed bracket in a headline). */
 export declare function closeDanglingBrackets(text: string): string;
 //# sourceMappingURL=server.d.ts.map

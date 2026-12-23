@@ -52,7 +52,7 @@ type Handler = (request: any, extra: any) => Promise<any>;
 // from the final answer. SDK 1.x has no public handler getter; like resource-handlers.ts this reads the pinned internal
 // registry and fails explicitly if it changes. Existing resources (the market sizing widget) are kept and answered first
 // for their own addresses.
-export function attachHelixResults(server: Server, domain?: string): void {
+export function attachHelixResults(server: Server, domain?: string, repurposerEditor = false): void {
  const handlers: Map<string, Handler> = (server as any)._requestHandlers;
  if (!(handlers instanceof Map)) throw new Error("MCP handler registry changed; the results view requires review.");
  const listTools = handlers.get("tools/list"), callTool = handlers.get("tools/call");
@@ -73,7 +73,13 @@ export function attachHelixResults(server: Server, domain?: string): void {
   return { ...result, resources: [...(result.resources ?? []).filter((r: any) => r.uri !== URI), resource] };
  });
  handlers.set("resources/read", async (request, extra) => {
-  if (request?.params?.uri === URI) return { contents: [{ uri: URI, mimeType: MIME, text: HELIX_RESULTS_HTML, _meta: resourceMetadata(domain) }] };
+  if (request?.params?.uri === URI) {
+    // Only a local host can opt in. This is never read from tool arguments.
+    const text = repurposerEditor === true
+      ? (await import("./content-repurposer-view.js")).EDITABLE_RESULTS_HTML
+      : HELIX_RESULTS_HTML;
+    return { contents: [{ uri: URI, mimeType: MIME, text, _meta: resourceMetadata(domain) }] };
+  }
   if (readResource) return readResource(request, extra);
   throw new McpError(ErrorCode.InvalidParams, "Unknown result resource");
  });

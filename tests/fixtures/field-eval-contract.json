@@ -1,5 +1,6 @@
 {
-  "base": "e2f15a73115b6facffc19b75a14420d737d89ac4",
+  "base": "d406751debf959dedd52ad61a5b444885613f1c9",
+  "textRevision": "e2f15a73115b6facffc19b75a14420d737d89ac4",
   "tools": {
     "case_study_generator": "ac21403c3201a2a38eee14dfe4a49d3347baf8153804e83e0918169e24e0313d",
     "newsletter_builder": "5b2f4bfb0aa2cdbf61db074ebd613d4e81b85f71a87bfb39090cff4dbf77cfd0",

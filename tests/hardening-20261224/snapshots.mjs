@@ -8,8 +8,8 @@ import { contract } from './contracts.mjs';
 
 const helix = 'ui://helix/results/v1.html';
 const chain = 'ui://helix/results/chains/v1.html';
-const wave = name => 'ui://helix-wave3-BUILD/' + name + '.html';
-const normalizeUri = uri => uri?.replace(/wave3-[0-9a-f]{12}\//, 'wave3-BUILD/');
+// c6baed52 gives each Wave panel a stable, versioned address across builds.
+const wave = name => 'ui://helix/' + name + '/v1.html';
 
 function render(html, result, isWave) {
   const { document, window } = parseHTML(html);
@@ -57,16 +57,16 @@ export async function snapshots({ client, tools, call }, profile) {
   test('Exact tool templates and readable resources', async () => {
     const { resources } = await client.listResources();
     const expected = [...new Set(Object.values(panels))].sort();
-    assert.deepEqual(resources.map(r => normalizeUri(r.uri)).sort(), expected);
+    assert.deepEqual(resources.map(r => r.uri).sort(), expected);
     for (const tool of tools) {
-      assert.equal(normalizeUri(tool._meta?.ui?.resourceUri), panels[tool.name]);
+      assert.equal(tool._meta?.ui?.resourceUri, panels[tool.name]);
       assert.equal(tool._meta?.['openai/outputTemplate'], tool._meta?.ui?.resourceUri);
     }
   });
   for (const tool of tools) {
     const { name } = tool;
     const uri = panels[name];
-    const isWave = uri?.startsWith('ui://helix-wave3');
+    const isWave = uri === wave(name);
     if (profile === 'wave' && !isWave && !['launch_copy_check', 'newsletter_source_check'].includes(name)) continue;
     const cases = { normal: examples[name] };
     if (uri === chain) {

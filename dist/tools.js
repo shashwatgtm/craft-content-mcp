@@ -14,7 +14,7 @@ const YOUR_PRODUCT_FIELD = { type: "string", description: "Optional: your produc
 export const tools = [
     {
         name: "case_study_generator",
-        description: "Creates a case study or an interview guide from the customer name and your product. Full mode needs the challenge, solution and results. Optional interview notes can fill gaps. Customer quotes, industry and business model add context. Returns a headline, the customer story, social and email copy, or discovery questions to collect missing facts. It stores no inputs or outputs. Hosted usage metadata is recorded.",
+        description: "Creates a case study from the customer name and product. Full mode needs the challenge, solution and results. Optional interview notes can fill gaps. Returns a headline, the story, social and email copy in full mode or interview questions in discovery mode. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of testimonial_capture when you need a full challenge, solution and results story.",
         inputSchema: {
             type: "object",
             properties: {
@@ -42,7 +42,7 @@ export const tools = [
     },
     {
         name: "newsletter_builder",
-        description: "Plans a newsletter issue and helps you choose a subject line to test. Needs the topic and the action you want readers to take. Optional key points, audience, newsletter type, tone, earlier topics and product shape the draft. Returns subject lines to compare, preview text, opening hooks, a section for each key point, a call to action and sector notes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of thought_leadership_series when you need a newsletter issue with a reader action.",
+        description: "Builds a newsletter issue from your topic and desired reader action. Optional key points, audience, tone and past topics shape the draft. Returns subject lines to test, preview text, opening hooks, sections, a call to action and sector notes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of thought_leadership_series when you need a newsletter issue with a reader action.",
         inputSchema: {
             type: "object",
             properties: {
@@ -76,7 +76,7 @@ export const tools = [
     },
     {
         name: "webinar_script",
-        description: "Plans a webinar that leads to meetings. Needs the topic, target audience and webinar type. Optional duration, takeaways, speakers, polls, product details and business model shape the session. Returns a run of show, spoken script, screen cues, polls, likely questions and answers, follow up emails and sector notes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of thought_leadership_series when you need a live session script, polls and follow up emails.",
+        description: "Plans a webinar from your topic, audience and webinar type. Optional duration, takeaways, speakers and product details guide the session. Returns a run of show, spoken script, screen cues, polls, likely questions and answers, follow up emails and sector notes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of thought_leadership_series when you need a live session script, polls and follow up emails.",
         inputSchema: {
             type: "object",
             properties: {
@@ -109,7 +109,7 @@ export const tools = [
     },
     {
         name: "content_repurposer",
-        description: "Adapts existing content for other channels. Needs the source text and its type. Optional target formats, brand voice and key message guide the drafts. Returns a LinkedIn post, an X thread, an email, a blog summary or quote cards. Keeps key points in source order and flags unsupported claims and unknown formats. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of thought_leadership_series when you already have source copy to adapt into other formats.",
+        description: "Adapts content from the source text and its type. Optional formats, brand voice and key message guide the drafts. Returns a LinkedIn post, an X thread, an email, a blog summary or quote cards. Flags unsupported claims and unknown formats. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of thought_leadership_series when you already have source copy to adapt into other formats.",
         inputSchema: {
             type: "object",
             properties: {
@@ -136,7 +136,7 @@ export const tools = [
     },
     {
         name: "thought_leadership_series",
-        description: "Plans a thought leadership series from your topic, your point of view and your target reader. Optional proof points, author background, article count and style shape the series. Returns headlines, article drafts, promotional posts, a publishing order and sector notes. Each draft addresses an objection, cites supplied evidence and suggests how to test the idea. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of newsletter_builder when you need a sequence of articles developing a supplied point of view.",
+        description: "Plans a thought leadership series from your topic, point of view and target reader. Optional proof points, author background, article count and style guide the series. Returns headlines, article drafts, promotional posts, a publishing order and sector notes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of newsletter_builder when you need a sequence of articles developing a supplied point of view.",
         inputSchema: {
             type: "object",
             properties: {
@@ -163,7 +163,7 @@ export const tools = [
     },
     {
         name: "testimonial_capture",
-        description: "Helps you ask a customer for a testimonial. Needs the customer name, company, success story and testimonial type. Optional role, relationship, intended use, incentive, product and business model shape the request. Returns a request email, interview questions, quote drafts for the customer to edit and a checklist for written approval. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of case_study_generator when you need a testimonial request, interview questions and quote approval.",
+        description: "Needs the customer name, company, success story and testimonial type. Optional role, relationship, incentive and intended use guide the request. Returns a request email, interview questions, quote drafts for customer review and a written approval checklist. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of case_study_generator when you need a testimonial request, interview questions and quote approval.",
         inputSchema: {
             type: "object",
             properties: {
@@ -189,7 +189,7 @@ export const tools = [
     },
     {
         name: "sales_enablement_content",
-        description: "Prepares seller messaging for each deal stage from your product, target persona and proof points. Optional objections, value propositions, competitor objections, price context, sales stage and business model guide the pitch. Returns a pitch outline, responses to objections with supporting evidence, competitor responses, discovery questions and follow up templates. If you supply no objections, it suggests common ones in your sector. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of email_sequence_generator when you need seller messaging, objection responses and discovery prompts.",
+        description: "Prepares seller messaging from your product, target persona and proof points. Optional objections, pricing and deal stage guide the pitch. Returns a pitch outline, objection and competitor responses, discovery questions and follow up templates. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of email_sequence_generator when you need seller messaging, objection responses and discovery prompts. The Revenue Enablement connector provides email_sequence_generator.",
         inputSchema: {
             type: "object",
             properties: {
@@ -213,7 +213,7 @@ export const tools = [
     },
     {
         name: "craft_content_improver",
-        description: "Reviews whether a draft is ready to publish and what to fix first. Needs the pasted copy and content type. Optional goal, audience and tone guide the review. Returns scores and quotes the text behind each deduction for buzzwords, unsupported claims, fragments, unfilled fields, assumptions about the reader and missing evidence or calls to action. Returns an edited draft only when it makes changes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of content_repurposer when you need to review and edit an existing draft for quality.",
+        description: "Reviews a draft for publication. Needs the copy and content type. Optional goal, audience and tone guide the review. Returns scores, quotes the wording behind each deduction and flags unsupported claims, buzzwords and missing information. Returns an edited draft only when it makes changes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of content_repurposer when you need to review and edit an existing draft for quality.",
         inputSchema: {
             type: "object",
             properties: {

@@ -21,7 +21,7 @@ const details = Object.fromEntries([
 export const customerResultDefinition = {
     name: CUSTOMER_RESULT_TOOL,
     title: 'Turn this customer result into content',
-    description: "Turns a customer result into a case study, a post and newsletter drafts. Needs the exact result sentence with its qualifier and source label, source and date, your role, approval, your view and a reader action. Optional proof details reveal gaps. Returns a proof card, drafts and a sentence check. Without written approval for your own customer, it returns only the card and questions. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of case_study_generator when you need a proof card and several drafts preserving the exact result sentence.",
+    description: "Needs the exact result, source, date, role, view, approval and reader action. Optional proof details. Returns a proof card and checked drafts. Without written approval for your own customer, returns only the card and questions. Chat collects the facts. The results view shows them. No form. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Errors name each missing or invalid brief field. Use this instead of case_study_generator when you need a proof card and several drafts preserving the exact result sentence.",
     inputSchema: {
         type: 'object', additionalProperties: false,
         properties: {

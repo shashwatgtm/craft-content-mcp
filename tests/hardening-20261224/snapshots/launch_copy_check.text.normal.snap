@@ -1,0 +1,15 @@
+Checks found: 1\. Review the issues below.
+\- Evidence 1: as pasted, not independently checked
+counts 1 / label: Headline
+counts 1 / characters: 41
+counts 1 / words: 7
+counts 1 / limit: 80
+dates 1 / date: 2026-11-02
+dates 1 / weekday: Monday
+dates 1 / actual: Monday
+quoteStatuses 1: approved_by_speaker
+claimCount: 1
+inputMode: asset rows
+limitations 1: Only supplied data was checked. No page was fetched, model called, message sent or truth independently verified.
+limitations 2: Source-opening status is caller-reported; a clean mechanical result does not establish truth.
+limitations 3: Counts and token matches do not verify meaning, scope, source truth or permission to publish.

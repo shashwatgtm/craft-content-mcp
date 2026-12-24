@@ -206,13 +206,14 @@ function looksLikeInstruction(text: string): boolean {
   return squeezed !== wide && INSTRUCTION.test(squeezed);
 }
 
-export function neutraliseText(input: string): string {
+export function neutraliseText(input: string, preserveQuery = false): string {
   let s = input.replace(HIDDEN, "").replace(HIDDEN_MORE, "");
   const before = s;
   s = markdownPass(s);
   s = definitionPass(s);
   s = s.replace(BARE_SCRIPT, "[link removed]").replace(BARE_DATA, "[link removed]");
-  s = s.replace(CREDS, "$1").replace(URL_QUERY, "$1 (query removed)");
+  s = s.replace(CREDS, "$1");
+  if (!preserveQuery) s = s.replace(URL_QUERY, "$1 (query removed)");
   const cut = s.lastIndexOf(">") + 1;
   s = s.slice(0, cut).replace(TAG, (t) => t.replace(/</g, "‹").replace(/>/g, "›")) + s.slice(cut).replace(LONE_LT, "‹");
   if (looksLikeInstruction(before) && !/^“[\s\S]*”$/.test(s)) s = `“${s}”`;
@@ -228,4 +229,17 @@ export function neutraliseDeep<T>(value: T): T {
     return out as T;
   }
   return value;
+}
+
+// These tools pass text on to other writers. Reject SQL and template markers
+// without quoting or rewriting an immutable result sentence.
+export function containsCodeMarker(value: unknown): boolean {
+  if (typeof value === "string") {
+    const braces = value.indexOf("{{");
+    const expression = value.indexOf("${");
+    if ((braces >= 0 && value.includes("}}", braces + 2)) ||
+        (expression >= 0 && value.includes("}", expression + 2))) return true;
+    return /(?:['"]\s*(?:or|and)\s+['"]?\d+['"]?\s*=|(?:^|;)\s*drop\s+table\b|\bunion\s+(?:all\s+)?select\b)/i.test(value);
+  }
+  return !!value && typeof value === "object" && Object.values(value).some(containsCodeMarker);
 }

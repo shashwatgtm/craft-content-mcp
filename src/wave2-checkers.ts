@@ -1,4 +1,5 @@
 import { invalidDate } from './buyer-facts.js';
+import { neutraliseDeep, neutraliseText } from "./echo-safe.js";
 import type { Tool, CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { escapeText } from "./escape-inputs.js";
 import {
@@ -374,7 +375,16 @@ export function callWaveTool(name: string, args: unknown): CallToolResult {
       ],
     };
   try {
-    const result = entry.run(record);
+    // Keep the original evidence for analysis, then protect both output channels.
+    const raw = entry.run(record);
+    const result = neutraliseDeep(raw);
+    // An evidence URL can identify a specific record by its query and fragment.
+    // Preserve those parts only for valid source links, still neutralising markup.
+    if (name === "newsletter_source_check") {
+      raw.items.forEach(({ url }: Row, i: number) => {
+        if (safeUrl(url)) result.items[i].url = neutraliseText(url, true);
+      });
+    }
     return {
       content: [{ type: "text", text: readerText(result, escapeText) }],
       structuredContent: result,

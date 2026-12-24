@@ -1,0 +1,1129 @@
+<header>
+<p>Helix GTM Consulting</p>
+<h1 id="title">Turn this customer result into content</h1>
+</header>
+<main>
+<p id="status" role="status" aria-live="polite">
+</p>
+<div id="result">
+<section>
+<h2>Answer card</h2>
+<p>First drafts. Check each result before using it.</p>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Sentence check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Asset">case study</td>
+<td data-label="Sentence check">pass</td>
+</tr>
+<tr>
+<td data-label="Asset">post</td>
+<td data-label="Sentence check">fail</td>
+</tr>
+<tr>
+<td data-label="Asset">newsletter section</td>
+<td data-label="Sentence check">fail</td>
+</tr>
+<tr>
+<td data-label="Asset">newsletter issue</td>
+<td data-label="Sentence check">fail</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Check this first</h2>
+<table>
+<thead>
+<tr>
+<th>Proof card field</th>
+<th>Your evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="Proof card field">Exact sentence</td>
+<td data-label="Your evidence">The pilot report recorded a fall from 12 to 9 days in October 2026.</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Source</td>
+<td data-label="Your evidence">https://example.invalid/evidence</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Source date</td>
+<td data-label="Your evidence">2026-11-02</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Source checked</td>
+<td data-label="Your evidence">2026-11-02</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Source kind</td>
+<td data-label="Your evidence">Customer record, not independently verified</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Measured result</td>
+<td data-label="Your evidence">Reported result, check its definition and scope</td>
+</tr>
+<tr>
+<td data-label="Proof card field">qualifier</td>
+<td data-label="Your evidence">in October 2026</td>
+</tr>
+<tr>
+<td data-label="Proof card field">counted</td>
+<td data-label="Your evidence">Invoice approvals</td>
+</tr>
+<tr>
+<td data-label="Proof card field">definition</td>
+<td data-label="Your evidence">Time to approval</td>
+</tr>
+<tr>
+<td data-label="Proof card field">denominator</td>
+<td data-label="Your evidence">All eligible invoices</td>
+</tr>
+<tr>
+<td data-label="Proof card field">period</td>
+<td data-label="Your evidence">October 2026</td>
+</tr>
+<tr>
+<td data-label="Proof card field">before</td>
+<td data-label="Your evidence">12 days</td>
+</tr>
+<tr>
+<td data-label="Proof card field">fell out</td>
+<td data-label="Your evidence">No exclusions</td>
+</tr>
+<tr>
+<td data-label="Proof card field">reporter</td>
+<td data-label="Your evidence">Finance lead</td>
+</tr>
+<tr>
+<td data-label="Proof card field">review by</td>
+<td data-label="Your evidence">2027-01-31</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Approval</td>
+<td data-label="Your evidence">written</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Approved uses</td>
+<td data-label="Your evidence">case study, post, newsletter section, newsletter issue</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Approved by</td>
+<td data-label="Your evidence">Finance lead</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Approval date</td>
+<td data-label="Your evidence">2026-11-02</td>
+</tr>
+<tr>
+<td data-label="Proof card field">Review rule</td>
+<td data-label="Your evidence">The result comes off if no answer by this date.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Steps and handoffs</h2>
+</section>
+<details>
+<summary>Proof card</summary>
+<pre>The pilot report recorded a fall from 12 to 9 days in October 2026.</pre>
+</details>
+<details>
+<summary>Case study generator</summary>
+<pre># Case Study: an anonymous team
+
+## The pilot report recorded a fall from 12 to 9 days in October 2026
+
+*Sector: read from your inputs as fintech.*
+
+*Built from: challenge: given; solution: given; results: 1 item; customer quote: not given; industry: not given.*
+
+---
+
+## The Story (draft)
+
+**The situation.** The customer is an anonymous team. Its industry was not supplied; confirm it before publication. (General note for fintech, not from your inputs: teams are usually judged on time to go live and uptime.)
+
+**The challenge.** Before Invoice review service, the team was dealing with this, in your words: invoices wait in an unassigned queue.
+
+**The approach.** The team put Invoice review service in place: a reviewer checks the queue each morning.
+
+**The result.** The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**To add before this is published:** (1) one line an anonymous team would say aloud about what changed, approved in writing.
+
+*The sections below hold the detail behind each part of the story and the questions that finish it.*
+
+---
+
+### About an anonymous team
+
+| Detail | Supplied information |
+|---|---|
+| **Customer** | an anonymous team |
+| **Industry** | not given (add customer industry) |
+| **Product** | Invoice review service |
+| **Lead result** | The pilot report recorded a fall from 12 to 9 days in October 2026. |
+
+---
+
+## The Challenge
+
+What the team was dealing with: Invoices wait in an unassigned queue.
+
+**Before publication, the account owner should confirm with the customer:**
+- What the problem cost them, with the starting value of one of: time to go live, uptime and processing time.
+- Interview question in the sector's language: "Which part of the journey would this change first, and who owns it today?"
+
+---
+
+## The Solution
+
+What was put in place: A reviewer checks the queue each morning.
+
+**Before publication, the account owner should verify:**
+- Why an anonymous team chose Invoice review service, and which alternative it weighed (a common reaction in fintech: "We already have a provider for this").
+- How the rollout went, and how long it took to see first results. Use only a duration the customer confirms.
+- Words to use as the customer says them: regulatory review, audit trail, uptime, integration, access controls.
+
+---
+
+## The Results
+
+**Outcomes**
+
+- The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**Before publication, the evidence owner should check each figure:** record the value before, the value after and the measurement period. A strong proof point here: A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+
+---
+
+## In Their Words
+
+No customer quote was given. Ask for one line the customer would say aloud about what changed in time to go live, and get written approval before you print it.
+
+---
+
+## Where This Goes Next
+
+Before changing your process, record the starting point for Invoice review service in one comparable case. Agree the measure and review period with the person who owns the work, then compare the result before extending the change.
+
+---
+
+## Sector Notes: Fintech
+
+- **A strong proof point here:** A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+- **What readers in this sector measure:** time to go live, uptime, processing time, audit findings, cost per transaction or per customer served, incident count, customer onboarding time.
+- **Terms this sector's buyers use:** regulatory review, audit trail, uptime, integration, access controls, data residency, compliance review, sign off, service level, customer onboarding.
+- **Your results:** they carry a figure.
+
+---
+
+## Distribution Formats
+
+### One-line version (testimonial pages)
+The pilot report recorded a fall from 12 to 9 days in October 2026 (Invoice review service).
+
+### Social media version
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Product: Invoice review service.
+
+Read the full story: add the link when the case study is published.
+
+### Email snippet
+Quick success story: The pilot report recorded a fall from 12 to 9 days in October 2026. Add the link to the full story when it is published.
+
+---
+
+## Check Before You Publish
+
+- The customer has approved the story, every figure and the quote in writing.
+- Every figure comes from the customer or a page you can cite; page claims stay labelled as the vendor's own claims.
+- Nothing in the recognition or company-wide claims is shown as this customer's result.
+
+</pre>
+</details>
+<details>
+<summary>Content repurposer</summary>
+<pre>Review the queue after 814 days.
+
+Results: The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Reader action: Read the review guide
+Source URL: https://example.invalid/evidence
+Sender: Invoice review service
+
+Case study:
+# Case Study: an anonymous team
+
+## The pilot report recorded a fall from 12 to 9 days in October 2026
+
+*Sector: read from your inputs as fintech.*
+
+*Built from: challenge: given; solution: given; results: 1 item; customer quote: not given; industry: not given.*
+
+---
+
+## The Story (draft)
+
+**The situation.** The customer is an anonymous team. Its industry was not supplied; confirm it before publication. (General note for fintech, not from your inputs: teams are usually judged on time to go live and uptime.)
+
+**The challenge.** Before Invoice review service, the team was dealing with this, in your words: invoices wait in an unassigned queue.
+
+**The approach.** The team put Invoice review service in place: a reviewer checks the queue each morning.
+
+**The result.** The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**To add before this is published:** (1) one line an anonymous team would say aloud about what changed, approved in writing.
+
+*The sections below hold the detail behind each part of the story and the questions that finish it.*
+
+---
+
+### About an anonymous team
+
+| Detail | Supplied information |
+|---|---|
+| **Customer** | an anonymous team |
+| **Industry** | not given (add customer industry) |
+| **Product** | Invoice review service |
+| **Lead result** | The pilot report recorded a fall from 12 to 9 days in October 2026. |
+
+---
+
+## The Challenge
+
+What the team was dealing with: Invoices wait in an unassigned queue.
+
+**Before publication, the account owner should confirm with the customer:**
+- What the problem cost them, with the starting value of one of: time to go live, uptime and processing time.
+- Interview question in the sector's language: "Which part of the journey would this change first, and who owns it today?"
+
+---
+
+## The Solution
+
+What was put in place: A reviewer checks the queue each morning.
+
+**Before publication, the account owner should verify:**
+- Why an anonymous team chose Invoice review service, and which alternative it weighed (a common reaction in fintech: "We already have a provider for this").
+- How the rollout went, and how long it took to see first results. Use only a duration the customer confirms.
+- Words to use as the customer says them: regulatory review, audit trail, uptime, integration, access controls.
+
+---
+
+## The Results
+
+**Outcomes**
+
+- The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**Before publication, the evidence owner should check each figure:** record the value before, the value after and the measurement period. A strong proof point here: A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+
+---
+
+## In Their Words
+
+No customer quote was given. Ask for one line the customer would say aloud about what changed in time to go live, and get written approval before you print it.
+
+---
+
+## Where This Goes Next
+
+Before changing your process, record the starting point for Invoice review service in one comparable case. Agree the measure and review period with the person who owns the work, then compare the result before extending the change.
+
+---
+
+## Sector Notes: Fintech
+
+- **A strong proof point here:** A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+- **What readers in this sector measure:** time to go live, uptime, processing time, audit findings, cost per transaction or per customer served, incident count, customer onboarding time.
+- **Terms this sector's buyers use:** regulatory review, audit trail, uptime, integration, access controls, data residency, compliance review, sign off, service level, customer onboarding.
+- **Your results:** they carry a figure.
+
+---
+
+## Distribution Formats
+
+### One-line version (testimonial pages)
+The pilot report recorded a fall from 12 to 9 days in October 2026 (Invoice review service).
+
+### Social media version
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Product: Invoice review service.
+
+Read the full story: add the link when the case study is published.
+
+### Email snippet
+Quick success story: The pilot report recorded a fall from 12 to 9 days in October 2026. Add the link to the full story when it is published.
+
+---
+
+## Check Before You Publish
+
+- The customer has approved the story, every figure and the quote in writing.
+- Every figure comes from the customer or a page you can cite; page claims stay labelled as the vendor's own claims.
+- Nothing in the recognition or company-wide claims is shown as this customer's result.
+
+</pre>
+</details>
+<details>
+<summary>Newsletter builder</summary>
+<pre>The pilot report recorded a fall from 12 to 9 days in October 2026.
+Call to action: Read the review guide</pre>
+</details>
+<details>
+<summary>Sentence and view check</summary>
+<pre>Compare each final asset with the proof card. Read every factual sentence yourself.</pre>
+</details>
+<details>
+<summary>case study: first draft</summary>
+<pre># Case Study: an anonymous team
+
+## The pilot report recorded a fall from 12 to 9 days in October 2026
+
+*Sector: read from your inputs as fintech.*
+
+*Built from: challenge: given; solution: given; results: 1 item; customer quote: not given; industry: not given.*
+
+---
+
+## The Story (draft)
+
+**The situation.** The customer is an anonymous team. Its industry was not supplied; confirm it before publication. (General note for fintech, not from your inputs: teams are usually judged on time to go live and uptime.)
+
+**The challenge.** Before Invoice review service, the team was dealing with this, in your words: invoices wait in an unassigned queue.
+
+**The approach.** The team put Invoice review service in place: a reviewer checks the queue each morning.
+
+**The result.** The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**To add before this is published:** (1) one line an anonymous team would say aloud about what changed, approved in writing.
+
+*The sections below hold the detail behind each part of the story and the questions that finish it.*
+
+---
+
+### About an anonymous team
+
+| Detail | Supplied information |
+|---|---|
+| **Customer** | an anonymous team |
+| **Industry** | not given (add customer industry) |
+| **Product** | Invoice review service |
+| **Lead result** | The pilot report recorded a fall from 12 to 9 days in October 2026. |
+
+---
+
+## The Challenge
+
+What the team was dealing with: Invoices wait in an unassigned queue.
+
+**Before publication, the account owner should confirm with the customer:**
+- What the problem cost them, with the starting value of one of: time to go live, uptime and processing time.
+- Interview question in the sector's language: "Which part of the journey would this change first, and who owns it today?"
+
+---
+
+## The Solution
+
+What was put in place: A reviewer checks the queue each morning.
+
+**Before publication, the account owner should verify:**
+- Why an anonymous team chose Invoice review service, and which alternative it weighed (a common reaction in fintech: "We already have a provider for this").
+- How the rollout went, and how long it took to see first results. Use only a duration the customer confirms.
+- Words to use as the customer says them: regulatory review, audit trail, uptime, integration, access controls.
+
+---
+
+## The Results
+
+**Outcomes**
+
+- The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**Before publication, the evidence owner should check each figure:** record the value before, the value after and the measurement period. A strong proof point here: A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+
+---
+
+## In Their Words
+
+No customer quote was given. Ask for one line the customer would say aloud about what changed in time to go live, and get written approval before you print it.
+
+---
+
+## Where This Goes Next
+
+Before changing your process, record the starting point for Invoice review service in one comparable case. Agree the measure and review period with the person who owns the work, then compare the result before extending the change.
+
+---
+
+## Sector Notes: Fintech
+
+- **A strong proof point here:** A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+- **What readers in this sector measure:** time to go live, uptime, processing time, audit findings, cost per transaction or per customer served, incident count, customer onboarding time.
+- **Terms this sector's buyers use:** regulatory review, audit trail, uptime, integration, access controls, data residency, compliance review, sign off, service level, customer onboarding.
+- **Your results:** they carry a figure.
+
+---
+
+## Distribution Formats
+
+### One-line version (testimonial pages)
+The pilot report recorded a fall from 12 to 9 days in October 2026 (Invoice review service).
+
+### Social media version
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Product: Invoice review service.
+
+Read the full story: add the link when the case study is published.
+
+### Email snippet
+Quick success story: The pilot report recorded a fall from 12 to 9 days in October 2026. Add the link to the full story when it is published.
+
+---
+
+## Check Before You Publish
+
+- The customer has approved the story, every figure and the quote in writing.
+- Every figure comes from the customer or a page you can cite; page claims stay labelled as the vendor's own claims.
+- Nothing in the recognition or company-wide claims is shown as this customer's result.
+
+</pre>
+</details>
+<details>
+<summary>post: first draft</summary>
+<pre>Review the queue after 814 days.
+
+Case Study: an anonymous team.
+
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Reviewing invoice delays.
+
+Read the review guide.
+
+#RegulatoryReview #AuditTrail #AccessControls #DataResidency</pre>
+</details>
+<details>
+<summary>newsletter section: first draft</summary>
+<pre>Review the queue after 814 days.
+
+**Case Study: an anonymous team**
+
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Result: The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Reviewing invoice delays.
+
+Read the review guide.
+
+Read the full case study: https://example.invalid/evidence
+
+---</pre>
+</details>
+<details>
+<summary>newsletter issue: first draft</summary>
+<pre># Newsletter issue draft
+
+**Subject:** Reviewing invoice delays
+
+**Preview:** This issue is about reviewing invoice delays.
+
+---
+
+This issue is about reviewing invoice delays.
+
+In this issue: how it works, what the evidence shows and what to check in your own operation.
+
+### 1. How it works
+
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+### 2. What the evidence shows
+
+Review the queue after 814 days.
+
+### 3. What to check in your own operation
+
+Put these two questions to your own team this week. First, "Where does this happen in your own work today, and who feels it first?" Second, "Which one number would tell you whether it is getting better?" Whatever the answers, write them down, so that the next change has a baseline to beat.
+
+---
+
+If you would like to take this further, you can read the review guide.
+
+Button: Read the review guide
+
+---</pre>
+</details>
+<section>
+<h2>case study: review these lines</h2>
+<p>Stock text: cut or rewrite from the card.</p>
+</section>
+<section>
+<h2>post: review these lines</h2>
+<p>Number not on the card: 814 days</p>
+</section>
+<section>
+<h2>newsletter section: review these lines</h2>
+<p>Number not on the card: 814 days</p>
+</section>
+<section>
+<h2>newsletter issue: review these lines</h2>
+<p>Stock text: cut or rewrite from the card.</p>
+<p>Number not on the card: 814 days</p>
+</section>
+<section>
+<h2>Read before you use this</h2>
+<p>The server check preserves the supplied words. Read every factual sentence against its source. It does not establish meaning or independent verification. The full server response is below.</p>
+</section>
+<section>
+<h2>Continue in chat</h2>
+<button type="button">Run the voice audit</button>
+</section>
+</div>
+<section id="controls">
+<h2>Your next action</h2>
+<label for="role">Your role</label>
+<select id="role">
+<option>Founder</option>
+<option>CEO</option>
+<option>CMO</option>
+<option>CRO</option>
+<option>Demand generation head</option>
+</select>
+<p id="role-action">
+</p>
+<p>Use the input specific action above with this responsibility. Ask in the conversation to revise the inputs and run the same tool again.</p>
+<button id="copy" type="button">Copy full server response</button>
+</section>
+<details id="full-panel">
+<summary>Full server response</summary>
+<pre id="full"># Turn this customer result into content
+
+## Answer card
+
+First drafts. The check below tests the sentence lock, not the meaning.
+
+## Check this first
+
+| Proof card field | Your evidence |
+|---|---|
+| Exact sentence | The pilot report recorded a fall from 12 to 9 days in October 2026. |
+| Source | https://example.invalid/evidence |
+| Source date | 2026-11-02 |
+| Source checked | 2026-11-02 |
+| Source kind | Customer record, not independently verified |
+| Measured result | Reported result, check its definition and scope |
+| qualifier | in October 2026 |
+| counted | Invoice approvals |
+| definition | Time to approval |
+| denominator | All eligible invoices |
+| period | October 2026 |
+| before | 12 days |
+| fell out | No exclusions |
+| reporter | Finance lead |
+| review by | 2027-01-31 |
+| Approval | written |
+| Approved uses | case study, post, newsletter section, newsletter issue |
+| Approved by | Finance lead |
+| Approval date | 2026-11-02 |
+| Review rule | The result comes off if no answer by this date. |
+
+
+
+## Check report
+
+### case study: pass
+
+Whole locked sentence: pass.
+
+
+Stock text: cut or rewrite from the card.
+
+### post: fail
+
+Whole locked sentence: pass.
+
+Number not on the card: 814 days. Cut it or add sourced evidence to the card.
+
+
+### newsletter section: fail
+
+Whole locked sentence: pass.
+
+Number not on the card: 814 days. Cut it or add sourced evidence to the card.
+
+
+### newsletter issue: fail
+
+Whole locked sentence: pass.
+
+Number not on the card: 814 days. Cut it or add sourced evidence to the card.
+Stock text: cut or rewrite from the card.
+
+This is a word for word check. It does not prove meaning, causation or independent verification. Read every factual sentence against the card.
+
+The repurposer dropped some of your view. The chain restored those supplied sentences before the post and checked them again.
+
+## Steps and handoffs
+
+### Proof card
+
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+### Case study generator
+
+# Case Study: an anonymous team
+
+## The pilot report recorded a fall from 12 to 9 days in October 2026
+
+*Sector: read from your inputs as fintech.*
+
+*Built from: challenge: given; solution: given; results: 1 item; customer quote: not given; industry: not given.*
+
+---
+
+## The Story (draft)
+
+**The situation.** The customer is an anonymous team. Its industry was not supplied; confirm it before publication. (General note for fintech, not from your inputs: teams are usually judged on time to go live and uptime.)
+
+**The challenge.** Before Invoice review service, the team was dealing with this, in your words: invoices wait in an unassigned queue.
+
+**The approach.** The team put Invoice review service in place: a reviewer checks the queue each morning.
+
+**The result.** The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**To add before this is published:** (1) one line an anonymous team would say aloud about what changed, approved in writing.
+
+*The sections below hold the detail behind each part of the story and the questions that finish it.*
+
+---
+
+### About an anonymous team
+
+| Detail | Supplied information |
+|---|---|
+| **Customer** | an anonymous team |
+| **Industry** | not given (add customer industry) |
+| **Product** | Invoice review service |
+| **Lead result** | The pilot report recorded a fall from 12 to 9 days in October 2026. |
+
+---
+
+## The Challenge
+
+What the team was dealing with: Invoices wait in an unassigned queue.
+
+**Before publication, the account owner should confirm with the customer:**
+- What the problem cost them, with the starting value of one of: time to go live, uptime and processing time.
+- Interview question in the sector's language: "Which part of the journey would this change first, and who owns it today?"
+
+---
+
+## The Solution
+
+What was put in place: A reviewer checks the queue each morning.
+
+**Before publication, the account owner should verify:**
+- Why an anonymous team chose Invoice review service, and which alternative it weighed (a common reaction in fintech: "We already have a provider for this").
+- How the rollout went, and how long it took to see first results. Use only a duration the customer confirms.
+- Words to use as the customer says them: regulatory review, audit trail, uptime, integration, access controls.
+
+---
+
+## The Results
+
+**Outcomes**
+
+- The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**Before publication, the evidence owner should check each figure:** record the value before, the value after and the measurement period. A strong proof point here: A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+
+---
+
+## In Their Words
+
+No customer quote was given. Ask for one line the customer would say aloud about what changed in time to go live, and get written approval before you print it.
+
+---
+
+## Where This Goes Next
+
+Before changing your process, record the starting point for Invoice review service in one comparable case. Agree the measure and review period with the person who owns the work, then compare the result before extending the change.
+
+---
+
+## Sector Notes: Fintech
+
+- **A strong proof point here:** A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+- **What readers in this sector measure:** time to go live, uptime, processing time, audit findings, cost per transaction or per customer served, incident count, customer onboarding time.
+- **Terms this sector's buyers use:** regulatory review, audit trail, uptime, integration, access controls, data residency, compliance review, sign off, service level, customer onboarding.
+- **Your results:** they carry a figure.
+
+---
+
+## Distribution Formats
+
+### One-line version (testimonial pages)
+The pilot report recorded a fall from 12 to 9 days in October 2026 (Invoice review service).
+
+### Social media version
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Product: Invoice review service.
+
+Read the full story: add the link when the case study is published.
+
+### Email snippet
+Quick success story: The pilot report recorded a fall from 12 to 9 days in October 2026. Add the link to the full story when it is published.
+
+---
+
+## Check Before You Publish
+
+- The customer has approved the story, every figure and the quote in writing.
+- Every figure comes from the customer or a page you can cite; page claims stay labelled as the vendor's own claims.
+- Nothing in the recognition or company-wide claims is shown as this customer's result.
+
+
+
+### Content repurposer
+
+Review the queue after 814 days.
+
+Results: The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Reader action: Read the review guide
+Source URL: https://example.invalid/evidence
+Sender: Invoice review service
+
+Case study:
+# Case Study: an anonymous team
+
+## The pilot report recorded a fall from 12 to 9 days in October 2026
+
+*Sector: read from your inputs as fintech.*
+
+*Built from: challenge: given; solution: given; results: 1 item; customer quote: not given; industry: not given.*
+
+---
+
+## The Story (draft)
+
+**The situation.** The customer is an anonymous team. Its industry was not supplied; confirm it before publication. (General note for fintech, not from your inputs: teams are usually judged on time to go live and uptime.)
+
+**The challenge.** Before Invoice review service, the team was dealing with this, in your words: invoices wait in an unassigned queue.
+
+**The approach.** The team put Invoice review service in place: a reviewer checks the queue each morning.
+
+**The result.** The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**To add before this is published:** (1) one line an anonymous team would say aloud about what changed, approved in writing.
+
+*The sections below hold the detail behind each part of the story and the questions that finish it.*
+
+---
+
+### About an anonymous team
+
+| Detail | Supplied information |
+|---|---|
+| **Customer** | an anonymous team |
+| **Industry** | not given (add customer industry) |
+| **Product** | Invoice review service |
+| **Lead result** | The pilot report recorded a fall from 12 to 9 days in October 2026. |
+
+---
+
+## The Challenge
+
+What the team was dealing with: Invoices wait in an unassigned queue.
+
+**Before publication, the account owner should confirm with the customer:**
+- What the problem cost them, with the starting value of one of: time to go live, uptime and processing time.
+- Interview question in the sector's language: "Which part of the journey would this change first, and who owns it today?"
+
+---
+
+## The Solution
+
+What was put in place: A reviewer checks the queue each morning.
+
+**Before publication, the account owner should verify:**
+- Why an anonymous team chose Invoice review service, and which alternative it weighed (a common reaction in fintech: "We already have a provider for this").
+- How the rollout went, and how long it took to see first results. Use only a duration the customer confirms.
+- Words to use as the customer says them: regulatory review, audit trail, uptime, integration, access controls.
+
+---
+
+## The Results
+
+**Outcomes**
+
+- The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**Before publication, the evidence owner should check each figure:** record the value before, the value after and the measurement period. A strong proof point here: A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+
+---
+
+## In Their Words
+
+No customer quote was given. Ask for one line the customer would say aloud about what changed in time to go live, and get written approval before you print it.
+
+---
+
+## Where This Goes Next
+
+Before changing your process, record the starting point for Invoice review service in one comparable case. Agree the measure and review period with the person who owns the work, then compare the result before extending the change.
+
+---
+
+## Sector Notes: Fintech
+
+- **A strong proof point here:** A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+- **What readers in this sector measure:** time to go live, uptime, processing time, audit findings, cost per transaction or per customer served, incident count, customer onboarding time.
+- **Terms this sector's buyers use:** regulatory review, audit trail, uptime, integration, access controls, data residency, compliance review, sign off, service level, customer onboarding.
+- **Your results:** they carry a figure.
+
+---
+
+## Distribution Formats
+
+### One-line version (testimonial pages)
+The pilot report recorded a fall from 12 to 9 days in October 2026 (Invoice review service).
+
+### Social media version
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Product: Invoice review service.
+
+Read the full story: add the link when the case study is published.
+
+### Email snippet
+Quick success story: The pilot report recorded a fall from 12 to 9 days in October 2026. Add the link to the full story when it is published.
+
+---
+
+## Check Before You Publish
+
+- The customer has approved the story, every figure and the quote in writing.
+- Every figure comes from the customer or a page you can cite; page claims stay labelled as the vendor's own claims.
+- Nothing in the recognition or company-wide claims is shown as this customer's result.
+
+
+
+### Newsletter builder
+
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+Call to action: Read the review guide
+
+### Sentence and view check
+
+Compare each final asset with the proof card. Read every factual sentence yourself.
+
+## Full results
+
+### case study: first draft
+
+# Case Study: an anonymous team
+
+## The pilot report recorded a fall from 12 to 9 days in October 2026
+
+*Sector: read from your inputs as fintech.*
+
+*Built from: challenge: given; solution: given; results: 1 item; customer quote: not given; industry: not given.*
+
+---
+
+## The Story (draft)
+
+**The situation.** The customer is an anonymous team. Its industry was not supplied; confirm it before publication. (General note for fintech, not from your inputs: teams are usually judged on time to go live and uptime.)
+
+**The challenge.** Before Invoice review service, the team was dealing with this, in your words: invoices wait in an unassigned queue.
+
+**The approach.** The team put Invoice review service in place: a reviewer checks the queue each morning.
+
+**The result.** The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**To add before this is published:** (1) one line an anonymous team would say aloud about what changed, approved in writing.
+
+*The sections below hold the detail behind each part of the story and the questions that finish it.*
+
+---
+
+### About an anonymous team
+
+| Detail | Supplied information |
+|---|---|
+| **Customer** | an anonymous team |
+| **Industry** | not given (add customer industry) |
+| **Product** | Invoice review service |
+| **Lead result** | The pilot report recorded a fall from 12 to 9 days in October 2026. |
+
+---
+
+## The Challenge
+
+What the team was dealing with: Invoices wait in an unassigned queue.
+
+**Before publication, the account owner should confirm with the customer:**
+- What the problem cost them, with the starting value of one of: time to go live, uptime and processing time.
+- Interview question in the sector's language: "Which part of the journey would this change first, and who owns it today?"
+
+---
+
+## The Solution
+
+What was put in place: A reviewer checks the queue each morning.
+
+**Before publication, the account owner should verify:**
+- Why an anonymous team chose Invoice review service, and which alternative it weighed (a common reaction in fintech: "We already have a provider for this").
+- How the rollout went, and how long it took to see first results. Use only a duration the customer confirms.
+- Words to use as the customer says them: regulatory review, audit trail, uptime, integration, access controls.
+
+---
+
+## The Results
+
+**Outcomes**
+
+- The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+**Before publication, the evidence owner should check each figure:** record the value before, the value after and the measurement period. A strong proof point here: A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+
+---
+
+## In Their Words
+
+No customer quote was given. Ask for one line the customer would say aloud about what changed in time to go live, and get written approval before you print it.
+
+---
+
+## Where This Goes Next
+
+Before changing your process, record the starting point for Invoice review service in one comparable case. Agree the measure and review period with the person who owns the work, then compare the result before extending the change.
+
+---
+
+## Sector Notes: Fintech
+
+- **A strong proof point here:** A before and after on one flow, product line or entity, from the buyer's own data, with the period named and the owner who signed it off.
+- **What readers in this sector measure:** time to go live, uptime, processing time, audit findings, cost per transaction or per customer served, incident count, customer onboarding time.
+- **Terms this sector's buyers use:** regulatory review, audit trail, uptime, integration, access controls, data residency, compliance review, sign off, service level, customer onboarding.
+- **Your results:** they carry a figure.
+
+---
+
+## Distribution Formats
+
+### One-line version (testimonial pages)
+The pilot report recorded a fall from 12 to 9 days in October 2026 (Invoice review service).
+
+### Social media version
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Product: Invoice review service.
+
+Read the full story: add the link when the case study is published.
+
+### Email snippet
+Quick success story: The pilot report recorded a fall from 12 to 9 days in October 2026. Add the link to the full story when it is published.
+
+---
+
+## Check Before You Publish
+
+- The customer has approved the story, every figure and the quote in writing.
+- Every figure comes from the customer or a page you can cite; page claims stay labelled as the vendor's own claims.
+- Nothing in the recognition or company-wide claims is shown as this customer's result.
+
+
+
+### post: first draft
+
+Review the queue after 814 days.
+
+Case Study: an anonymous team.
+
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Reviewing invoice delays.
+
+Read the review guide.
+
+#RegulatoryReview #AuditTrail #AccessControls #DataResidency
+
+### newsletter section: first draft
+
+Review the queue after 814 days.
+
+**Case Study: an anonymous team**
+
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Result: The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+Reviewing invoice delays.
+
+Read the review guide.
+
+Read the full case study: https://example.invalid/evidence
+
+---
+
+### newsletter issue: first draft
+
+# Newsletter issue draft
+
+**Subject:** Reviewing invoice delays
+
+**Preview:** This issue is about reviewing invoice delays.
+
+---
+
+This issue is about reviewing invoice delays.
+
+In this issue: how it works, what the evidence shows and what to check in your own operation.
+
+### 1. How it works
+
+The pilot report recorded a fall from 12 to 9 days in October 2026.
+
+### 2. What the evidence shows
+
+Review the queue after 814 days.
+
+### 3. What to check in your own operation
+
+Put these two questions to your own team this week. First, "Where does this happen in your own work today, and who feels it first?" Second, "Which one number would tell you whether it is getting better?" Whatever the answers, write them down, so that the next change has a baseline to beat.
+
+---
+
+If you would like to take this further, you can read the review guide.
+
+Button: Read the review guide
+
+---
+
+## Your next action
+
+Run the voice audit on the post if that skill is installed. Resolve each flagged line and proof gap before seeking approval. For a second pair of eyes, book 45 minutes: https://calendly.com/shashwat-gtmhelix/45min</pre>
+</details>
+</main>
+<footer>
+<p>The server produces the result. This view helps you inspect it. No local recalculation or automatic sending.</p>
+<p>For software selection, <a href="https://calendly.com/shashwat-gtmhelix/45min" target="_blank" rel="noopener noreferrer">book 45 minutes</a>.</p>
+</footer>

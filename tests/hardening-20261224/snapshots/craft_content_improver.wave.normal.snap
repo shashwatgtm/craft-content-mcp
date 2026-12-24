@@ -1,0 +1,356 @@
+<header>
+<p>Helix GTM Consulting</p>
+<h1 id="title">Craft Content Improver</h1>
+</header>
+<main id="sections">
+<section>
+<h2>Confirm the purpose</h2>
+<p>You supplied: "Read the review guide". Confirm this is the intended reader task.
+Review mode: operational instruction. Judge clarity, the action to complete and the completion record. Questions, promotional engagement and outcome figures are optional, not defects.</p>
+<p>Semantic goal alignment remains unverified. Point to the exact passage that explains each requested action, process or result; if it is absent, add that content before using the draft. Matching words and a lack of detected defects do not establish that the reader can complete the task.</p>
+</section>
+<section>
+<h2>Evidence and suggestions</h2>
+<p>No defects found by these checks. Confirm the reader can complete the stated task and record what remains unclear.</p>
+</section>
+<section>
+<h2>Content Overview</h2>
+<ul>
+<li>
+<strong>Type:</strong> blog post</li>
+<li>
+<strong>Goal:</strong> Read the review guide</li>
+<li>
+<strong>Audience:</strong> Finance reviewers</li>
+<li>
+<strong>Word Count:</strong> 37</li>
+<li>
+<strong>Avg Sentence Length:</strong> 7.4 words</li>
+</ul>
+<hr>
+</section>
+<section>
+<h2>Overall Score: 10/10 (EXCELLENT)</h2>
+<p>Optional heuristic scoring reference; review the evidence and proposed changes above first. A high score does not verify task completion or semantic goal alignment.</p>
+<p>
+<em>How this is scored: each score starts at 10 and loses points only for the findings listed below, each quoted from your text. The overall score is the average of the four scores and the lowest one, so one weak area cannot hide behind three strong ones. An unproved claim or an unsupported claim about the reader is labelled NOT PROVED YET, never GOOD or EXCELLENT. Other publication defects prevent an EXCELLENT rating. These checks do not judge whether your claims are true.</em>
+</p>
+<hr>
+<table class="evidence-ledger">
+<caption>Overall Score: 10/10 (EXCELLENT) table</caption>
+<thead>
+<tr>
+<th scope="col">Dimension</th>
+<th scope="col">Score</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Dimension">Clarity</th>
+<td data-label="Score">10/10</td>
+<td data-label="Status">Yes</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">Structure</th>
+<td data-label="Score">10/10</td>
+<td data-label="Status">Yes</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">Engagement</th>
+<td data-label="Score">10/10</td>
+<td data-label="Status">Yes</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">Goal Alignment</th>
+<td data-label="Score">10/10 (rule checks only)</td>
+<td data-label="Status">Unverified; manual task check required</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section>
+<h2>Readability Analysis</h2>
+<p>
+<strong>Flesch Score:</strong> 80/100 (Very Easy)</p>
+<p>Accessible to everyone. Good for broad audiences.</p>
+<hr>
+</section>
+<section>
+<h2>Clarity Issues Found</h2>
+<ul>
+<li>No clarity issues found by these checks</li>
+</ul>
+</section>
+<section>
+<h2>Structure Issues Found</h2>
+<ul>
+<li>No structure issues found by these checks</li>
+</ul>
+</section>
+<section>
+<h2>Engagement Issues Found</h2>
+<ul>
+<li>No engagement issues found by these checks</li>
+</ul>
+</section>
+<section>
+<h2>Goal Alignment Issues Found</h2>
+<ul>
+<li>No goal-related rule deductions. Whether the text explains or completes the requested task is unverified.</li>
+</ul>
+<hr>
+</section>
+<section>
+<h2>Review the proposed changes</h2>
+<p>No fixes needed by these checks. They do not judge whether your claims are true or your offer is strong.</p>
+<hr>
+</section>
+<section>
+<h2>Your Text, With the Findings Marked</h2>
+<blockquote>
+<p>Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026. Assign one reviewer to each queue. Read the review guide</p>
+</blockquote>
+<hr>
+</section>
+<section>
+<h2>Improved Version</h2>
+<p>No automatic edits were found. Review the findings above: any evidence gap still needs a source or removal of the claim, and style suggestions need your judgement. This is not publication approval.</p>
+<hr>
+</section>
+<section>
+<h2>Original First Sentence:</h2>
+<blockquote>
+<p>Invoices wait in an unassigned queue</p>
+</blockquote>
+</section>
+<section>
+<h2>Suggested Opening:</h2>
+<blockquote>
+<p>Possible opening from your text, not independently verified: "The pilot report recorded a fall from 12 to 9 days in October 2026".</p>
+</blockquote>
+<hr>
+</section>
+<section>
+<h2>Tone Check</h2>
+<ul>
+<li>No contractions found: nothing to change for a more formal tone.</li>
+</ul>
+<hr>
+</section>
+<section>
+<h2>Tips for this blog post</h2>
+<ul>
+<li>
+<strong>Length:</strong> as long as the argument needs, and no longer</li>
+<li>
+<strong>Subheadings:</strong> every few paragraphs</li>
+<li>
+<strong>Include:</strong> At least one image, list, or quote</li>
+<li>
+<strong>CTA placement:</strong> Middle and end of post</li>
+<li>
+<strong>Meta description:</strong> one sentence that summarizes the value</li>
+</ul>
+<hr>
+</section>
+<section>
+<h2>Quick Checklist</h2>
+<ul>
+<li>Yes: Clear, jargon-free language</li>
+<li>Yes: Logical structure</li>
+<li>Yes: Engaging opening hook</li>
+<li>
+<span aria-label="Not completed">☐ </span>Confirm alignment with the stated goal by identifying the passage for each required action, process or result</li>
+<li>Yes: No unproven claims, fragments or unfilled merge fields</li>
+<li>
+<span aria-label="Not completed">☐ </span>SEO-optimized title</li>
+<li>
+<span aria-label="Not completed">☐ </span>Meta description written</li>
+<li>
+<span aria-label="Not completed">☐ </span>Internal/external links added</li>
+</ul>
+<hr>
+<p>Suggested timings, lengths and counts: adjust them to your own.</p>
+</section>
+<section>
+<h2>Reading the answer</h2>
+<p>This review supports wording and evidence corrections for “Read the review guide”. A score does not validate a claim in “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026. Assign one reviewer to each queue. Read the review guide”. Unmeasured guarantees remain held regardless of writing quality. The conclusion needs review if measured evidence supports a narrower claim, the source contradicts it or the intended audience cannot complete the revised action.</p>
+</section>
+<section>
+<h2>Decisions by role</h2>
+<p>Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.</p>
+<p>Founder: ask the evidence owner to substantiate the strongest outcome claim in “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026. Assign one reviewer to each queue. Read the review guide”; remove any guarantee the evidence cannot support.</p>
+<p>CEO: confirm who can approve external use of “blog post”; hold publication until the evidence owner signs off on scope and permission.</p>
+<p>CMO: revise “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026. Assign one reviewer to each queue. Read the review guide” to separate measured facts from hypotheses; compare the revised claim with the original record before approval.</p>
+<p>CRO: ask “Finance reviewers” what decision the copy helps them make; check that the next step fits that decision before sales use.</p>
+<p>Demand generation head: test the revised reader action for “Read the review guide” with “Finance reviewers”; verify the destination and keep unsupported claims out of distribution.</p>
+<p>Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</p>
+</section>
+</main>
+<p id="status" role="status">
+</p>
+<section id="viewer-controls">
+<div class="controls">
+<div>
+<label for="filter">Find a section</label>
+<input id="filter" type="search" maxlength="200" autocomplete="off">
+</div>
+<button type="button" id="clear-filter">Clear search</button>
+<button type="button" id="full-toggle" aria-expanded="false" aria-controls="full">Show full text</button>
+</div>
+<p id="filter-status" aria-live="polite">19 of 19 sections shown.</p>
+</section>
+<div id="full" hidden tabindex="0">
+<h1>Content Analysis &amp; Improvement Report</h1>
+<h2>Confirm the purpose</h2>
+<p>You supplied: "Read the review guide". Confirm this is the intended reader task.
+Review mode: operational instruction. Judge clarity, the action to complete and the completion record. Questions, promotional engagement and outcome figures are optional, not defects.</p>
+<p>Semantic goal alignment remains unverified. Point to the exact passage that explains each requested action, process or result; if it is absent, add that content before using the draft. Matching words and a lack of detected defects do not establish that the reader can complete the task.</p>
+<h2>Evidence and suggestions</h2>
+<p>No defects found by these checks. Confirm the reader can complete the stated task and record what remains unclear.</p>
+<h2>Content Overview</h2>
+<ul>
+<li>
+<strong>Type:</strong> blog post</li>
+<li>
+<strong>Goal:</strong> Read the review guide</li>
+<li>
+<strong>Audience:</strong> Finance reviewers</li>
+<li>
+<strong>Word Count:</strong> 37</li>
+<li>
+<strong>Avg Sentence Length:</strong> 7.4 words</li>
+</ul>
+<hr>
+<h2>Overall Score: 10/10 (EXCELLENT)</h2>
+<p>Optional heuristic scoring reference; review the evidence and proposed changes above first. A high score does not verify task completion or semantic goal alignment.</p>
+<p>
+<em>How this is scored: each score starts at 10 and loses points only for the findings listed below, each quoted from your text. The overall score is the average of the four scores and the lowest one, so one weak area cannot hide behind three strong ones. An unproved claim or an unsupported claim about the reader is labelled NOT PROVED YET, never GOOD or EXCELLENT. Other publication defects prevent an EXCELLENT rating. These checks do not judge whether your claims are true.</em>
+</p>
+<table class="evidence-ledger">
+<thead>
+<tr>
+<th scope="col">Dimension</th>
+<th scope="col">Score</th>
+<th scope="col">Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" data-label="Dimension">Clarity</th>
+<td data-label="Score">10/10</td>
+<td data-label="Status">Yes</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">Structure</th>
+<td data-label="Score">10/10</td>
+<td data-label="Status">Yes</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">Engagement</th>
+<td data-label="Score">10/10</td>
+<td data-label="Status">Yes</td>
+</tr>
+<tr>
+<th scope="row" data-label="Dimension">Goal Alignment</th>
+<td data-label="Score">10/10 (rule checks only)</td>
+<td data-label="Status">Unverified; manual task check required</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>Readability Analysis</h2>
+<p>
+<strong>Flesch Score:</strong> 80/100 (Very Easy)</p>
+<p>Accessible to everyone. Good for broad audiences.</p>
+<hr>
+<h2>Detailed Analysis</h2>
+<h3>Clarity Issues Found</h3>
+<ul>
+<li>No clarity issues found by these checks</li>
+</ul>
+<h3>Structure Issues Found</h3>
+<ul>
+<li>No structure issues found by these checks</li>
+</ul>
+<h3>Engagement Issues Found</h3>
+<ul>
+<li>No engagement issues found by these checks</li>
+</ul>
+<h3>Goal Alignment Issues Found</h3>
+<ul>
+<li>No goal-related rule deductions. Whether the text explains or completes the requested task is unverified.</li>
+</ul>
+<hr>
+<h2>Review the proposed changes</h2>
+<p>No fixes needed by these checks. They do not judge whether your claims are true or your offer is strong.</p>
+<hr>
+<h2>Your Text, With the Findings Marked</h2>
+<blockquote>
+<p>Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026. Assign one reviewer to each queue. Read the review guide</p>
+</blockquote>
+<hr>
+<h2>Improved Version</h2>
+<p>No automatic edits were found. Review the findings above: any evidence gap still needs a source or removal of the claim, and style suggestions need your judgement. This is not publication approval.</p>
+<hr>
+<h2>Before/After Comparison</h2>
+<h3>Original First Sentence:</h3>
+<blockquote>
+<p>Invoices wait in an unassigned queue</p>
+</blockquote>
+<h3>Suggested Opening:</h3>
+<blockquote>
+<p>Possible opening from your text, not independently verified: "The pilot report recorded a fall from 12 to 9 days in October 2026".</p>
+</blockquote>
+<hr>
+<h2>Tone Check</h2>
+<ul>
+<li>No contractions found: nothing to change for a more formal tone.</li>
+</ul>
+<hr>
+<h2>Tips for this blog post</h2>
+<ul>
+<li>
+<strong>Length:</strong> as long as the argument needs, and no longer</li>
+<li>
+<strong>Subheadings:</strong> every few paragraphs</li>
+<li>
+<strong>Include:</strong> At least one image, list, or quote</li>
+<li>
+<strong>CTA placement:</strong> Middle and end of post</li>
+<li>
+<strong>Meta description:</strong> one sentence that summarizes the value</li>
+</ul>
+<hr>
+<h2>Quick Checklist</h2>
+<ul>
+<li>Yes: Clear, jargon-free language</li>
+<li>Yes: Logical structure</li>
+<li>Yes: Engaging opening hook</li>
+<li>
+<span aria-label="Not completed">☐ </span>Confirm alignment with the stated goal by identifying the passage for each required action, process or result</li>
+<li>Yes: No unproven claims, fragments or unfilled merge fields</li>
+<li>
+<span aria-label="Not completed">☐ </span>SEO-optimized title</li>
+<li>
+<span aria-label="Not completed">☐ </span>Meta description written</li>
+<li>
+<span aria-label="Not completed">☐ </span>Internal/external links added</li>
+</ul>
+<hr>
+<p>Suggested timings, lengths and counts: adjust them to your own.</p>
+<h2>Reading the answer</h2>
+<p>This review supports wording and evidence corrections for “Read the review guide”. A score does not validate a claim in “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026. Assign one reviewer to each queue. Read the review guide”. Unmeasured guarantees remain held regardless of writing quality. The conclusion needs review if measured evidence supports a narrower claim, the source contradicts it or the intended audience cannot complete the revised action.</p>
+<h2>Decisions by role</h2>
+<p>Proposed owners. Confirm the named person before acting. Supplied statements below are inputs to check, not established findings.</p>
+<p>Founder: ask the evidence owner to substantiate the strongest outcome claim in “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026. Assign one reviewer to each queue. Read the review guide”; remove any guarantee the evidence cannot support.</p>
+<p>CEO: confirm who can approve external use of “blog post”; hold publication until the evidence owner signs off on scope and permission.</p>
+<p>CMO: revise “Invoices wait in an unassigned queue. A reviewer checks the queue each morning. The pilot report recorded a fall from 12 to 9 days in October 2026. Assign one reviewer to each queue. Read the review guide” to separate measured facts from hypotheses; compare the revised claim with the original record before approval.</p>
+<p>CRO: ask “Finance reviewers” what decision the copy helps them make; check that the next step fits that decision before sales use.</p>
+<p>Demand generation head: test the revised reader action for “Read the review guide” with “Finance reviewers”; verify the destination and keep unsupported claims out of distribution.</p>
+<p>Region context: Which region applies: India, Southeast Asia, Middle East and Africa, UK, Western Europe or the United States? Add it to your description and rerun.</p>
+</div>
+<footer>
+<p>The full text preserves the tool response. Table values are displayed without recalculation.</p>
+</footer>

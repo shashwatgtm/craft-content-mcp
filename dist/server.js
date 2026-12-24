@@ -27,7 +27,7 @@ import { explainSector } from './verticals.js';
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { CallToolRequestSchema, ListToolsRequestSchema, } from "@modelcontextprotocol/sdk/types.js";
 import { tools } from "./tools.js";
-import { neutraliseDeep } from "./echo-safe.js";
+import { containsCodeMarker, neutraliseDeep } from "./echo-safe.js";
 import { reshapeLists } from "./list-shape.js";
 import { generateCaseStudy } from "./case-study-generator.js";
 import { generateNewsletter } from "./newsletter-builder.js";
@@ -181,6 +181,9 @@ export function createServer() {
     });
     // Call tool handler
     server.setRequestHandler(CallToolRequestSchema, async (request) => {
+        if (containsCodeMarker(request.params.arguments)) {
+            return { isError: true, content: [{ type: "text", text: "Supply plain text without code markers." }] };
+        }
         if (BUILD_PROFILE.profile === "wave" && isReserveTool(request.params.name))
             return callReserveTool(request.params.name, request.params.arguments);
         if (BUILD_PROFILE.profile === "wave" && isWaveTool(request.params.name))
@@ -189,8 +192,27 @@ export function createServer() {
         // Run 20 (D086): the one place where a tools/call reaches a tool, on both the hosted path (netlify/functions/mcp.mjs and
         // api.mjs) and the stdio path (src/index.ts), because all use this server. Markup in what the user typed is made inert once,
         // here; the words stay (src/echo-safe.ts).
+        // Check raw scalar types before placeholder cleanup can erase invalid inputs.
+        // Numeric text still goes through the existing number and range checks.
+        const schema = listedTools.find(t => t.name === name)?.inputSchema;
+        for (const [key, spec] of Object.entries(schema?.properties ?? {})) {
+            const value = request.params.arguments?.[key];
+            if (value == null)
+                continue;
+            // Match the hosted limits in netlify/functions/mcp.mjs on stdio too.
+            const limit = ["interview_notes", "source_content", "content"].includes(key) ? 100000 : 4000;
+            if (typeof value === "string" && value.length > limit) {
+                return { isError: true, content: [{ type: "text", text: `Shorten ${readerLabel(key)} to ${limit} characters or fewer.` }] };
+            }
+            const wrongType = (spec.type === "string" || spec.type === "boolean") && typeof value !== spec.type;
+            const blankNumber = (spec.type === "integer" || spec.type === "number") && typeof value === "string" && !value.trim();
+            if (wrongType || blankNumber) {
+                const expected = spec.type === "string" ? "text" : spec.type === "boolean" ? "true or false" : "a number";
+                return { isError: true, content: [{ type: "text", text: `Invalid input. Supply ${expected} for ${readerLabel(key)}.` }] };
+            }
+        }
         let args = reshapeLists(neutraliseDeep(request.params.arguments));
-        const inputEvidence = guardInputs(args, listedTools.find(t => t.name === name)?.inputSchema);
+        const inputEvidence = guardInputs(args, schema);
         args = inputEvidence.args;
         const problem = checkRequiredInputs(name, args);
         if (problem || inputEvidence.stop) {

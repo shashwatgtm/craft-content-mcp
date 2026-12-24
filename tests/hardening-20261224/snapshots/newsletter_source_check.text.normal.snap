@@ -1,0 +1,13 @@
+Checks found: 1\. Review the issues below.
+\- Item 1: as pasted, not independently checked
+items 1 / index: 0
+items 1 / title: Reviewing invoice delays
+items 1 / date: 2026-11-02
+items 1 / url: https\\://example.invalid/evidence
+items 1 / quote Matches: true
+items 1 / status: as pasted, not independently checked
+leadIndex: 0
+inputMode: story rows
+limitations 1: Only supplied data was checked. No page was fetched, model called, message sent or truth independently verified.
+limitations 2: Source-opening status is caller-reported; a clean mechanical result does not establish truth.
+limitations 3: Source quality, relevance and overgeneralization require editorial review. Original URLs and titles are preserved in structured data.

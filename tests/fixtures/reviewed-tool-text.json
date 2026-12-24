@@ -1,0 +1,62 @@
+{
+  "case_study_generator": {
+    "description": "Creates a case study or an interview guide from the customer name and your product. Full mode needs the challenge, solution and results. Optional interview notes can fill gaps. Customer quotes, industry and business model add context. Returns a headline, the customer story, social and email copy, or discovery questions to collect missing facts. It stores no inputs or outputs. Hosted usage metadata is recorded. Ask whether written customer approval covers the exact material and intended use.",
+    "hints": {
+      "results": "Measurable outcomes for full mode. Format is text. Put each outcome on a separate line or separate them with semicolons. Include the measure and the period it covers.",
+      "customer_quote": "Optional: a direct quote from the customer. Format is text. For example, \"We now approve invoices before the weekly close.\""
+    }
+  },
+  "newsletter_builder": {
+    "description": "Plans a newsletter issue and helps you choose a subject line to test. Needs the topic and the action you want readers to take. Optional key points, audience, newsletter type, tone, earlier topics and product shape the draft. Returns subject lines to compare, preview text, opening hooks, a section for each key point, a call to action and sector notes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of thought_leadership_series when you need a newsletter issue with a reader action. Ask whether written customer approval covers the exact material and intended use."
+  },
+  "webinar_script": {
+    "description": "Plans a webinar that leads to meetings. Needs the topic, target audience and webinar type. Optional duration, takeaways, speakers, polls, product details and business model shape the session. Returns a run of show, spoken script, screen cues, polls, likely questions and answers, follow up emails and sector notes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of thought_leadership_series when you need a live session script, polls and follow up emails. Ask whether written customer approval covers the exact material and intended use.",
+    "hints": {
+      "duration": "The webinar length. Format is text using a listed duration label."
+    }
+  },
+  "content_repurposer": {
+    "description": "Adapts existing content for other channels. Needs the source text and its type. Optional target formats, brand voice and key message guide the drafts. Returns a LinkedIn post, an X thread, an email, a blog summary or quote cards. Keeps key points in source order and flags unsupported claims and unknown formats. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of thought_leadership_series when you already have source copy to adapt into other formats. Ask whether written customer approval covers the exact material and intended use."
+  },
+  "thought_leadership_series": {
+    "description": "Plans a thought leadership series from your topic, your point of view and your target reader. Optional proof points, author background, article count and style shape the series. Returns headlines, article drafts, promotional posts, a publishing order and sector notes. Each draft addresses an objection, cites supplied evidence and suggests how to test the idea. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of newsletter_builder when you need a sequence of articles developing a supplied point of view. Ask whether written customer approval covers the exact material and intended use.",
+    "hints": {
+      "target_reader": "Who should read this. Format is text. Name a specific audience, such as heads of information technology at companies with many branches.",
+      "proof_points": "Optional: evidence supporting your take, such as client examples, personal stories or data. Format is text. Separate items with line breaks, semicolons or commas. If omitted, the tool suggests evidence to gather.",
+      "num_articles": "How many articles to outline. Format is a whole number from 1 to 5. If omitted, the series has three articles."
+    }
+  },
+  "testimonial_capture": {
+    "description": "Helps you ask a customer for a testimonial. Needs the customer name, company, success story and testimonial type. Optional role, relationship, intended use, incentive, product and business model shape the request. Returns a request email, interview questions, quote drafts for the customer to edit and a checklist for written approval. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of case_study_generator when you need a testimonial request, interview questions and quote approval. Ask whether written customer approval covers the exact material and intended use.",
+    "hints": {
+      "success_story": "What changed for the customer after using your product. Format is text. For example, \"The finance team cleared its invoice backlog before close.\""
+    }
+  },
+  "sales_enablement_content": {
+    "description": "Prepares seller messaging for each deal stage from your product, target persona and proof points. Optional objections, value propositions, competitor objections, price context, sales stage and business model guide the pitch. Returns a pitch outline, responses to objections with supporting evidence, competitor responses, discovery questions and follow up templates. If you supply no objections, it suggests common ones in your sector. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of email_sequence_generator when you need seller messaging, objection responses and discovery prompts.",
+    "hints": {
+      "proof_points": "Evidence for your claims, such as case studies, metrics or customer quotes. Format is text. Separate items with line breaks, semicolons or commas."
+    }
+  },
+  "craft_content_improver": {
+    "description": "Reviews whether a draft is ready to publish and what to fix first. Needs the pasted copy and content type. Optional goal, audience and tone guide the review. Returns scores and quotes the text behind each deduction for buzzwords, unsupported claims, fragments, unfilled fields, assumptions about the reader and missing evidence or calls to action. Returns an edited draft only when it makes changes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of content_repurposer when you need to review and edit an existing draft for quality."
+  },
+  "customer_result_to_content": {
+    "description": "Turns a customer result into a case study, a post and newsletter drafts. Needs the exact result sentence with its qualifier and source label, source and date, your role, approval, your view and a reader action. Optional proof details reveal gaps. Returns a proof card, drafts and a sentence check. Without written approval for your own customer, it returns only the card and questions. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of case_study_generator when you need a proof card and several drafts preserving the exact result sentence.",
+    "hints": {
+      "exact_sentence": "Copy the approved result exactly, including the qualifier and source label. Format is text. For example, \"The pilot report recorded shorter approval times for participating teams.\"",
+      "source_date": "Publication or evidence date. Format is text. Write the year, month and day in that order, separated by hyphens, or enter \"not stated\". Keep it separate from the measurement period.",
+      "source_checked_date": "The date you reopened the source. Format is text. Write the year, month and day in that order, separated by hyphens. Keep this distinct from the publication date.",
+      "approval": "Publication permission. Format is an object with the approval status. For written approval, include the approver, date and permitted uses.",
+      "approval.date": "The date of written approval. Format is text. Write the year, month and day in that order, separated by hyphens.",
+      "approval.uses": "Uses covered by written approval. Format is a list of the permitted labels, such as \"case study\" or \"post\".",
+      "proof_details": "Evidence behind the result. Format is an object. Include the qualifier, what was counted and how the outcome was defined when available.",
+      "proof_details.counted": "What was counted. Format is text. For example, \"Invoices submitted for approval during the pilot.\"",
+      "proof_details.denominator": "The total eligible population used to calculate the result. Format is text. Include the count and who or what qualified.",
+      "proof_details.period": "The period over which the outcome was measured. Format is text. For example, \"The full pilot period.\"",
+      "proof_details.before": "The baseline value before the change. Format is text. Include the unit used to measure the outcome.",
+      "proof_details.review_by": "The date by which approval must be reviewed. Format is text. Write the year, month and day in that order, separated by hyphens.",
+      "as_of_date": "The date of this run, supplied by chat so repeat checks use the same date. Format is text. Write the year, month and day in that order, separated by hyphens."
+    }
+  }
+}

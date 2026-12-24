@@ -1,15 +1,15 @@
 {
   "base": "d406751debf959dedd52ad61a5b444885613f1c9",
-  "textRevision": "e2f15a73115b6facffc19b75a14420d737d89ac4",
+  "textRevision": "9f319a23eb36c8f5e4595a1488aa60746b69fdd7",
   "tools": {
-    "case_study_generator": "ac21403c3201a2a38eee14dfe4a49d3347baf8153804e83e0918169e24e0313d",
-    "newsletter_builder": "5b2f4bfb0aa2cdbf61db074ebd613d4e81b85f71a87bfb39090cff4dbf77cfd0",
-    "webinar_script": "ca7e169dbd51680a6276dcd5f1af29e55dcca42d7d9be14852cac01a73091048",
-    "content_repurposer": "55fad625fb1580b1c1b80dc5600a01bdab5e5baf8b1e451ccfbe4eca3913cec4",
-    "thought_leadership_series": "e5e467751c800e74f5cd36c444080ef73f18157421684a21af753d3db72e694a",
-    "testimonial_capture": "5f577b13759b01fbe0783a0dd8ac23539db58796bb6d10665307f044d505fedf",
-    "sales_enablement_content": "e91bba14fbe229ca174d101b3b9b0dbf8bd58fc8a910ae114c415092f27f8f2a",
-    "craft_content_improver": "729b6b9c7c51282e4e08086c6c758d0a6b3cdcd7d62cc885c0be2de500924a4c",
-    "customer_result_to_content": "438e6c59386a818d2c5f7b06b26330863671075aab074f034ad52a69c91018c9"
+    "case_study_generator": "c2fd49854c5d5d7397d62dc7ba76265385395e5c3d0d8c694d2a0bfe00ff32ff",
+    "newsletter_builder": "ada9c02f34e1794e9765f6668cba543487e638c9932b9968c2470d38af7fe5cb",
+    "webinar_script": "3d1eb5d91e06166c9b449f234db10e819bbdaaec0506a6e96124512b123242f3",
+    "content_repurposer": "45b0fd900547e3d61c956a5de9e3c04a0a0d04e4edf7defe8a912b3060d74d74",
+    "thought_leadership_series": "f4058b10b0a7c2ae2603e73b2add757403803c26f4f53446123c3e7d6253d4a2",
+    "testimonial_capture": "2719cb6f5a6564b25ba43459f5c860cc0fcaffe80327b2282c2a9dbcc69a617e",
+    "sales_enablement_content": "d1e8c141b10f4923b572d5ee079dfc4a4b68e1c9b57a1a0abeb6157988c3da73",
+    "craft_content_improver": "43c4f7ce8877c1700cfc660cc24515af47ea294c04fe607c835a6226fc505758",
+    "customer_result_to_content": "1f6b06be05677e064408ffb1e5c621b94e9c799b36e9cf4f43edf9a4b0c615f3"
   }
 }

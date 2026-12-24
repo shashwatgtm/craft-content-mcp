@@ -8,7 +8,7 @@ const {default:handler}=await import(alpha?'../netlify/functions/mcp-sse.js':'..
 const {regionNotes,readRegionContext,NO_REGION_SUFFIX}=await import(alpha?'../netlify/lib/region-reader.js':'../dist/region-reader.js');
 const {regionalInputs}=await import(alpha?'../netlify/lib/region-adapter.js':'../dist/region-adapter.js');
 const {VERTICALS,SUBTYPES}=await import(alpha?'../netlify/lib/verticals.js':'../dist/verticals.js');
-// Definition pins include the format hints from cf59f3e and the case study text from e2f15a7.
+// Definition pins include the format hints from cf59f3e and the reviewed text from e2f15a7 and 9f319a2.
 const baseline=JSON.parse(readFileSync(new URL('./fixtures/regions-baseline.json',import.meta.url),'utf8'));
 // 13 Nov 2026 (owner): the saved answers stay as reviewed; tools with no price now drop the business model and quote lines (src/pricing-lines.ts).
 const {pricingLines}=alpha?{pricingLines:(t,x)=>x}:await import('../dist/pricing-lines.js');

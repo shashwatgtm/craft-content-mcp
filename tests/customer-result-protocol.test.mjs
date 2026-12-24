@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 import {default as handler} from '../netlify/functions/mcp.mjs';import {CHAIN_RESULTS_HTML} from '../dist/chain-results-html.js';
 const sha=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
-// Definition pins include the format hints from cf59f3e and the case study text from e2f15a7.
+// Definition pins include the format hints from cf59f3e and the reviewed text from e2f15a7 and 9f319a2.
 // fe1ed302 changed the regional question on all eight examples and added
 // the improver panel. b46b2c4d then restored attribution and source limits
 // on content_repurposer cards. All eight replies match 4c00396b byte for byte.

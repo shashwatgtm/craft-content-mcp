@@ -34,8 +34,8 @@ export const tools: Tool[] = [
         },
         challenge: { type: "string", description: "The customer's challenge or problem (needed in full mode). Format is text. For example, \"invoice exceptions delay month-end close\"." },
         solution: { type: "string", description: "How your product solved it (needed in full mode). Format is text. For example, \"invoice review service\"." },
-        results: { type: "string", description: "Measurable outcomes, one per line or per semicolon (needed in full mode). Format is text. For example, \"Company-reported pilot reduced approval time from 12 to 9 days in October 2026.\"." },
-        customer_quote: { type: "string", description: "Optional: a direct quote from the customer. Format is text. For example, \"Company-reported pilot reduced approval time from 12 to 9 days in October 2026.\"." },
+        results: { type: "string", description: "Measurable outcomes for full mode. Format is text. Put each outcome on a separate line or separate them with semicolons. Include the measure and the period it covers." },
+        customer_quote: { type: "string", description: "Optional: a direct quote from the customer. Format is text. For example, \"We now approve invoices before the weekly close.\"" },
         your_product: { type: "string", description: "Your product or service name. Format is text. For example, \"invoice review service\"." },
         business_model: BUSINESS_MODEL_FIELD,
         your_sector: YOUR_SECTOR_FIELD
@@ -45,7 +45,7 @@ export const tools: Tool[] = [
   },
   {
     name: "newsletter_builder",
-    description: "Helps you decide what goes in a newsletter issue and which subject line to test, from your topic and the action you want readers to take. Optional key points, audience segment, newsletter type, tone, earlier topics and your product fit it to the reader. Returns a first draft with subject line and preview, an opening, a short section for each key point, your call to action as the button, A/B subject lines, other opening hooks and sector notes. It adds no statistic or customer story and says what it did not get. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of thought_leadership_series when you need one newsletter issue with a reader action.",
+    description: "Plans a newsletter issue and helps you choose a subject line to test. Needs the topic and the action you want readers to take. Optional key points, audience, newsletter type, tone, earlier topics and product shape the draft. Returns subject lines to compare, preview text, opening hooks, a section for each key point, a call to action and sector notes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of thought_leadership_series when you need a newsletter issue with a reader action.",
     inputSchema: {
       type: "object",
       properties: {
@@ -79,7 +79,7 @@ export const tools: Tool[] = [
   },
   {
     name: "webinar_script",
-    description: "Helps you decide how to plan a webinar that leads to meetings, from your topic, target audience and webinar type. Optional duration, key takeaways, speakers, polls, product mention level, your product and business model shape it. Returns a run of show, a full spoken script with speaker lines and on screen cues, polls with answer options, likely questions with answers, a follow up email sequence and sector notes. It uses only what you gave and says what it did not get. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of thought_leadership_series when you need a live session script, polls and follow-up emails.",
+    description: "Plans a webinar that leads to meetings. Needs the topic, target audience and webinar type. Optional duration, takeaways, speakers, polls, product details and business model shape the session. Returns a run of show, spoken script, screen cues, polls, likely questions and answers, follow up emails and sector notes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of thought_leadership_series when you need a live session script, polls and follow up emails.",
     inputSchema: {
       type: "object",
       properties: {
@@ -92,7 +92,7 @@ export const tools: Tool[] = [
         },
         duration: {
           type: "string",
-          description: "The webinar length. Format is text using one of the listed labels. For example, \"30_min\".",
+          description: "The webinar length. Format is text using a listed duration label.",
           enum: ["30_min", "45_min", "60_min", "90_min"]
         },
         key_takeaways: { type: "string", description: "Optional: what attendees should learn, one per line, per semicolon or comma-separated. If not provided, takeaways are suggested from the topic. Format is text. For example, \"exception queue and approval history\"." },
@@ -112,7 +112,7 @@ export const tools: Tool[] = [
   },
   {
     name: "content_repurposer",
-    description: "Helps you decide how to reuse a single piece of content. it needs the source text and its type. Optional target formats, brand voice and a key message steer the result. Returns versions for other channels (a LinkedIn post, an X thread, an email, a blog summary and quote cards), each written from whole sentences of your source with key points kept in source order. Claims it cannot support are listed to source, and any format it does not know is named. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of thought_leadership_series when you already have source copy to adapt into other formats.",
+    description: "Adapts existing content for other channels. Needs the source text and its type. Optional target formats, brand voice and key message guide the drafts. Returns a LinkedIn post, an X thread, an email, a blog summary or quote cards. Keeps key points in source order and flags unsupported claims and unknown formats. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of thought_leadership_series when you already have source copy to adapt into other formats.",
     inputSchema: {
       type: "object",
       properties: {
@@ -139,18 +139,18 @@ export const tools: Tool[] = [
   },
   {
     name: "thought_leadership_series",
-    description: "Helps you decide what to publish to make your point of view known, from your topic, your take and the reader you write for. Optional proof points, author background, number of articles and article style shape it. Returns, for each article, a headline and a short first draft with the objection it answers, your proof and a way to test the idea, a promotional post for each, a publishing order and sector notes. Your words are quoted as written and no result, customer or figure is invented. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of newsletter_builder when you need a sequence of articles developing a supplied point of view.",
+    description: "Plans a thought leadership series from your topic, your point of view and your target reader. Optional proof points, author background, article count and style shape the series. Returns headlines, article drafts, promotional posts, a publishing order and sector notes. Each draft addresses an objection, cites supplied evidence and suggests how to test the idea. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of newsletter_builder when you need a sequence of articles developing a supplied point of view.",
     inputSchema: {
       type: "object",
       properties: {
         topic: { type: "string", description: "The topic you want to build authority on. Format is text. For example, \"Reducing invoice approval delays\"." },
         your_take: { type: "string", description: "Your own view on this topic: what you believe that others do not, or your contrarian view. Format is text. For example, \"Finance teams need a clear owner for each invoice exception.\"." },
-        target_reader: { type: "string", description: "Who should read this, named specifically (for example 'Heads of IT at companies with many branches' rather than 'managers'). Format is text." },
-        proof_points: { type: "string", description: "Optional: evidence supporting your take: personal stories, client examples, data or stats, one per line, per semicolon or comma-separated. If not provided, proof points to gather are suggested. Format is text. For example, \"Company-reported pilot reduced approval time from 12 to 9 days in October 2026.\"." },
+        target_reader: { type: "string", description: "Who should read this. Format is text. Name a specific audience, such as heads of information technology at companies with many branches." },
+        proof_points: { type: "string", description: "Optional: evidence supporting your take, such as client examples, personal stories or data. Format is text. Separate items with line breaks, semicolons or commas. If omitted, the tool suggests evidence to gather." },
         author_background: { type: "string", description: "Optional: your role and why you are credible (for example 'a long career in enterprise sales'). Format is text." },
         num_articles: {
           type: "integer",
-          description: "How many articles to outline, a whole number from 1 to 5. If left out, the series has three articles. Format is a whole number. For example, 5.",
+          description: "How many articles to outline. Format is a whole number from 1 to 5. If omitted, the series has three articles.",
           minimum: 1,
           maximum: 5
         },
@@ -166,7 +166,7 @@ export const tools: Tool[] = [
   },
   {
     name: "testimonial_capture",
-    description: "Helps you decide how to ask a happy customer for a testimonial, from the customer's name, company, success story and the type of testimonial you want. Optional role, relationship, intended use, incentive, your product and business model fit it to the customer. Returns a request email, interview questions for the customer's role and sector, quote drafts for the customer to edit and a sign off checklist. It uses your product name when you give it and says so when you do not. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of case_study_generator when you need a testimonial request, interview questions and quote approval.",
+    description: "Helps you ask a customer for a testimonial. Needs the customer name, company, success story and testimonial type. Optional role, relationship, intended use, incentive, product and business model shape the request. Returns a request email, interview questions, quote drafts for the customer to edit and a checklist for written approval. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of case_study_generator when you need a testimonial request, interview questions and quote approval.",
     inputSchema: {
       type: "object",
       properties: {
@@ -175,7 +175,7 @@ export const tools: Tool[] = [
         customer_company: { type: "string", description: "The customer's company. Format is text. For example, \"an approved anonymous manufacturer\"." },
         customer_role: { type: "string", description: "The customer's job title. Format is text. For example, \"finance director\"." },
         relationship_context: { type: "string", description: "How long they have been a customer and the key interactions. Format is text. For example, \"quarterly review completed with the finance lead\"." },
-        success_story: { type: "string", description: "A short description of their success with your product. Format is text. For example, \"Company-reported pilot reduced approval time from 12 to 9 days in October 2026.\"." },
+        success_story: { type: "string", description: "What changed for the customer after using your product. Format is text. For example, \"The finance team cleared its invoice backlog before close.\"" },
         testimonial_type: {
           type: "string",
           description: "The kind of testimonial you need. Format is text using one of the listed labels. For example, \"written_quote\".",
@@ -192,13 +192,13 @@ export const tools: Tool[] = [
   },
   {
     name: "sales_enablement_content",
-    description: "Helps you decide what sellers should say at each stage of a deal, from your product, the persona you sell to and your proof points. Optional objections, value propositions, competitor objections, price context, sales stage and business model shape it. Returns a pitch order, an answer to each objection with the proof point that fits it, competitor responses, discovery questions and follow up templates. Without objections it suggests the ones your sector raises. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of email_sequence_generator when you need seller messaging, objection responses and discovery prompts.",
+    description: "Prepares seller messaging for each deal stage from your product, target persona and proof points. Optional objections, value propositions, competitor objections, price context, sales stage and business model guide the pitch. Returns a pitch outline, responses to objections with supporting evidence, competitor responses, discovery questions and follow up templates. If you supply no objections, it suggests common ones in your sector. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of email_sequence_generator when you need seller messaging, objection responses and discovery prompts.",
     inputSchema: {
       type: "object",
       properties: {
         product: { type: "string", description: "The product name and what it does. Format is text. For example, \"invoice review service\"." },
         target_persona: { type: "string", description: "Who sales is pitching to (role and company type). Format is text. For example, \"finance director\"." },
-        proof_points: { type: "string", description: "Evidence for your claims: case studies, metrics and quotes, one per line, per semicolon or comma-separated. Format is text. For example, \"Company-reported pilot reduced approval time from 12 to 9 days in October 2026.\"." },
+        proof_points: { type: "string", description: "Evidence for your claims, such as case studies, metrics or customer quotes. Format is text. Separate items with line breaks, semicolons or commas." },
         common_objections: { type: "string", description: "Optional: sales objections you hear, one per line, per semicolon or comma-separated. If not provided, likely objections for your sector are suggested. Format is text. For example, \"The reviewer asked who owns unresolved exceptions.\"." },
         value_props: { type: "string", description: "Optional: key value propositions, one per line, per semicolon or comma-separated. Taken from the proof points if not provided. Format is text. For example, \"resolve invoice exceptions before month-end\"." },
         competitor_objections: { type: "string", description: "Optional: 'why not [competitor]' objections. Format is text. For example, \"The reviewer asked who owns unresolved exceptions.\"." },
@@ -216,7 +216,7 @@ export const tools: Tool[] = [
   },
   {
     name: "craft_content_improver",
-    description: "Helps you decide whether a draft is ready to publish and what to fix first, from the pasted copy and its content type. Optional goal, audience and tone preference refine the review. Returns a score for each area (buzzwords, claims that need proof, fragments, unfilled merge fields, claims about the reader, a missing figure or ask) with each deduction quoted from your text, and the edits it made. If it finds nothing to edit, it says so and prints no improved version. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of content_repurposer when you need to review and edit an existing draft for quality.",
+    description: "Reviews whether a draft is ready to publish and what to fix first. Needs the pasted copy and content type. Optional goal, audience and tone guide the review. Returns scores and quotes the text behind each deduction for buzzwords, unsupported claims, fragments, unfilled fields, assumptions about the reader and missing evidence or calls to action. Returns an edited draft only when it makes changes. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Use this instead of content_repurposer when you need to review and edit an existing draft for quality.",
     inputSchema: {
       type: "object",
       properties: {

@@ -252,11 +252,26 @@ function formatPiece(kit: string, heading: string): string {
   if (start < 0) return '';
   return kit.slice(start + heading.length + 5).split(/\n### |\n## Source Notes/)[0].trim().replace(/^---\s*|\s*---$/g, '').trim();
 }
+const storyPrompts = {
+  challenge: missingInput('challenge', 'the approved customer challenge'),
+  solution: missingInput('solution', 'the approved change the customer made'),
+};
+const bulletList = (items: string[]) => items.map(item => `- ${item}`).join('\n');
+
 export function runCustomerResult(input: unknown) {
   const missing = requiredInputMessages(input, customerResultDefinition.inputSchema);
   if (missing.length) return { content: [{ type: 'text', text: missing.join('\n\n') }], isError: true };
   if (input && typeof input === 'object' && !Array.isArray(input)) {
     const values: Record<string, unknown> = { ...input };
+    // An explicit empty string violates minLength. Report each missing fact
+    // before cleanup can turn the invalid string into an omitted field.
+    if (!values.story_published && (values.challenge === '' || values.solution === '')) {
+      const prompts = Object.entries(storyPrompts)
+        .filter(([key]) => isMissing(values[key]))
+        .map(([, prompt]) => prompt);
+      if (isMissing(values.buyer_view)) prompts.unshift(missingInput('buyer_view'));
+      return { content: [{ type: 'text', text: bulletList(prompts) }], isError: true };
+    }
     const facts = values.story_published ? ['published_story'] : ['challenge', 'solution'];
     for (const key of ['buyer_view', ...facts]) if (isMissing(values[key])) delete values[key];
     input = values;
@@ -298,10 +313,10 @@ export function runCustomerResult(input: unknown) {
     else if (review <= a.as_of_date) hold.push('The review date has arrived. Take the result off until approval is renewed.');
   } else if (a.approval.status !== 'public_page') hold.push('Confirm the public page you are quoting or record written approval.');
   if (a.story_published && !a.published_story) hold.push(missingInput('published_story', 'the published story to use as the source'));
-  if (!a.story_published && !a.challenge) hold.push(missingInput('challenge', 'the approved customer challenge'));
-  if (!a.story_published && !a.solution) hold.push(missingInput('solution', 'the approved change the customer made'));
+  if (!a.story_published && !a.challenge) hold.push(storyPrompts.challenge);
+  if (!a.story_published && !a.solution) hold.push(storyPrompts.solution);
   const cardText = fields.map(([k, v]) => `| ${k} | ${cell(v)} |`).join('\n');
-  const header = `# Turn this customer result into content\n\n## Answer card\n\n${hold.length ? 'Drafts held. Complete the proof card first.' : 'First drafts. The check below tests the sentence lock, not the meaning.'}\n\n## Check this first\n\n| Proof card field | Your evidence |\n|---|---|\n${cardText}\n\n${[...hold, ...gaps].map(g => g.startsWith('MISSING:') ? `\n${g}\n` : `- ${g}`).join('\n')}\n`;
+  const header = `# Turn this customer result into content\n\n## Answer card\n\n${hold.length ? 'Drafts held. Complete the proof card first.' : 'First drafts. The check below tests the sentence lock, not the meaning.'}\n\n## Check this first\n\n| Proof card field | Your evidence |\n|---|---|\n${cardText}\n\n${bulletList([...hold, ...gaps])}\n`;
   if (hold.length) return { content: [{ type: 'text', text: header }], structuredContent: { tool: CUSTOMER_RESULT_TOOL, status: 'held', proof_card: fields, gaps: [...hold, ...gaps], assets: [], checks: [], steps: [], actions: [] } };
 
   // Wording fault (25 Nov 2026): this tool skips the server step that applies the 13 Nov owner rule, so the generated case study

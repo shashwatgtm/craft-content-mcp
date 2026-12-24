@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 
-// Keep the historical capture intact. Only the reviewed text from e2f15a7
-// and 9f319a2 differs. All other fields still come from the archived inventory.
+// Keep the historical capture intact. Apply the reviewed text from e2f15a7 and 9f319a2.
+// Description changes come from ca27602 (tool guidance), e1670c1 (connector) and e72dbc4 (brief errors).
 const inventory = JSON.parse(readFileSync(new URL('../../docs/live-tools-list-20261201.json', import.meta.url), 'utf8')).result;
 const reviewed = JSON.parse(readFileSync(new URL('../fixtures/reviewed-tool-text.json', import.meta.url), 'utf8'));
 for (const [name, { description, hints }] of Object.entries(reviewed)) {

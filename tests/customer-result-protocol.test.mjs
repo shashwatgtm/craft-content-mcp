@@ -2,6 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 import {default as handler} from '../netlify/functions/mcp.mjs';import {CHAIN_RESULTS_HTML} from '../dist/chain-results-html.js';
 const sha=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 // Definition pins include the format hints from cf59f3e and the reviewed text from e2f15a7 and 9f319a2.
+// Description changes come from ca27602 (tool guidance), e1670c1 (connector) and e72dbc4 (brief errors).
 // fe1ed302 changed the regional question on all eight examples and added
 // the improver panel. b46b2c4d then restored attribution and source limits
 // on content_repurposer cards. All eight replies match 4c00396b byte for byte.

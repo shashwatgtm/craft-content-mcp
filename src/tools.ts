@@ -192,7 +192,7 @@ export const tools: Tool[] = [
   },
   {
     name: "sales_enablement_content",
-    description: "Prepares seller messaging from your product, target persona and proof points. Optional objections, pricing and deal stage guide the pitch. Returns a pitch outline, objection and competitor responses, discovery questions and follow up templates. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of email_sequence_generator when you need seller messaging, objection responses and discovery prompts.",
+    description: "Prepares seller messaging from your product, target persona and proof points. Optional objections, pricing and deal stage guide the pitch. Returns a pitch outline, objection and competitor responses, discovery questions and follow up templates. It reads business data without changing it. No sign in is needed. It stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of email_sequence_generator when you need seller messaging, objection responses and discovery prompts. The Revenue Enablement connector provides email_sequence_generator.",
     inputSchema: {
       type: "object",
       properties: {

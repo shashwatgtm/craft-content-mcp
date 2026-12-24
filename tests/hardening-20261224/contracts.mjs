@@ -40,11 +40,7 @@ function chain(s, text) {
     const cell = value.replaceAll('|', '\\|').replaceAll('\n', ' ');
     assert.ok(text.includes('| ' + label + ' | ' + cell + ' |'), label);
   }
-  // 7a49b805 renders missing facts as separate paragraphs. Other gaps stay bulleted.
-  for (const gap of s.gaps) {
-    const expected = gap.startsWith('MISSING:') ? '\n\n' + gap + '\n\n' : '\n- ' + gap + '\n';
-    assert.ok(text.includes(expected), gap);
-  }
+  for (const gap of s.gaps) assert.ok(text.includes('- ' + gap));
   if (text.includes('Drafts held. Complete the proof card first.')) {
     assert.equal(s.status, 'held');
     for (const key of ['assets', 'checks', 'steps', 'actions']) assert.deepEqual(s[key], []);

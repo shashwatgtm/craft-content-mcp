@@ -48,11 +48,6 @@ function change(base, path, value) {
 }
 
 const longFields = ['interview_notes', 'source_content', 'content'];
-const missingStoryPrompts = {
-  challenge: 'MISSING: challenge\nSupply the approved customer challenge.',
-  solution: 'MISSING: solution\nSupply the approved change the customer made.',
-  buyer_view: 'MISSING: your view\nSupply your own view in whole sentences before drafting.',
-};
 function* mutations(path, node, sample) {
   yield ['missing', undefined];
   yield ['wrong type', node.type === 'object' ? 7 : { invalid: true }];
@@ -101,26 +96,14 @@ function parameters(tool, call, check) {
         const required = !validate(change(base, path, undefined)).valid;
         const blank = typeof value === 'string' && !value.trim();
         const refuse = invalid || rule === 'oversize' || (blank && required);
-        // 7a49b805 treats these absent and blank story facts alike before validation.
-        const heldStory = name === 'customer_result_to_content' && Object.hasOwn(missingStoryPrompts, path.join('.'))
-          && ['missing', 'empty', 'blank'].includes(rule);
-        const expected = heldStory ? false : refuse ? true : (pattern || blank) ? undefined : false;
+        const expected = refuse ? true : (pattern || blank) ? undefined : false;
         const result = await call(name, args);
         check(result);
         outcome(result, expected);
-        if (heldStory) {
-          const prompt = missingStoryPrompts[path[0]];
-          assert.equal(result.structuredContent.status, 'held');
-          assert.deepEqual(result.structuredContent.gaps, [prompt]);
-          const copy = structuredClone(result);
-          copy.content[0].text = copy.content[0].text.replace(prompt, '- ' + prompt);
-          copy._meta.helixResults.text = copy.content[0].text;
-          assert.throws(() => check(copy), assert.AssertionError);
-        }
         if (expected !== undefined) {
           assert.throws(() => outcome({ ...result, isError: !expected }, expected), /Unexpected error status/);
         }
-        if (expected === undefined || heldStory) {
+        if (expected === undefined) {
           // Either a safe success or a clean refusal. Neither may leak an exception.
           const copy = structuredClone(result);
           copy.content[0].text += '\nRangeError: invalid argument';

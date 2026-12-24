@@ -127,7 +127,7 @@ for (const [published, field, label] of [
       assert.equal(prompts.length, 1);
       assert.equal(prompts[0].split('\n')[0], 'MISSING: ' + label);
       assert.match(prompts[0].split('\n')[1], /^Supply \S.*\.$/);
-      assert.ok(answer(result).includes('\n' + prompts[0] + '\n'));
+      assert.ok(answer(result).includes('\n- ' + prompts[0] + '\n'));
     }
   });
 }
@@ -146,4 +146,35 @@ test('every required field has a specific Supply instruction beyond the field na
       assert.doesNotMatch(instruction, /^Supply a value for /);
     }
   }
+});
+
+test('each missing story fact has its own exact bullet and supply instruction', async () => {
+  const { tool, args } = cases.find(row => row.tool === 'customer_result_to_content');
+  const prompts = {
+    buyer_view: 'MISSING: your view\nSupply your own view in whole sentences before drafting.',
+    challenge: 'MISSING: challenge\nSupply the approved customer challenge.',
+    solution: 'MISSING: solution\nSupply the approved change the customer made.',
+  };
+  const story = { ...args, story_published: false };
+  for (const [key, prompt] of Object.entries(prompts)) {
+    for (const value of [undefined, '', '   ']) {
+      const result = await call(tool, { ...story, [key]: value });
+      const bullet = '- ' + prompt;
+      if (key !== 'buyer_view' && value === '') {
+        // An explicit empty string violates minLength for challenge and solution.
+        assert.equal(result.isError, true);
+        assert.equal(result.structuredContent, undefined);
+        assert.equal(answer(result), bullet);
+      } else {
+        assert.equal(result.isError, undefined);
+        assert.equal(result.structuredContent.status, 'held');
+        assert.deepEqual(result.structuredContent.assets, []);
+        assert.deepEqual(result.structuredContent.gaps.filter(g => g.startsWith('MISSING:')), [prompt]);
+        assert.ok(answer(result).includes('\n' + bullet + '\n'));
+      }
+    }
+  }
+  const all = await call(tool, { ...story, buyer_view: undefined, challenge: undefined, solution: undefined });
+  assert.deepEqual(all.structuredContent.gaps.filter(g => g.startsWith('MISSING:')), Object.values(prompts));
+  for (const prompt of Object.values(prompts)) assert.equal(answer(all).split('\n- ' + prompt + '\n').length, 2);
 });

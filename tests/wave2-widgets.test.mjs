@@ -80,3 +80,38 @@ test('fixed wave panels and cached aliases stay readable on every profile', () =
 
 import {createHash} from 'node:crypto';
 test('embedded script and style match their declared CSP hashes',()=>{for(const tag of ['script','style']){const body=WIDGET_HTML.match(new RegExp('<'+tag+'>([\\s\\S]*?)</'+tag+'>'))?.[1];assert.ok(body);const digest=createHash('sha256').update(body).digest('base64');assert.ok(WIDGET_HTML.includes(tag+"-src 'sha256-"+digest+"'"));}assert.match(WIDGET_HTML,/connect-src 'none'/);assert.match(WIDGET_HTML,/SIL OPEN FONT LICENSE/);});
+
+test('resources/read returns the current view for every historical panel alias', () => withClient(async client => {
+  const aliases = new Map(LEGACY_PANEL_ADDRESSES.map(({uri, name}) => [uri, waveUris[name]]));
+  const historical = new Map([
+    ['ui://helix/content-repurposer/v1.html', HELIX_RESULTS_URI],
+    ['ui://helix/lane-f/results/v1.html', HELIX_RESULTS_URI],
+  ]);
+  for (const [name, current] of Object.entries(waveUris)) {
+    historical.set(`ui://helix-wave2/${name}.html`, current);
+    // fe1ed302 retained the build ID from 1325c0a.
+    historical.set(`ui://helix-wave3-4211b0bed2c9/${name}.html`, current);
+  }
+  const views = new Map();
+  for (const uri of new Set([...Object.values(waveUris), HELIX_RESULTS_URI])) {
+    const {contents} = await client.readResource({uri});
+    assert.equal(contents.length, 1);
+    assert.equal(contents[0].uri, uri);
+    assert.ok(contents[0].text.trim());
+    views.set(uri, contents[0]);
+  }
+  const errors = [];
+  for (const [uri, current] of new Map([...aliases, ...historical])) {
+    assert.ok(views.has(current), uri);
+    try {
+      const {contents} = await client.readResource({uri});
+      assert.deepEqual(contents, [{...views.get(current), uri}], uri);
+    } catch (error) {
+      errors.push(`${uri}: ${error.message}`);
+    }
+  }
+  assert.deepEqual(errors, []);
+  for (const [uri, current] of historical) {
+    if (current !== HELIX_RESULTS_URI) assert.equal(aliases.get(uri), current, uri);
+  }
+}));

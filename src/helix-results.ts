@@ -18,6 +18,8 @@ export const names: Record<string, string> = {
  ...(BUILD_PROFILE.profile === 'current' ? { craft_content_improver: 'CRAFT Content Improver' } : {}),
 };
 export const URI = 'ui://helix/results/v1.html';
+// Earlier Content Repurposer views from 8634ba1 and f33281d remain readable.
+const resultUris = new Set([URI, 'ui://helix/content-repurposer/v1.html', 'ui://helix/lane-f/results/v1.html']);
 export const RESOURCE_NAME = 'helix-results';
 export const MIME = 'text/html;profile=mcp-app';
 export function project(name: string, response: Response | undefined) {
@@ -73,7 +75,8 @@ export function attachHelixResults(server: Server, domain?: string): void {
   return { ...result, resources: [...(result.resources ?? []).filter((r: any) => r.uri !== URI), resource] };
  });
  handlers.set("resources/read", async (request, extra) => {
-  if (request?.params?.uri === URI) return { contents: [{ uri: URI, mimeType: MIME, text: HELIX_RESULTS_HTML, _meta: resourceMetadata(domain) }] };
+  const uri = request?.params?.uri;
+  if (resultUris.has(uri)) return { contents: [{ uri, mimeType: MIME, text: HELIX_RESULTS_HTML, _meta: resourceMetadata(domain) }] };
   if (readResource) return readResource(request, extra);
   throw new McpError(ErrorCode.InvalidParams, "Unknown result resource");
  });

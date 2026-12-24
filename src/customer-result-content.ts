@@ -29,7 +29,7 @@ export const customerResultDefinition = {
     properties: {
       exact_sentence: t("Copy the result exactly, keeping its qualifier and source label inside this sentence. Format is text. For example, \"Company-reported pilot reduced approval time from 12 to 9 days in October 2026.\"."),
       source_url: t("Public source or approved evidence link, using https. Format is text. For example, \"https://example.org/approved-evidence\"."),
-      source_date: t("Publication or evidence date as year, month and day, or not stated. Keep it separate from the measurement period. Format is text in YYYY-MM-DD form. For example, \"2026-10-31\"."),
+      source_date: t("Publication or evidence date. Format is text. Write the year, month and day in that order, separated by hyphens, or enter \"not stated\". Keep it separate from the measurement period."),
       source_checked_date: t("The date you reopened the source, as year, month and day. This is not the publication date. Format is text in YYYY-MM-DD form. For example, \"2026-11-17\"."),
       source_kind: { type: 'string', enum: ['company_reported', 'second_hand', 'customer_record'], description: "Who stands behind the result. A company report is not independent evidence. Format is text using one of the listed labels. For example, \"company_reported\"." } as Node,
       source_label: t("The source label already inside the exact sentence, for example company-reported. Format is text."),

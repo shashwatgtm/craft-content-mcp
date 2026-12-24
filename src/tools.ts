@@ -17,7 +17,7 @@ const YOUR_PRODUCT_FIELD = { type: "string", description: "Optional: your produc
 export const tools: Tool[] = [
   {
     name: "case_study_generator",
-    description: "Helps you decide how to present a customer result as a case study, built from the customer name, your product and the challenge, solution and results you give (mode full), or an interview kit to collect them (mode discovery). Optional customer industry, quote, interview notes and business model fit the wording to the customer. Returns a headline, the story with each result you list, a customer quote, social and email copy, and sector notes when the sector can be read from your text. A bracket marks anything you did not give. Read-only for business data. It needs no sign-in and stores no inputs or outputs. Hosted usage metadata is recorded. Missing required fields or invalid values return an error naming what to supply or correct. Use this instead of testimonial_capture when you need a full challenge, solution and results story.",
+    description: "Creates a case study or an interview guide from the customer name and your product. Full mode needs the challenge, solution and results. Optional interview notes can fill gaps. Customer quotes, industry and business model add context. Returns a headline, the customer story, social and email copy, or discovery questions to collect missing facts. It stores no inputs or outputs. Hosted usage metadata is recorded.",
     inputSchema: {
       type: "object",
       properties: {

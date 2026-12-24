@@ -1,8 +1,8 @@
+import reviewedInventory from './helpers/reviewed-inventory.mjs';
 // Helix results view: additive metadata only. The tool contract and the answer text stay as they were.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { parseHTML } from 'linkedom';
 import { BUILD_PROFILE } from '../dist/build-profile.js';
@@ -14,7 +14,7 @@ const URI = 'ui://helix/results/v1.html';
 const RESULT_TOOLS = BUILD_PROFILE.profile === 'current' ? [TOOL, IMPROVER] : [TOOL];
 const ARGS = {"source_content":"How a spend management platform for mid market finance teams cut weekly manual work. Teams that adopted the workflow reported fewer handoffs and faster review cycles. The approach has three steps: map the current process, remove duplicate approvals, and measure cycle time every week. A sample team saw review time fall from five days to two days over one quarter, based on its own internal tracking. The lesson is simple: fix the process first, then automate the steps that remain.","source_type":"webinar_transcript","target_formats":"linkedin_post, email, quote_cards","brand_voice":"friendly","key_message":"Fix the process first, then automate","your_sector":"fintech"};
 const BAD = {"source_content":"Short sample text","source_type":"not_a_type"};
-const liveTools = JSON.parse(readFileSync(new URL('../docs/live-tools-list-20261201.json', import.meta.url), 'utf8')).result.tools;
+const liveTools = reviewedInventory.tools;
 const { default: handler } = await import(new URL('../netlify/functions/mcp.mjs', import.meta.url));
 let id = 0;
 async function rpc(method, params = {}) {

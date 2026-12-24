@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 import {default as handler} from '../netlify/functions/mcp.mjs';import {CHAIN_RESULTS_HTML} from '../dist/chain-results-html.js';
 const sha=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+// Definition pins include the format hints from cf59f3e and the case study text from e2f15a7.
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/chain-existing-baseline.json',import.meta.url)));
 const known=JSON.parse(readFileSync(new URL('./fixtures/customer-result-known.json',import.meta.url)));
 const rpc=async(method,params={})=>{const response=await handler(new Request('https://local.invalid/mcp',{method:'POST',headers:{'content-type':'application/json',accept:'application/json, text/event-stream'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})}));const msg=await response.json();assert.ok(!msg.error,JSON.stringify(msg));return msg.result;};

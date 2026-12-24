@@ -3,35 +3,35 @@
   "tools": [
     {
       "name": "case_study_generator",
-      "sha": "af344fd5e48f18a79062b9168ddf690b8223d700199c8407a872b3a3039af16e"
+      "sha": "f0406cc199e19500315ad5c320866af49f5dd2a7ba02df4ad5419807b7958b37"
     },
     {
       "name": "newsletter_builder",
-      "sha": "b591ab0ba5d695efbd1833583b2b65c6bdf774743507d14c42b047358e163341"
+      "sha": "89c9cbf1a3e54992111f3e12b46228d095f4aed30b1acdd34ae0b0a3ff1e4402"
     },
     {
       "name": "webinar_script",
-      "sha": "a91a8b1c805800af561fff1570f1c6e6a85049776cfeffa049222cd12ac79440"
+      "sha": "56f9a6d5fb0eca02e9624598a8741564cc2b6cfa728837da9ac6a6cc763604f2"
     },
     {
       "name": "content_repurposer",
-      "sha": "f5232960bd58efb77e49520ea64c9d3a61fa457a4a11024591369a20bd4ec441"
+      "sha": "db8957c949032d49ef6bb0bce4e2cdd0eebc6a98224100e09a33aedb52910ae4"
     },
     {
       "name": "thought_leadership_series",
-      "sha": "c96d8fce4bfab0be49f1b38af0bc1719c92b4877b691d2a44ac687f099de55e6"
+      "sha": "7e137b74672f0159984262c8f7e335a29e7f4a2896e403384dc86e1399467fef"
     },
     {
       "name": "testimonial_capture",
-      "sha": "54f7ef3fa207b67449fc99b03f738ee6a7c06902abbcad6390a3689afafa021e"
+      "sha": "8815639794ffec56a23ba3ade4e31f958519510a85fe0babd560e93455469e56"
     },
     {
       "name": "sales_enablement_content",
-      "sha": "0d5707edbffb6daed09b4cbf4f8f35b322ab048254155448aeb5e5a4d478a42c"
+      "sha": "e10f1795c2fae022978c819a4723f454ef2b4a359f90fe89b3c799f5051b0981"
     },
     {
       "name": "craft_content_improver",
-      "sha": "aaeb9ed426009cedeff5e66575d57808069a4a753742bcbfdb40e6a3581b529a"
+      "sha": "7deccd47a3ea88e29117ecc79e9b8c92617ae824dee985ed8249b311743d8410"
     }
   ],
   "cases": [

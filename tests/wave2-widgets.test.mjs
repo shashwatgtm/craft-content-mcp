@@ -78,7 +78,7 @@ test('fixed wave panels and cached aliases stay readable on every profile', () =
   ]) await assert.rejects(client.readResource({uri}), {code: -32602});
 }));
 
-import {createHash} from 'node:crypto';
+import {createHash, randomBytes} from 'node:crypto';
 test('embedded script and style match their declared CSP hashes',()=>{for(const tag of ['script','style']){const body=WIDGET_HTML.match(new RegExp('<'+tag+'>([\\s\\S]*?)</'+tag+'>'))?.[1];assert.ok(body);const digest=createHash('sha256').update(body).digest('base64');assert.ok(WIDGET_HTML.includes(tag+"-src 'sha256-"+digest+"'"));}assert.match(WIDGET_HTML,/connect-src 'none'/);assert.match(WIDGET_HTML,/SIL OPEN FONT LICENSE/);});
 
 test('resources/read returns the current view for every historical panel alias', () => withClient(async client => {
@@ -114,4 +114,33 @@ test('resources/read returns the current view for every historical panel alias',
   for (const [uri, current] of historical) {
     if (current !== HELIX_RESULTS_URI) assert.equal(aliases.get(uri), current, uri);
   }
+}));
+
+test('Wave 3 accepts only twelve lowercase hex digits and a known panel path without listing aliases', () => withClient(async client => {
+  const before = await client.listResources();
+  const hash = randomBytes(6).toString('hex');
+  for (const [name, uri] of Object.entries(waveUris)) {
+    const alias = `ui://helix-wave3-${hash}/${name}.html`;
+    const {contents: [current]} = await client.readResource({uri});
+    const {contents} = await client.readResource({uri: alias});
+    assert.deepEqual(contents, [{...current, uri: alias}], alias);
+  }
+
+  const root = 'ui://helix-wave3-0123456789ab';
+  const panel = 'craft_content_improver.html';
+  for (const uri of [
+    `ui://helix-wave3-0123456789a/${panel}`,
+    `ui://helix-wave3-0123456789abc/${panel}`,
+    `ui://helix-wave3-0123456789AB/${panel}`,
+    `${root}/newsletter_builder.html`,
+    `ui://helix-wave2-0123456789ab/${panel}`,
+    `${root}/../${panel}`,
+    `${root}/extra/${panel}`,
+    `${root}/${panel}?preview=true`,
+  ]) {
+    await assert.rejects(client.readResource({uri}), {code: -32602, message: /Unknown result resource$/}, uri);
+  }
+  const after = await client.listResources();
+  assert.equal(after.resources.length, before.resources.length);
+  assert.deepEqual(after, before);
 }));

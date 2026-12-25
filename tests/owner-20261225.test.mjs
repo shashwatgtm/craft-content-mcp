@@ -57,3 +57,25 @@ clients('A1 QA2 accepts a calendar quarter and keeps both units', async ({ reuse
   const text = await reuse('In Q3 2026, errors fell from 14% to 6%, as measured by the customer.');
   assert.ok(text.includes('**Stat Card 1:**\n> In Q3 2026, errors fell from 14% to 6%, as measured by the customer.'));
 });
+
+const allFormats = 'linkedin_post, twitter_thread, email, blog_summary, quote_cards, infographic_outline, video_script, podcast_talking_points, slide_deck_outline, newsletter_section';
+const drafts = text => text.split('## Repurposed Content')[1].split('## Source Notes')[0];
+
+clients('A2 QA3 flags exclusivity without treating ordinary limits or order as claims', async ({ reuse }) => {
+  const text = await reuse('We are the only platform in the region that checks parcels. We are first in our market to check labels. Only 12 parcels arrived during the morning shift. Check the first invoice first in the queue.', { target_formats: allFormats });
+  assert.match(text, /Claims to source before you publish:.*"the only".*"first in"/i);
+  assert.doesNotMatch(drafts(text), /only platform|first in our market/i);
+  assert.match(drafts(text), /Only 12 parcels arrived/);
+  assert.match(drafts(text), /first invoice first in the queue/);
+  const denial = await reuse('We are not the only platform with this feature.');
+  assert.match(drafts(denial), /We are not the only platform with this feature/);
+  assert.doesNotMatch(denial, /Claims to source before you publish/);
+});
+
+clients('A2 QA3 keeps exclusivity out of messages and verbatim quote cards', async ({ reuse }) => {
+  const text = await reuse('Customer quote: "This is the only service that checks parcels."', {
+    key_message: 'Only platform in our market with parcel checks.',
+  });
+  assert.match(text, /Claims to source before you publish:.*"only platform"/i);
+  assert.doesNotMatch(drafts(text), /only (?:service|platform)|\*\*Quote Card 1/i);
+});

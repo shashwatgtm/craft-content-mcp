@@ -681,3 +681,16 @@ clients('R4.1 keeps a prior value introduced by previously with its current valu
     assert.ok((await reuse(fact + attribution)).includes('**Stat Card 1:**\n> ' + fact + attribution + '.'));
   }
 });
+
+clients('R4.2 excludes a separate event reported before the comparison', async ({ reuse }) => {
+  for (const incident of ['After the team reported a shift change', 'When the customer measured the loading bay',
+    'After a shift change was reported by the team']) {
+    const claim = incident + ', delays fell from 16% to 9% in a 7 week pilot.';
+    rejected(await reuse(claim));
+    rejected(await reuse(proofSource(claim)));
+  }
+  for (const reporter of ['The team reported that', 'According to the team,', 'The customer measured']) {
+    const claim = reporter + ' delays fell from 16% to 9% in a 7 week pilot.';
+    assert.match(await reuse(claim), /\*\*Stat Card 1:/);
+  }
+});

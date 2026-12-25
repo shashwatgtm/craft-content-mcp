@@ -158,7 +158,11 @@ function hasMeasurer(sentence, comparison) {
     // A separate event can have a different reporter. Keep the pilot and
     // period for the card, but look for attribution only in the change clause.
     const boundary = /\s+(?:and|but|while|whereas|although|then|which)\s+|;|,\s+(?!(?:as )?(?:(?:measured|recorded|reported|tracked) by|according to)\b)(?=(?:the |an? )?[a-z]+(?:\s+[a-z]+){0,3}\s+(?:reported|measured|recorded|tracked|was|were)\b)/i;
-    const before = sentence.slice(0, comparison.index).split(boundary).at(-1) || '';
+    // A leading event can end at a comma with no conjunction. Keep a
+    // source introduction ("according to the team") or a reporting clause
+    // introducing the result ("the team reported that in the pilot, ...").
+    const lead = sentence.slice(0, comparison.index).split(boundary).at(-1) || '';
+    const before = lead.replace(/^[^,]*\b(?:reported|measured|recorded|tracked)\s+(?!(?:that|in|over|during|across)\b)(?!by\b)[^,]+,\s*|^(?:after|when|once|before)\s+[^,]+,\s*/i, '');
     const after = sentence.slice(comparison.index + comparison[0].length).split(boundary)[0];
     const clause = before + comparison[0] + after;
     if (/\b(?:unknown|unnamed|unspecified)\b/i.test(clause))

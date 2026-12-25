@@ -40,6 +40,7 @@ define("launch_copy_check", "Checks pasted draft lines or launch assets from you
     const keys = new Set(claimTokens(excerpts, true).map(token => token.key));
     const limits = [
         "No page was fetched. This check uses only the text and source details you supplied.",
+        "The caller reports whether they opened the source. A clean result does not establish truth.",
         "Check the meaning, scope and permission to publish before using the copy.",
     ];
     if (a.as_of?.trim() && !iso(a.as_of))

@@ -623,3 +623,22 @@ for (const prefix of ['', 'Proof: ', 'Evidence: A gate opened; ']) {
     assert.ok(supported.includes('> "' + delay + attribution + '."'));
   });
 }
+
+for (const category of ['B2B mapping service', 'bus booking platform', 'route planning tool', 'train ticket service']) {
+  clients('R4.4 checks ranking for a ' + category, async ({ reuse }) => {
+    const claim = 'We offer the number one ' + category + ' for commuters.';
+    for (const text of [await reuse(claim + ' ' + dispatch), await reuse(dispatch, { key_message: claim })]) {
+      assert.match(text, /Claims to source before you publish:.*"the number one"/i);
+      assert.doesNotMatch(text.split('## Repurposed Content')[1], /number one/i);
+      assert.match(text, /Subject: The depot records each return before collection/);
+      assert.match(text, /Core Message\*\* \| The depot records each return before collection/);
+    }
+    for (const literal of ['Take the number one bus to the service desk.', 'Catch the number one train at the platform.',
+      'Write the number one in the first box.', 'Only 3 clinics open on weekends.']) {
+      for (const text of [await reuse(literal), await reuse(dispatch, { key_message: literal })]) {
+        assert.doesNotMatch(text, /Claims to source before you publish/);
+        assert.ok(drafts(text).includes(literal));
+      }
+    }
+  });
+}

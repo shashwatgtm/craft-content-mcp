@@ -60,28 +60,44 @@ export const safeUrl = (s: string) => {
     return null;
   }
 };
-export function validate(s: Schema, v: any, path = "$"): string[] {
+// The launch draft can still report independent checks for incomplete rows.
+// Collect missing fields separately, keeping all type and size checks in force.
+export function validate(s: Schema, v: any, path = "$", missing?: string[]): string[] {
   const issues: string[] = [];
   if (s.type === "object") {
     if (!v || typeof v !== "object" || Array.isArray(v))
       return [`${path}: object required`];
-    for (const k of s.required ?? [])
-      if (
-        !Object.prototype.hasOwnProperty.call(v, k) ||
-        (typeof v[k] === "string" && !v[k].trim())
-      )
-        issues.push(`${path}.${k}: required`);
+    for (const k of s.required ?? []) {
+      if (!Object.prototype.hasOwnProperty.call(v, k) ||
+          (typeof v[k] === "string" && !v[k].trim())) {
+        if (missing) missing.push(`${path}.${k}`);
+        else issues.push(`${path}.${k}: required`);
+      }
+    }
     for (const [k, x] of Object.entries(v)) {
-      if (!Object.prototype.hasOwnProperty.call(s.properties ?? {}, k))
+      if (!Object.prototype.hasOwnProperty.call(s.properties ?? {}, k)) {
         issues.push(`${path}: unknown property`);
-      else issues.push(...validate(s.properties![k], x, `${path}.${k}`));
+        continue;
+      }
+      const field = s.properties![k];
+      if (missing && x == null) {
+        missing.push(`${path}.${k}`);
+      } else if (missing && field.enum && typeof x === "string" && !x.trim()) {
+        if (!s.required?.includes(k)) missing.push(`${path}.${k}`);
+      } else {
+        issues.push(...validate(field, x, `${path}.${k}`, missing));
+      }
     }
   } else if (s.type === "array") {
     if (!Array.isArray(v)) return [`${path}: array required`];
+    if (missing && !v.length && s.minItems) {
+      missing.push(path);
+      return issues;
+    }
     if (v.length < (s.minItems ?? 0) || v.length > (s.maxItems ?? 200))
       return [`${path}: row count outside allowed bounds`];
     v.forEach((x, i) =>
-      issues.push(...validate(s.items!, x, `${path}[${i + 1}]`)),
+      issues.push(...validate(s.items!, x, `${path}[${i + 1}]`, missing)),
     );
   } else if (s.type === "string") {
     if (typeof v !== "string") return [`${path}: text required`];
@@ -173,6 +189,10 @@ export type ClaimToken = {
   kind: "percent" | "currency" | "multiplier" | "count";
   key: string;
 };
+const billingPeriods = new Map([
+  ["hourly", "hour"], ["daily", "day"], ["weekly", "week"], ["monthly", "month"],
+  ["quarterly", "quarter"], ["annually", "year"], ["yearly", "year"],
+]);
 export function claimTokens(value: string, includeSmall = false): ClaimToken[] {
   let s = value
     .replace(new RegExp(euroAmount.source, "gi"), euroKey)
@@ -195,21 +215,17 @@ export function claimTokens(value: string, includeSmall = false): ClaimToken[] {
     );
   const out: ClaimToken[] = [];
   const rx =
-    /(?<![\w.])([$₹€£]?\s*)(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)(?:\s*(%|percent|per cent|x\b|times\b|[kmb]\b))?(?:[ \t]+([a-z]+))?/g;
+    /(?<![\w.])(?:([$₹€£]|usd|inr|eur|gbp)[ \t]*)?((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?:[ \t]*(%|percent|per cent|x\b|times\b|[kmb]\b))?(?:[ \t]+((?!per\b)[a-z]+))?(?:(?:[ \t]+per[ \t]+|[ \t]*\/[ \t]*)([a-z]+))?/g;
   for (const m of s.matchAll(rx)) {
     let n = Number(m[2].replace(/,/g, "")),
       unit = (m[4] ?? "").replace(/s$/, ""),
       kind: ClaimToken["kind"] = "count";
-    const prefix = m[1].trim(),
+    const prefix = m[1],
       suffix = m[3] ?? "";
     if (prefix) {
       kind = "currency";
-      unit = (
-        { $: "usd", "₹": "inr", "€": "eur", "£": "gbp" } as Record<
-          string,
-          string
-        >
-      )[prefix];
+      // A bare dollar sign does not identify which dollar currency was used.
+      unit = ({ "₹": "inr", "€": "eur", "£": "gbp" } as Record<string, string>)[prefix] ?? prefix;
       if (/^[kmb]$/.test(suffix))
         n *= ({ k: 1e3, m: 1e6, b: 1e9 } as Record<string, number>)[suffix];
     } else if (["%", "percent", "per cent"].includes(suffix)) {
@@ -221,7 +237,7 @@ export function claimTokens(value: string, includeSmall = false): ClaimToken[] {
     }
     if (
       kind === "count" &&
-      ((n <= 10 && !includeSmall) || /^(?:19|20)\d{2}$/.test(String(n)))
+      ((n <= 10 && !includeSmall) || /^(?:19|20)\d{2}$/.test(m[2]))
     )
       continue;
     if (
@@ -245,7 +261,8 @@ export function claimTokens(value: string, includeSmall = false): ClaimToken[] {
       ].includes(unit)
     )
       unit = "";
-    out.push({ value: n, unit, kind, key: n + ":" + unit });
+    const period = billingPeriods.get(m[4]) ?? (m[5] ?? "").replace(/s$/, "");
+    out.push({ value: n, unit, kind, key: [kind, n, unit, period].join(":") });
   }
   return out;
 }
@@ -254,8 +271,8 @@ export function missingClaims(
   excerpt: string,
   onlySales = false,
 ) {
-  const keys = new Set(claimTokens(excerpt).map((t) => t.key));
-  return claimTokens(claim).filter(
+  const keys = new Set(claimTokens(excerpt, true).map((t) => t.key));
+  return claimTokens(claim, true).filter(
     (t) => (!onlySales || t.kind !== "count") && !keys.has(t.key),
   );
 }
@@ -269,38 +286,29 @@ function dateBounds(s: string) {
   }
   return null;
 }
-export function evidenceIssues(rows: Row[], asOf?: string, window = 90) {
+export function evidenceIssues(rows: Row[], asOf?: string, window?: number) {
   return rows.flatMap((r, i) => {
     const out: string[] = [],
       label = "Evidence " + (i + 1) + ": ";
-    if (!r.source_type && !safeUrl(r.source))
-      out.push(label + "row ID " + (r.id || "not supplied") + ": missing source_type. Allowed values: url, interview, document, internal_record. Confirm internal_record or document for this non URL source; the record has not been opened or verified.");
-    else if (r.source_type === "url" && !safeUrl(r.source))
-      out.push(
-        label +
-          "source must be an HTTP(S) URL, or identify an interview, document or internal record",
-      );
-    if (r.source_type && r.source_type !== "url" && !r.source.trim())
-      out.push(label + "source description missing");
-    const bounds = dateBounds(r.source_date);
-    if (!bounds)
-      out.push(label + "source date invalid; use YYYY-MM-DD or YYYY-MM");
-    if (r.status !== "verified_opened")
-      out.push(
-        label +
-          (r.status === "user_supplied" || r.status === "as_pasted"
-            ? "as pasted, not independently checked"
-            : r.status),
-      );
-    if (!r.excerpt.trim()) out.push(label + "excerpt missing");
-    if (missingClaims(r.claim, r.excerpt).length)
-      out.push(
-        label + "numeric claim does not match the excerpt's number and unit",
-      );
+    if (r.source?.trim()) {
+      if (!r.source_type?.trim() && !safeUrl(r.source))
+        out.push(label + "MISSING source_type. For an internal record, set source_type to internal_record.");
+      else if (r.source_type === "url" && !safeUrl(r.source))
+        out.push(label + "Supply a valid HTTP or HTTPS web address for this source.");
+    }
+    const bounds = r.source_date?.trim() ? dateBounds(r.source_date) : null;
+    if (r.source_date?.trim() && !bounds)
+      out.push(label + "The source date is invalid. Supply the year and month, with the day if known.");
+    if (r.status?.trim() && r.status !== "verified_opened")
+      out.push(label + (r.status === "conflicting"
+        ? "Resolve the conflicting evidence."
+        : "Check the source. You have not marked it as opened and verified."));
+    if (r.claim?.trim() && r.excerpt?.trim() && missingClaims(r.claim, r.excerpt).length)
+      out.push(label + "The numeric claim does not match the number and unit in the excerpt.");
     if (bounds && asOf && iso(asOf)) {
-      if (bounds[0] > asOf) out.push(label + "source date is in the future");
-      if ((+new Date(asOf) - +new Date(bounds[1])) / 86400000 > window)
-        out.push(label + "source is stale under the stated review window");
+      if (bounds[0] > asOf) out.push(label + "The source date is after the review date.");
+      if (window !== undefined && (+new Date(asOf) - +new Date(bounds[1])) / 86400000 > window)
+        out.push(label + "The source is older than the supplied review period.");
     }
     return out;
   });
@@ -319,6 +327,10 @@ export const report = (
   data: Row,
   limitations: string[],
   thin = false,
+  commonLimits = [
+    "Only supplied data was checked. No page was fetched, model called, message sent or truth independently verified.",
+    "Source-opening status is caller-reported; a clean mechanical result does not establish truth.",
+  ],
 ) => ({
   status: thin
     ? "TOO_LITTLE_TO_CHECK"
@@ -327,11 +339,7 @@ export const report = (
       : "NO_MECHANICAL_ISSUES",
   issues,
   ...data,
-  limitations: [
-    "Only supplied data was checked. No page was fetched, model called, message sent or truth independently verified.",
-    "Source-opening status is caller-reported; a clean mechanical result does not establish truth.",
-    ...limitations,
-  ],
+  limitations: [...commonLimits, ...limitations],
 });
 export const hasDash = (text: string) =>
   /[\u2012\u2013\u2014\u2015\u2212]|\s-\s|(?<!-)-(?:-)(?!-)/u.test(text);
@@ -374,7 +382,26 @@ export function parseNewsletter(text: string) {
       };
     });
 }
+function launchText(result: Row) {
+  const status = result.status === "TOO_LITTLE_TO_CHECK"
+    ? "Too little to check. Add more launch copy."
+    : result.issues.length ? "Review these findings." : "No mechanical issues found.";
+  const lines = [status, ...result.issues, "Input: " + result.inputMode];
+  for (const row of result.counts) {
+    const counts = row.words === "MISSING" ? "MISSING text" :
+      `${row.characters} ${row.characters === 1 ? "character" : "characters"}, ${row.words} ${row.words === 1 ? "word" : "words"}`;
+    lines.push(`${row.label}: ${counts}. Character limit: ${row.limit}`);
+  }
+  for (const row of result.dates)
+    lines.push(`Date: ${row.date}, supplied weekday: ${row.weekday}, actual weekday: ${row.actual}`);
+  result.quoteStatuses.forEach((approval: string, i: number) =>
+    lines.push(`Quote ${i + 1}: ${approval.replaceAll("_", " ")}`));
+  lines.push("Evidence records: " + result.claimCount, ...result.limitations);
+  return lines.join("\n");
+}
+
 export function readerText(result: Row, escape: (value: string) => string) {
+  if (Array.isArray(result.counts)) return escape(launchText(result));
   const status =
     result.status === "TOO_LITTLE_TO_CHECK"
       ? "Too little to check. Add substantive text before relying on this review."

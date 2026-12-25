@@ -21,7 +21,7 @@ export declare const count: (s: string) => number;
 export declare const iso: (s: string) => boolean;
 export declare const day: (s: string) => string;
 export declare const safeUrl: (s: string) => URL | null;
-export declare function validate(s: Schema, v: any, path?: string): string[];
+export declare function validate(s: Schema, v: any, path?: string, missing?: string[]): string[];
 export declare const evidence: Schema;
 export declare const normalizeQuote: (value: string) => string;
 export declare function canonicalUrl(value: string): string;
@@ -35,7 +35,7 @@ export declare function claimTokens(value: string, includeSmall?: boolean): Clai
 export declare function missingClaims(claim: string, excerpt: string, onlySales?: boolean): ClaimToken[];
 export declare function evidenceIssues(rows: Row[], asOf?: string, window?: number): string[];
 export declare const unique: (rows: Row[], key: string) => string[];
-export declare const report: (issues: string[], data: Row, limitations: string[], thin?: boolean) => {
+export declare const report: (issues: string[], data: Row, limitations: string[], thin?: boolean, commonLimits?: string[]) => {
     limitations: string[];
     status: string;
     issues: string[];

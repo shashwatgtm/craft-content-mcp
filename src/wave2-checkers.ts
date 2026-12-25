@@ -20,7 +20,6 @@ import {
   unique,
   report,
   claimTokens,
-  missingClaims,
   normalizeQuote,
   canonicalUrl,
   hasDash,
@@ -83,78 +82,73 @@ define(
     ["assets", "claims", "dates", "quotes"],
   ),
   (a) => {
-    const issues = evidenceIssues(a.claims, a.as_of),
-      excerpts = a.claims.map((c: Row) => c.excerpt).join("\n");
-    if (a.as_of && !iso(a.as_of) && !a.dates.length)
+    const claims: Row[] = a.claims ?? [];
+    const issues = evidenceIssues(claims, a.as_of);
+    const excerpts = claims.map(c => c.excerpt).join("\n");
+    const keys = new Set(claimTokens(excerpts, true).map(token => token.key));
+    const limits = [
+      "No page was fetched. This check uses only the text and source details you supplied.",
+      "Check the meaning, scope and permission to publish before using the copy.",
+    ];
+    if (a.as_of?.trim() && !iso(a.as_of))
       issues.push("The review date is invalid. Check the day, month and year.");
-    a.claims.forEach((claim: Row, i: number) => {
-      if (invalidDate(claim.claim) || invalidDate(claim.excerpt))
+    else if (!a.as_of?.trim() && (a.dates?.length || claims.length)) {
+      const note = "MISSING as_of. Supply the review date to compare dates.";
+      (a.dates?.length ? issues : limits).push(note);
+    }
+    claims.forEach((claim, i) => {
+      if (invalidDate(claim.claim ?? "") || invalidDate(claim.excerpt ?? ""))
         issues.push(`Evidence ${i + 1} contains an invalid date.`);
     });
-    const counts = a.assets.map((x: Row, i: number) => {
-      const label = "Asset " + (i + 1) + ": ",
-        characters = [...x.text].length;
-      if (x.character_limit !== undefined && characters > x.character_limit)
-        issues.push(label + "over supplied character limit");
-      if (invalidDate(x.text)) issues.push(label + "invalid date in the text");
-      if (hasDash(x.text)) issues.push(label + "contains a dash");
-      if (superlative(x.text))
-        issues.push(
-          label + "superlative or first claim needs source and scope review",
-        );
-      if (missingClaims(x.text, excerpts).length)
-        issues.push(
-          label +
-            "numeric claim has no matching number and unit in claim excerpts",
-        );
+    const counts = (a.assets ?? []).map((x: Row, i: number) => {
+      const label = "Asset " + (i + 1) + ": ";
+      const copy = x.text?.trim() ? x.text : undefined;
+      const characters = copy ? [...copy].length : undefined;
+      if (copy) {
+        if (x.character_limit != null && characters !== undefined && characters > x.character_limit)
+          issues.push(label + "Shorten the text to fit the character limit.");
+        if (invalidDate(copy)) issues.push(label + "The text contains an invalid date.");
+        if (hasDash(copy)) issues.push(label + "Remove the dash.");
+        if (copy.includes("!")) issues.push(label + "Remove the exclamation mark.");
+        if (superlative(copy))
+          issues.push(label + "Check the source and scope of the superlative or first claim.");
+        if (claimTokens(copy, true).some(token => !keys.has(token.key)))
+          issues.push(label + (excerpts.trim()
+            ? "The numeric claim has no matching number and unit in the excerpts."
+            : "MISSING evidence. Add an excerpt with the number and unit for the numeric claim."));
+      }
       return {
-        label: x.label,
-        characters,
-        words: count(x.text),
-        limit: x.character_limit ?? "not supplied",
+        label: displayField(x.label),
+        characters: characters ?? "MISSING",
+        words: copy ? count(copy) : "MISSING",
+        limit: x.character_limit ?? "MISSING",
       };
     });
-    const dates = a.dates.map((d: Row, i: number) => {
-      const actual = day(d.date);
-      if (
-        actual === "invalid" ||
-        actual.toLowerCase() !== d.weekday.toLowerCase()
-      )
-        issues.push("Date " + (i + 1) + ": invalid date or weekday mismatch");
-      if (!a.as_of || !iso(a.as_of))
-        issues.push(
-          "Review date missing or invalid; past launch date cannot be checked.",
-        );
-      else if (iso(d.date) && d.date < a.as_of)
-        issues.push(
-          "Date " +
-            (i + 1) +
-            ": launch date is in the past relative to the supplied review date",
-        );
-      return { ...d, actual };
+    const dates = (a.dates ?? []).map((d: Row, i: number) => {
+      const label = "Date " + (i + 1) + ": ";
+      const actual = d.date?.trim() ? day(d.date) : "MISSING";
+      if (actual === "invalid") issues.push(label + "The launch date is invalid.");
+      else if (actual !== "MISSING") {
+        if (d.weekday?.trim() && actual.toLowerCase() !== d.weekday.trim().toLowerCase())
+          issues.push(label + "Check the weekday mismatch.");
+        if (iso(a.as_of) && d.date < a.as_of)
+          issues.push(label + "The launch date is in the past as of the review date.");
+      }
+      return { date: displayField(d.date), weekday: displayField(d.weekday), actual };
     });
-    a.quotes.forEach((q: Row, i: number) => {
-      if (invalidDate(q.text)) issues.push(`Quote ${i + 1} contains an invalid date.`);
-      if (q.approval !== "approved_by_speaker")
-        issues.push("Quote " + (i + 1) + ": speaker approval unresolved");
+    const quoteStatuses = (a.quotes ?? []).map((q: Row, i: number) => {
+      if (invalidDate(q.text ?? "")) issues.push(`Quote ${i + 1} contains an invalid date.`);
+      if (q.approval?.trim() && q.approval !== "approved_by_speaker")
+        issues.push(`Quote ${i + 1}: Confirm speaker approval before publishing.`);
+      return q.approval?.trim() && q.text?.trim() && q.source?.trim() ? q.approval : "MISSING";
     });
-    const thin = a.assets.every((x: Row) => count(x.text) < 4);
-    if (thin)
-      issues.unshift("Too little launch text to check substantive claims.");
-    return report(
-      issues,
-      {
-        counts,
-        dates,
-        quoteStatuses: a.quotes.map((q: Row) => q.approval),
-        claimCount: a.claims.length,
-        inputMode: a.pasted_text ? "pasted text" : "asset rows",
-      },
-      [
-        "Counts and token matches do not verify meaning, scope, source truth or permission to publish.",
-      ],
-      thin,
-    );
+    const thin = counts.length > 0 && counts.every((row: Row) => row.words < 4);
+    if (thin) issues.unshift("Too little launch text to check substantive claims.");
+    return report(issues, {
+      counts, dates, quoteStatuses,
+      claimCount: a.claims?.length ?? "MISSING",
+      inputMode: a.pasted_text?.trim() ? "pasted text" : "asset rows",
+    }, limits, thin, []);
   },
 );
 define(
@@ -280,6 +274,62 @@ export const waveTools: Tool[] = Object.values(registry)
   .filter((t) => !held.has(t.name));
 export const isWaveTool = (name: string) =>
   !held.has(name) && Object.prototype.hasOwnProperty.call(registry, name);
+// Keep the original asset text for counting. Only labels and date fields are
+// displayed. ISO date separators are data, not punctuation.
+function displayField(value?: string) {
+  return value?.replace(/[!！]/g, "").replace(/\p{Pd}+/gu, (match, index) =>
+    match === "-" && /\d/.test(value[index - 1]) && /\d/.test(value[index + 1]) ? "-" : " "
+  ).trim() || "MISSING";
+}
+
+function launchCheck(args: unknown, schema: Schema, run: (a: Row) => Row): CallToolResult {
+  const input = args as Row;
+  const pasted = typeof input?.pasted_text === "string" && input.pasted_text.trim();
+  const missing: string[] = [];
+  const problems = validate(pasted ? { ...schema, required: [] } : schema, input, "$", missing);
+  const field = (path: string) => path === "$" ? "Launch input" :
+    path.slice(2).replace(/\[(\d+)\]/g, " $1").replaceAll(".", " ").replace("character_limit", "character limit");
+  const refuse = (reason: string): CallToolResult => ({
+    isError: true, content: [{ type: "text", text: "INVALID_INPUT\n" + reason }],
+  });
+  if (problems.length) {
+    const repairs: Record<string, string> = {
+      "finite number in range required": "Supply a number of zero or more.",
+      "array required": "Supply a list.",
+      "object required": "Supply a record with named fields.",
+      "row count outside allowed bounds": "Shorten this list.",
+      "unknown property": "Remove the unrecognised field.",
+      "text required": "Supply text.",
+      "text too long": "Shorten the text.",
+      "unsupported choice": "Choose a value from the allowed list.",
+    };
+    return refuse(problems.map(problem => {
+      const [path, reason] = problem.split(": ");
+      return field(path) + ": " + repairs[reason];
+    }).join("\n"));
+  }
+  let record = input;
+  if (pasted) {
+    if (input.assets) return refuse("Supply pasted text or asset rows. Choose one format.");
+    const assets = input.pasted_text.split(/\r?\n/)
+      .filter((line: string) => line.trim())
+      .map((text: string, i: number) => ({ label: "Line " + (i + 1), text }));
+    if (assets.length > schema.properties!.assets.maxItems!)
+      return refuse("Supply fewer lines of launch text.");
+    record = { ...input, assets };
+  }
+  // Missing fields still produce the established text only refusal, with the
+  // independent counts and checks that can be made from the supplied fields.
+  const result = neutraliseDeep(run(record));
+  if (missing.length) {
+    result.issues.unshift(...missing.map(path => path === "$.assets"
+      ? "MISSING launch text. Supply pasted_text or assets."
+      : "MISSING " + field(path) + ". Supply this field to complete the check."));
+    return refuse(readerText(result, escapeText));
+  }
+  return { content: [{ type: "text", text: readerText(result, escapeText) }], structuredContent: result };
+}
+
 export function callWaveTool(name: string, args: unknown): CallToolResult {
   if (!isWaveTool(name))
     return {
@@ -288,6 +338,7 @@ export function callWaveTool(name: string, args: unknown): CallToolResult {
     };
   const entry = registry[name],
     schema = validationSchemas.get(name)!;
+  if (name === "launch_copy_check") return launchCheck(args, schema, entry.run);
   let record = args as Row;
   let effective = schema;
   const provided = validate({ ...schema, required: [] }, args);
@@ -321,25 +372,6 @@ export function callWaveTool(name: string, args: unknown): CallToolResult {
         };
       record.emails = parseEmails(pasted);
       record.evidence ??= [];
-    }
-    if (name === "launch_copy_check") {
-      if (record.assets)
-        return {
-          isError: true,
-          content: [
-            {
-              type: "text",
-              text: "INVALID_INPUT: supply pasted text or assets, not both.",
-            },
-          ],
-        };
-      record.assets = pasted
-        .split(/\r?\n/)
-        .filter((s) => s.trim())
-        .map((text, i) => ({ label: "Line " + (i + 1), text }));
-      record.claims ??= [];
-      record.dates ??= [];
-      record.quotes ??= [];
     }
     if (name === "newsletter_source_check") {
       if (record.items)

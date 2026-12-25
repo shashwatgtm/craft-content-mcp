@@ -226,15 +226,6 @@ export function generateContentRepurposer(args: {
   const voice = args.brand_voice && VOICE[args.brand_voice] ? args.brand_voice : 'professional';
   const keyMessage = clean(fixNumbers(screenSource(args.key_message || '', claimsRemoved, held)).trim());
   const heldNote = held.size ? '**Held: instruction like text** ' + [...held].map(line => '“' + line + '”').join(' ') : '';
-  if (!approvedResult && !/[\p{L}\p{N}]/u.test(content) &&
-      (claimsRemoved.length || heldNote || CHAT_MARKER.test(args.source_content))) {
-    const claims = claimsRemoved.length
-      ? '**Claims to source before you publish:** ' + proseJoin([...new Set(claimsRemoved)].map(c => '"' + c + '"')) + '.'
-      : '';
-    const request = claims ? 'MISSING usable source text. Supply source text with a supported statement.' : 'Supply source text to draft the requested pieces.';
-    return ['# Content Repurposing Kit', claims, heldNote, request].filter(Boolean).join('\n\n');
-  }
-
   // Proof paragraphs ("Proof: ..." or "Results: ...") are read as proof items; the rest of the source gives the key points.
   const paras = content.split(/\n+/).map((l) => l.trim()).filter(Boolean);
   const proofParas = paras.filter((l) => /^(?:proof|results?|evidence|customer results?)\s*:/i.test(l));
@@ -249,7 +240,23 @@ export function generateContentRepurposer(args: {
       if (measured) proof.push(measured);
     }
   }
-  const titleInfo = extractTitle(body, keyMessage);
+  const customerProof = proof.filter((p) => !isPartnerItem(p) && (p.kind === 'result' || p.kind === 'quote' || (p.kind === 'title' && p.figure)));
+  // Run 42B (round P): with no figure anywhere, a customer's result outranks a quote; and a quote and a result are both kept (the strongest proof is never dropped)
+  const bestProof = ['result', 'quote', 'title'].map((kind) => customerProof.find((p) => p.kind === kind && p.figure)).find(Boolean) || customerProof.find((p) => p.kind === 'result' && /\b(?:cut|reduc\w+|sav(?:e|ed|es|ing)|improv\w+|increas\w+|faster|won|grew|doubl\w+|from \w+ to \w+)\b/i.test(p.text)) || customerProof.find((p) => p.kind === 'result') || customerProof[0];
+  const secondProof = bestProof ? customerProof.find((p) => p !== bestProof && (p.kind === 'result' || p.kind === 'quote')) : undefined;
+  // Metadata and empty proof labels cannot supply a hook. A usable result
+  // can still stand on its own when there is no separate source paragraph.
+  const hasBody = /[\p{L}\p{N}]/u.test(body);
+  if (!approvedResult && !hasBody && !bestProof) {
+    const claims = claimsRemoved.length
+      ? '**Claims to source before you publish:** ' + proseJoin([...new Set(claimsRemoved)].map(c => '"' + c + '"')) + '.'
+      : '';
+    const request = claims || (!heldNote && !CHAT_MARKER.test(args.source_content)) ? 'MISSING usable source text. Supply source text with a supported statement.' : 'Supply source text to draft the requested pieces.';
+    return ['# Content Repurposing Kit', claims, heldNote, request].filter(Boolean).join('\n\n');
+  }
+
+  const copy = hasBody || approvedResult ? body : bestProof!.shown;
+  const titleInfo = extractTitle(copy, keyMessage);
   const title = titleInfo.title;
   // a point is kept whole (a very long one is shortened at a clause boundary at 600 characters); a source label without a figure ("(page words)") is not left in public copy
   const pointsFull = dedupe(pickKeyPoints(body, keyMessage, titleInfo.fromSource ? title : '', 5)).filter(p => !action || !/^(?:ask|invite|encourage)\s+(?:the\s+)?readers?\s+to\b/i.test(p) || norm(readerAction(p)) !== norm(action)).map(cleanPoint).map(tidyLabel).map((p) => (p.length > 600 ? shortenClauses(p, 600) : p));
@@ -258,14 +265,10 @@ export function generateContentRepurposer(args: {
   // The sentence that says what the company is or sells ("X is ...", "X helps ...", "At X we built ...") is the seller's own description and is read first.
   const vendorSentence = sentencesOf(body).find((x) => VENDOR_SENTENCE.test(x)) || '';
   const ctx = readContext(undefined, { seller: [vendorSentence.slice(0, 200), (paras[0] || '').split(/:\s*what to do about\b/i)[0].slice(0, 150)].filter(Boolean), context: [keyMessage, content, title] }, args.your_sector);
-  const hook = titleInfo.fromSource && title.split(/\s+/).length > 4 ? title : keyMessage ? shortenClauses(keyMessage, 160) : shortenClauses(firstSentence(body), 160);
+  const hook = titleInfo.fromSource && title.split(/\s+/).length > 4 ? title : keyMessage ? shortenClauses(keyMessage, 160) : shortenClauses(firstSentence(copy), 160);
   const keys = targetFormats.map((f) => f.toLowerCase().replace(/\s+/g, '_'));
   const unknown = keys.filter((f) => !KNOWN_FORMATS.includes(f));
   const known = keys.filter((f) => KNOWN_FORMATS.includes(f));
-  const customerProof = proof.filter((p) => !isPartnerItem(p) && (p.kind === 'result' || p.kind === 'quote' || (p.kind === 'title' && p.figure)));
-  // Run 42B (round P): with no figure anywhere, a customer's result outranks a quote; and a quote and a result are both kept (the strongest proof is never dropped)
-  const bestProof = ['result', 'quote', 'title'].map((kind) => customerProof.find((p) => p.kind === kind && p.figure)).find(Boolean) || customerProof.find((p) => p.kind === 'result' && /\b(?:cut|reduc\w+|sav(?:e|ed|es|ing)|improv\w+|increas\w+|faster|won|grew|doubl\w+|from \w+ to \w+)\b/i.test(p.text)) || customerProof.find((p) => p.kind === 'result') || customerProof[0];
-  const secondProof = bestProof ? customerProof.find((p) => p !== bestProof && (p.kind === 'result' || p.kind === 'quote')) : undefined;
   const otherProof = proof.filter((p) => !customerProof.includes(p));
   const tags = hashtags(content, keyMessage, ctx.v);
   const kind = sourceType.replace(/_/g, ' ');

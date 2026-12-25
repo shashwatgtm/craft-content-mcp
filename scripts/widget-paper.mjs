@@ -4,6 +4,17 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+// Hash the bytes before decoding so changes to whitespace and line endings fail too.
+export const SHARED_SHA256 = '9bedc061668b5ac312e92eb9d5186924c8b08176c3e2c66c30552d161d813656';
+export const WAVE_SHA256 = '33fa9729d42ba8b7d3b11bec05347654c1092bc64aaf1f472da55f2a9cee7c4c';
+
+export function verifiedTemplate(path, ...allowed) {
+  const bytes = readFileSync(path);
+  const digest = createHash('sha256').update(bytes).digest('hex');
+  if (!allowed.includes(digest)) throw new Error(`${path} sha256 ${digest} differs from the reviewed template`);
+  return bytes.toString('utf8');
+}
+
 const fonts = [
   ['Fraunces', '100 900'],
   ['Instrument Sans', '400 700'],
@@ -45,5 +56,7 @@ export function applyPaper(template) {
 
 // The Python chain generator supplies its specialized template over stdin.
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  process.stdout.write(applyPaper(readFileSync(0, 'utf8')));
+  process.stdout.write(process.argv[2] === '--shared'
+    ? verifiedTemplate(new URL('./chain-results-base.html', import.meta.url), SHARED_SHA256)
+    : applyPaper(readFileSync(0, 'utf8')));
 }

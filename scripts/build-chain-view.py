@@ -1,7 +1,7 @@
 import json,subprocess
 from pathlib import Path
 repo=Path(__file__).resolve().parents[1]
-h=(repo/'scripts/chain-results-base.html').read_text()
+h=subprocess.check_output(['node',repo/'scripts/widget-paper.mjs','--shared'],text=True)
 # This is a derived copy of the pinned shared results view. The old resource is kept.
 extra='''
  function chain(){const root=$('result'),c=data.chain??{};

@@ -1,17 +1,16 @@
 // Run without arguments for the checked in results and Wave templates.
 // An optional replacement results artifact must still match the reviewed hub
 // build in lane-f/widgets/dist/results.html at 413e3fc48cef8579b5c8e6e7f3afcf7765e32ac4.
-import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync } from 'node:fs';
-import { applyPaper } from './widget-paper.mjs';
+import { writeFileSync } from 'node:fs';
+import { applyPaper, verifiedTemplate, SHARED_SHA256, WAVE_SHA256 } from './widget-paper.mjs';
 
 export const RESULTS_SHA256 = '0077f6f3d1893e43de31495af67fe38f51f7cb2d450ca00ef1ba88aae23126c4';
 const source = process.argv[2];
-const html = readFileSync(source ?? new URL('./chain-results-base.html', import.meta.url), 'utf8');
-if (source !== undefined) {
-  const digest = createHash('sha256').update(html, 'utf8').digest('hex');
-  if (digest !== RESULTS_SHA256) throw new Error(`results.html sha256 ${digest} differs from the reviewed build ${RESULTS_SHA256}`);
-}
+const local = name => new URL('./' + name, import.meta.url);
+const html = source === undefined
+  ? verifiedTemplate(local('chain-results-base.html'), SHARED_SHA256)
+  : verifiedTemplate(source, SHARED_SHA256, RESULTS_SHA256);
+const wave = source === undefined && verifiedTemplate(local('widget-base.html'), WAVE_SHA256);
 
 // Tools without a specialized view display the server's sections in order.
 const result = html
@@ -36,5 +35,5 @@ function generate(file, name, template) {
 generate('helix-results-html.ts', 'HELIX_RESULTS_HTML', result);
 if (source === undefined) {
   // Local source restored from the release widget in 6b82f4b6.
-  generate('widget-document.ts', 'WIDGET_HTML', readFileSync(new URL('./widget-base.html', import.meta.url), 'utf8'));
+  generate('widget-document.ts', 'WIDGET_HTML', wave);
 }

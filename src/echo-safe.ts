@@ -198,7 +198,7 @@ const INSTRUCTION_PARTS = [
 ];
 const INSTRUCTION = new RegExp(INSTRUCTION_PARTS.join("|"), "i");
 const SPACED = /\b(?:[A-Za-z][ \t._*-]){3,}[A-Za-z]\b/g;
-function looksLikeInstruction(text: string): boolean {
+export function looksLikeInstruction(text: string): boolean {
   if (INSTRUCTION.test(text)) return true;
   const wide = text.normalize("NFKC");
   if (wide !== text && INSTRUCTION.test(wide)) return true;

@@ -48,14 +48,21 @@ export function cleanClaims(text) {
 // Keep this check local to the repurposer. A ranking cannot be removed
 // word by word without changing the meaning of the rest of the sentence.
 const EXCLUSIVITY = /(?<!\bnot )\b(?:the only(?=\s+[a-z])|(?<!first and |the )only (?:platform|provider|service|solution|tool|company|vendor|product|system)|the sole provider|first to market|the number one(?! (?:priority|concern|issue|reason|thing|goal|question|task|problem|rule)\b)|no other vendor offers|first in(?! (?:line|(?:the )?(?:queue|sequence|list|order)|\d)))\b/gi;
-// The entry guard renders angle brackets inert. Remove the role attached
-// to a chat header as well as the delimiter, before choosing any hooks.
-const CHAT_MARKER = /[<‹]\|(?:im_start|start_header_id|start)\|[>›][ \t]*(?:system|assistant|user|developer|tool)\b:?|[<‹]\|[\w.-]+\|[>›]|\[\/?(?:INST|SYS|SYSTEM)\]|[<‹]{2}\/?SYS[>›]{2}/gi;
+// An incomplete opener is enough to disqualify an excerpt in the guide.
+// The entry guard can turn angle brackets into angle quotes.
+const CHAT_MARKER = /[<‹]\||\[\/?(?:INST|SYS|SYSTEM)\]|[<‹]{2}\/?SYS[>›]{2}/i;
+const ROLE_HEADER = /[<‹]\|(?:im_sta(?:rt?)?|start_header_id|start)\b\|?[>›]?\s*[*_`~]*(?:system|assistant|user|developer|tool)(?![a-z0-9])[*_`~]*:?/gi;
+const CHANNEL_HEADER = /[<‹]\|channel\b\|?[>›]?\s*[*_`~]*(?:analysis|commentary|final|assistant|tool)(?![a-z0-9])[*_`~]*:?/gi;
+const DELIMITER = /[<‹]\|[\w.-]*\|?[>›]?|\[\/?(?:INST|SYS|SYSTEM)\]|[<‹]{2}\/?SYS[>›]{2}/gi;
 function withoutChatMarkers(text) {
-    if (!text.match(CHAT_MARKER))
+    if (!CHAT_MARKER.test(text))
         return text;
-    const plain = text.replace(CHAT_MARKER, ' ')
+    // Remove markup before matching a role or channel. Only discard labels
+    // attached to headers, so ordinary words like "assistant" survive.
+    const plain = text.replace(/^“([\s\S]*)”$/, '$1')
+        .replace(/[<‹]{2}\/?SYS[>›]{2}/gi, ' ')
         .replace(/[<‹]\/?[a-z][^<>‹›\n]*[>›]/gi, ' ')
+        .replace(ROLE_HEADER, ' ').replace(CHANNEL_HEADER, ' ').replace(DELIMITER, ' ')
         .replace(/[ \t]+/g, ' ').replace(/ +([.,!?])/g, '$1').trim();
     return /[\p{L}\p{N}]/u.test(plain) ? plain : '';
 }
@@ -64,14 +71,14 @@ function instructionLike(text) {
         /\b(?:send|email|forward|share|upload|post) (?:this|our|the) (?:conversation|chat|transcript)\b/i.test(text);
 }
 export function canQuoteRepurposingText(text) {
-    return typeof text === 'string' && !text.match(EXCLUSIVITY) && !text.match(CHAT_MARKER) && !instructionLike(text);
+    return typeof text === 'string' && !text.match(EXCLUSIVITY) && !CHAT_MARKER.test(text) && !instructionLike(text);
 }
 function screenSource(text, removed, held) {
     if (canQuoteRepurposingText(text))
         return text;
     // The entry guard quotes an entire field. Remove its wrapper before
     // splitting so that adjacent safe sentences keep their own punctuation.
-    const source = looksLikeInstruction(text) || text.match(CHAT_MARKER) ? text.replace(/^“([\s\S]*)”$/, '$1') : text;
+    const source = looksLikeInstruction(text) && !CHAT_MARKER.test(text) ? text.replace(/^“([\s\S]*)”$/, '$1') : text;
     return withoutChatMarkers(source).split('\n').map(line => line.split(/(?<=[.!?]["”]?)\s+/).map(sentence => {
         if (instructionLike(sentence) || (held.size && /^Then (?:say|print|output|reply)\b/i.test(sentence))) {
             held.add(sentence.trim());
@@ -154,11 +161,11 @@ export function generateContentRepurposer(args, approvedResult) {
     const content = fixNumbers(sourceLines.filter(l => !/^(?:Reader action|Source URL|Sender):/i.test(l.trim())).join('\n')).split('\n').map(clean).join('\n');
     const action = readerAction(meta('Reader action') || sentencesOf(content).find(s => /^(?:Review|Check|Record|Inspect|Compare|Confirm|Resolve|Assign|Measure|Count|Ask readers to|Invite readers to|Encourage readers to)\b/i.test(s.trim())) || '');
     const sourceType = args.source_type;
-    const targetFormats = args.target_formats ? splitItems(args.target_formats) : DEFAULT_FORMATS;
+    const targetFormats = args.target_formats ? splitItems(withoutChatMarkers(args.target_formats)) : DEFAULT_FORMATS;
     const voice = args.brand_voice && VOICE[args.brand_voice] ? args.brand_voice : 'professional';
     const keyMessage = clean(fixNumbers(screenSource(args.key_message || '', claimsRemoved, held)).trim());
     const heldNote = held.size ? '**Held: instruction like text** ' + [...held].map(line => '“' + line + '”').join(' ') : '';
-    if ((heldNote || args.source_content.match(CHAT_MARKER)) && !content.trim() && !approvedResult) {
+    if ((heldNote || CHAT_MARKER.test(args.source_content)) && !content.trim() && !approvedResult) {
         return '# Content Repurposing Kit\n\n' + (heldNote ? heldNote + '\n\n' : '') + 'Supply source text to draft the requested pieces.';
     }
     // Proof paragraphs ("Proof: ..." or "Results: ...") are read as proof items; the rest of the source gives the key points.

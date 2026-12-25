@@ -218,8 +218,17 @@ function labelledProof(value) {
     if (!RESULT_COMPARISON.test(value))
         return parseProof(value);
     return observations(value).flatMap((item) => {
-        if (!RESULT_COMPARISON.test(item))
-            return parseProof(item);
+        if (!RESULT_COMPARISON.test(item)) {
+            // The speaker and job title are one credit. Parse the quoted words
+            // without presenting the comma inside that credit as a list separator.
+            const credit = /^((?:customer|client|user) (?:quote|words)) (?:from|by) [^:]+(?=:\s*["“])/i.exec(item);
+            if (!credit)
+                return parseProof(item);
+            const words = credit[1] + item.slice(credit[0].length);
+            const restore = (line) => credit[0] + line.slice(credit[1].length);
+            return parseProof(words).map((part, i) => i === 0
+                ? { ...part, text: restore(part.text), shown: restore(part.shown) } : part);
+        }
         const measured = measuredComparison(item);
         if (measured)
             return [measured];

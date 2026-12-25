@@ -570,21 +570,21 @@ ${k.points.slice(0, 5).map((p, i) => `**Panel ${i + 1}:** ${endSentence(p)}${fig
 `;
     },
     video_script: () => `
-### Video Script (60 to 90 seconds)
+### Video Script
 
 ---
 
-**Hook (5 seconds)**
+**Hook**
 "${spoken(endSentence(lead))}"
 
-**Intro (10 seconds)**
+**Intro**
 "This ${kind} is called ${spoken(q(k.title))}. Here is what is in it."
 
-**Body (45 to 60 seconds)**
+**Body**
 ${(rest.length ? rest : k.points).slice(0, 3).map((p, i) => `
 Spoken: "${spoken(endSentence(p))}"${/\d/.test(p) ? `\nOn screen: ${(FIGURE.exec(p) || [(p.match(/\d[\d.,%]*/) || [''])[0]])[0]}` : ''}`).join('\n')}${k.bestProof ? `\n\nSpoken: "${spoken(proofLine(k, 'The result'))}"` : ''}
 
-**Call to action (10 seconds)**
+**Call to action**
 "${spoken(msg || close)} The full ${kind} is linked in the description."
 
 ---

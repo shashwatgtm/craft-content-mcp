@@ -1,5 +1,6 @@
 :root {
   color-scheme: light;
+  --signal: #C1121F;
   --paper: #FBF7F1;
   --cream: #FFFDF9;
   --sand: #F3EADF;
@@ -40,12 +41,34 @@ header {
   background: var(--cream);
   border-bottom: 1px solid var(--line);
 }
-header p {
-  color: var(--ox);
-  margin: 0;
+header nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
   padding: 12px var(--gutter);
   font-size: 15px;
-  font-weight: 700;
+}
+header nav a { text-decoration: none; min-height: 44px; }
+header nav a:hover { text-decoration: underline; }
+.brand { margin-right: auto; gap: 10px; font-weight: 700; }
+.hx9-mark { width: 40px; height: 40px; display: grid; place-items: center; background: var(--signal); color: #FFFFFF; font: italic 700 30px/1 Georgia, "DejaVu Serif", serif; padding-bottom: 3px; }
+.hx9-mark { border-radius: 9px; }
+@media (max-width: 900px) {
+  .hx9-mark { width: 34px; height: 34px; font-size: 26px; }
+}
+.contact {
+  background: var(--ox);
+  color: var(--cream);
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+.contact:hover { background: var(--hover); color: var(--cream); text-decoration: none; }
+@media (max-width: 680px) {
+  header nav { column-gap: 12px; font-size: 14px; }
+  .brand { width: 100%; font-size: 16px; }
+  .contact { margin-left: auto; padding-inline: 10px; }
 }
 h1, h2, h3, h4, h5, h6 {
   font-family: Fraunces, serif;

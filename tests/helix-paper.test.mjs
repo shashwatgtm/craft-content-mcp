@@ -148,3 +148,32 @@ test('M1 mobile audience lines reserve the launcher width', () => {
     assert.ok(document.querySelector('.hx-look .hero .hx-for'), tool);
   }
 });
+
+test('G2 every results header has the official mark, navigation and one contact action', () => {
+  for (const html of [HELIX_RESULTS_HTML, CHAIN_RESULTS_HTML, WIDGET_HTML]) {
+    const { document } = parseHTML(html);
+    checkMark(document.querySelector('style').textContent);
+    const nav = document.querySelector('header nav');
+    assert.equal(nav?.querySelector('.hx9-mark')?.outerHTML, mark);
+    assert.deepEqual([...nav.querySelectorAll('a')].map(a => [a.textContent, a.getAttribute('href')]), [
+      ['hHelix GTM Consulting', 'https://gtmhelix.com/'],
+      ['All tools', 'https://tools.gtmhelix.com/tools/'],
+      ['Guides', 'https://gtmhelix.com/guides/'],
+      ['Work with Shashwat', 'https://gtmhelix.com/lets-get-started/'],
+    ]);
+    assert.equal(nav.querySelectorAll('.contact').length, 1);
+    assert.equal(nav.querySelector('.contact').textContent, 'Work with Shashwat');
+    assert.equal(nav.querySelectorAll('a[target="_blank"][rel="noopener noreferrer"]').length, 4);
+  }
+});
+
+test('B1 compare the complete hidden Wave notice with both shipped licences and the reviewed DOM', () => {
+  const { document } = parseHTML(WIDGET_HTML);
+  const notices = document.querySelector('footer details[hidden]');
+  assert.equal(notices.querySelector('summary').textContent, 'Font notices');
+  const text = notices.querySelector('pre').textContent;
+  const files = ['Fraunces', 'InstrumentSans'].map(name => read('public/assets/fonts/chain-' + name + '-OFL.txt'));
+  assert.equal(text, files.join('\n'));
+  // Pin the complete text node at 073ef096. The r2 notice covered the retired fonts.
+  assert.equal(createHash('sha256').update(text).digest('hex'), '1cd594aa4f24371fca6e252db53c3a0283e8714fefdc8df58cf784890b9dc7c3');
+});

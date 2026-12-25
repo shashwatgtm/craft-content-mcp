@@ -35,8 +35,10 @@ function thoughtProofItems(raw: string): ProofItem[] {
   const items = parseProof(raw);
   // When "one" refers to a counted group, the group size is part of the
   // result. Never apply the outcome to every member of that group.
+  const countedGroup = /\b(?:\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:of (?:our|the) (?:own )?)?(?:(?:partner|member|participating|local|regional|pilot|retail|service) )?(?:customers|clients|teams|firms|companies|partners|sites|branches|stores|depots|warehouses|offices|schools|operators|providers|vendors|accounts|organi[sz]ations)\s*$/i;
+  const oneMember = /^(?:1|one)\s+(?:cut|reduced|increased|improved|lowered|raised|shortened|trimmed|decreased|dropped|boosted|grew|halved|doubled|brought down|went)\b/i;
   if (items.length === 2 && /^(?:unclear|scale)$/.test(items[0].kind) && items[1].kind === 'result' &&
-      /\b(?:\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:of (?:our|the) (?:own )?)?(?:customers|clients|teams)\s*;\s*(?:1|one)\s+(?:cut|reduced|increased|improved|lowered|raised)\b/i.test(raw) &&
+      raw.includes(';') && countedGroup.test(items[0].text) && oneMember.test(items[1].text) &&
       /\bfrom\b.+\bto\b/i.test(items[1].text)) {
     const [group, result] = items;
     const prefix = group.shown + '; ';

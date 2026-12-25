@@ -4,7 +4,7 @@ checkReader("content_repurposer", [{"index": 0, "key": "source_content", "a": "T
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateContentRepurposer} from '../dist/content-repurposer.js';
-const source='A regional fleet pilot reduced route adjustment time from four to three hours across ten dispatch days in October. This is one uncontrolled pilot, not a promise for other fleets.';
+const source='A regional fleet pilot reduced route adjustment time from four to three hours across ten dispatch days in October, as measured by the team. This is one uncontrolled pilot, not a promise for other fleets.';
 test('Overnight repurposer: ordinary observed before and after prose becomes a scoped result',()=>{
  const out=generateContentRepurposer({source_content:source,source_type:'blog_post'});
  assert.doesNotMatch(out,/Not given: a proof line/);
@@ -39,7 +39,7 @@ test('alternate email subjects do not repeat the same source clause under two la
 });
 
 test('equivalent word-number source comparison is evidence without changing its meaning',()=>{
- const source_content="Across ten reviewed days in October, one customer's handling of dispatch exceptions took three hours instead of four. The pilot was uncontrolled and gives no promise for another team.";
+ const source_content="Across ten reviewed days in October, one customer's handling of dispatch exceptions took three hours instead of four, as measured by the customer. The pilot was uncontrolled and gives no promise for another team.";
  const s=generateContentRepurposer({source_content,source_type:'blog_post'});
  assert.match(s,/Proof Items Found\*\* \| 1/);assert.doesNotMatch(s,/Not given: a proof line/);assert.match(s,/took three hours instead of four/);
  const cards=s.split('### Quote Cards')[1].split('## Source Notes')[0];assert.equal((cards.match(/took three hours instead of four/g)||[]).length,1);

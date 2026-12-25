@@ -406,3 +406,78 @@ clients('R2.5 recovers safe video copy without a duration or section timings', a
   assert.match(drafts(supplied), /42 seconds/);
   assert.doesNotMatch(drafts(supplied), /\(\d+ (?:to \d+ )?seconds\)/);
 });
+
+const observations = [
+  ['rate', 'In a 5 week trial at two sites, missed checks fell from 18% to 8%'],
+  ['time', 'In a 5 week pilot at two sites, review time fell from 27 to 15 minutes'],
+];
+const goodReporters = ['according to the reporting team', 'measured by the operations lead', 'AS MEASURED BY THE CUSTOMER'];
+const noResult = text => assert.doesNotMatch(text, /Stat Card|\([1-9]\d* usable/);
+
+for (const [metric, observation] of observations) {
+  for (const reference of ['according to plan', 'according to the schedule', 'measured by the target',
+    'according to the forecast', 'measured by an unknown team', '']) {
+    clients('R3.1 checks each ' + metric + ' comparison ' + (reference || 'without attribution'), async ({ reuse }) => {
+      const claim = observation + (reference ? ', ' + reference : '');
+      noResult(await reuse('Proof: ' + claim + '; The gate stayed open.'));
+      noResult(await reuse('Proof: ' + claim + '.'));
+      noResult(await reuse(claim + '.'));
+    });
+  }
+
+  clients('R3.1 keeps valid ' + metric + ' cards and never borrows another item’s reporter', async ({ reuse }) => {
+    const other = metric === 'rate' ? observations[1][1] : observations[0][1];
+    for (const reporter of goodReporters) {
+      const good = observation + ', ' + reporter;
+      for (const source of [good + '.', 'Proof: ' + good + '.', 'Results: ' + good + '; The path stayed open.',
+        'Proof: ' + other + '; ' + good, 'Evidence: ' + good + '; ' + other + ', according to plan.',
+        'Proof: ' + other + '. ' + good + '.']) {
+        const text = await reuse(source);
+        assert.equal(text.match(/\*\*Stat Card \d+:\*\*/g)?.length, 1);
+        assert.ok(text.includes('**Stat Card 1:**\n> ' + good + '.'));
+        assert.match(text, /Proof Items Found\*\* \| \d+ \(1 usable/);
+      }
+    }
+  });
+}
+
+clients('R3.1 refuses the ordinary comparison fallback without a reporter', async ({ reuse }) => {
+  for (const line of [
+    'In a 5 week pilot at two sites, review time fell from 27 to 15 minutes.',
+    'In a 5 week pilot, a review took three hours instead of four.',
+    'In a 5 week pilot, review time fell from four to three hours.',
+    'In a 5 week pilot, review time fell from four to three hours; the team reported a new procedure.',
+  ]) {
+    const text = await reuse(line);
+    noResult(text);
+    assert.match(text, /Proof Items Found\*\* \| 0/);
+  }
+});
+
+for (const [kind, claim] of [
+  ['currency', 'costs fell from $120 to $80'],
+  ['separated thousands', 'late returns fell from 2,500 to 1,500'],
+  ['mixed rate units', 'damage fell from 30% to 11 percent'],
+]) {
+  clients('R3.1 checks a labelled comparison with ' + kind, async ({ reuse }) => {
+    const observation = 'In a 5 week trial at two sites, ' + claim;
+    noResult(await reuse('Proof: ' + observation + '.'));
+    const text = await reuse('Proof: ' + observation + ', measured by the team.');
+    assert.ok(text.includes('**Stat Card 1:**\n> ' + observation + ', measured by the team.'));
+  });
+}
+
+for (const join of [', ', ' and ']) {
+  clients('R3.1 separates comparisons joined by ' + JSON.stringify(join), async ({ reuse }) => {
+    const good = observations[1][1] + ', measured by the team';
+    for (const pair of [[observations[0][1], good], [good, observations[0][1]]]) {
+      for (const prefix of ['', 'Proof: ']) {
+        const text = await reuse(prefix + pair.join(join) + '.');
+        const cards = text.split('### Quote Cards')[1].split('## Source Notes')[0];
+        assert.ok(cards.includes('**Stat Card 1:**\n> ' + good + '.'));
+        assert.doesNotMatch(cards, /18%|8%/);
+        assert.match(text, /Proof Items Found\*\* \| \d+ \(1 usable/);
+      }
+    }
+  });
+}

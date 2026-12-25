@@ -66,9 +66,37 @@ function relevant(objection, candidates) {
         .sort((x, y) => y.n - x.n)
         .map((x) => x.c);
 }
+// A reported service level can support a pitch without a baseline. Keep the
+// reporter and observation period attached, even in a list of proof points.
+function reportedLevel(line) {
+    const text = line.trim().replace(/\.$/, '');
+    if (!/\b(?:pilot|trial|cohort)\b/i.test(text) ||
+        !/\b(?:uptime|availability|reliability|success rate|completion rate)\b/i.test(text) ||
+        !/\b(?:over|during|for|across|in)\s+\d+[- ]+(?:hours?|days?|weeks?|months?|years?)\b/i.test(text) ||
+        !/\b(?:(?:operator|customer|client|team|auditor)[- ](?:reported|measured)|(?:reported|measured) by (?:the )?(?:operator|customer|client|team|auditor))\b/i.test(text))
+        return;
+    const rate = /(?<![-\d.])\b\d+(?:\.\d+)?\s*%/g;
+    const values = text.match(rate);
+    if (values?.length !== 1 || parseFloat(values[0]) > 100 || readSignal(text, rate).state !== 'affirmed' ||
+        illustrativeProof(text).state === 'affirmed' ||
+        /\b(?:not|never|no|unverified|would|could|might|will|should|aim|target|expect(?:ed)?|forecast|promise|projected|guaranteed|sla|withdrawn|retracted|disputed|invalid)\b/i.test(text))
+        return;
+    const [item] = parseProof(text);
+    if (item?.kind !== 'unclear')
+        return;
+    return { ...item, text, kind: 'result', figure: true, shown: 'Reported level (no comparison): ' + text };
+}
 // Preserve one observed comparison with its period and limits instead of
 // splitting its scope at a comma. Direction is evaluated only for known measures.
 function salesProofItems(raw) {
+    if (!raw)
+        return [];
+    // Check the complete clause before any comma can detach a reporter or
+    // withdrawal. Keep the existing list parser for all other proof.
+    const lines = raw.split(/[;\n]/);
+    const levels = lines.map(reportedLevel);
+    if (levels.some(Boolean))
+        return lines.flatMap((line, i) => levels[i] ?? parseProof(line));
     const items = parseProof(raw);
     if (/[;\n]/.test(raw) || !/\b(?:pilot|customer|client|team|cohort)\b/i.test(raw))
         return items;

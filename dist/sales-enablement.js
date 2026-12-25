@@ -68,12 +68,13 @@ function relevant(objection, candidates) {
 }
 // A reported service level can support a pitch without a baseline. Keep the
 // reporter and observation period attached, even in a list of proof points.
+const OBSERVATION_PERIOD = /\b(?:over|during|for|across|in)\s+(?:\d+[- ]+(?:hours?|days?|weeks?|months?|years?)|(?:a|an|the) \d+[- ]+(?:hour|day|week|month|year) window)\b/i;
+const LEVEL_REPORTER = /\b(?:(?:operator|customer|client|team|auditor|vendor|provider|independent lab(?:oratory)?)[- ](?:reported|measured)|(?:reported|measured) by (?:(?:the|an?) )?(?:operator|customer|client|team|auditor|vendor|provider|independent lab(?:oratory)?))\b/i;
 function reportedLevel(line) {
     const text = line.trim().replace(/\.$/, '');
     if (!/\b(?:pilot|trial|cohort)\b/i.test(text) ||
         !/\b(?:uptime|availability|reliability|success rate|completion rate)\b/i.test(text) ||
-        !/\b(?:over|during|for|across|in)\s+\d+[- ]+(?:hours?|days?|weeks?|months?|years?)\b/i.test(text) ||
-        !/\b(?:(?:operator|customer|client|team|auditor)[- ](?:reported|measured)|(?:reported|measured) by (?:the )?(?:operator|customer|client|team|auditor))\b/i.test(text))
+        !OBSERVATION_PERIOD.test(text) || !LEVEL_REPORTER.test(text))
         return;
     const rate = /(?<![-\d.])\b\d+(?:\.\d+)?\s*%/g;
     const values = text.match(rate);

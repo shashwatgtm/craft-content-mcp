@@ -257,3 +257,22 @@ for (const attribution of ['according to the clinic team', 'measured by the oper
     ]) assert.doesNotMatch(await reuse(incomplete), /Stat Card/);
   });
 }
+
+for (const [period, reporter] of [
+  ['over 42 days', 'vendor reported'],
+  ['over 42 days', 'provider reported'],
+  ['over 42 days', 'as measured by an independent lab'],
+  ['in a 60 day window', 'team reported'],
+]) {
+  clients('F7 keeps the stated level ' + period + ' ' + reporter, async ({ call }) => {
+    const pitch = async proof_points => (await call('sales_enablement_content', {
+      product: 'Queue monitor', target_persona: 'Service manager', proof_points,
+    })).split('### Pitch Order')[1].split('---')[0];
+    const level = 'Trial at two stations: availability 97.6%';
+    const text = await pitch(level + ' ' + period + ', ' + reporter);
+    assert.ok(text.includes('Reported level (no comparison): Trial at two stations: availability 97.6% ' + period + ', ' + reporter));
+    for (const incomplete of [level + ' ' + period, level + ', ' + reporter, level + ' in a day window, ' + reporter]) {
+      assert.doesNotMatch(await pitch(incomplete), /97\.6%/);
+    }
+  });
+}

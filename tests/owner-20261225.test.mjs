@@ -276,3 +276,19 @@ for (const [period, reporter] of [
     }
   });
 }
+
+for (const [group, verb] of [['five partner firms', 'cut'], ['five of our customers', 'shortened'], ['seven branches', 'trimmed']]) {
+  clients('F8 keeps ' + group + ' when one ' + verb + ' review time', async ({ call }) => {
+    const series = proof_points => call('thought_leadership_series', {
+      topic: 'Review time', your_take: 'Track how long each review takes.',
+      target_reader: 'Review leads', num_articles: 2, proof_points,
+    });
+    const result = 'one ' + verb + ' review time from 19 to 11 minutes (team reported)';
+    const text = await series('We spoke to ' + group + '; ' + result);
+    const leads = text.split('\n').filter(line => line.startsWith('**Lead proof point:**'));
+    assert.equal(leads.length, 2);
+    for (const lead of leads) assert.ok(lead.includes(group + '; one ' + verb + ' review time from 19 to 11 minutes (team reported)'));
+    const other = await series('We waited for five minutes; ' + result);
+    assert.doesNotMatch(other, /Lead proof point:.*five minutes/);
+  });
+}

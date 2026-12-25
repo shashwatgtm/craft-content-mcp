@@ -242,3 +242,18 @@ for (const [phrase, claim] of [
     assert.match(drafts(limits), /Only 3 clinics opened on Sunday/);
   });
 }
+
+for (const attribution of ['according to the clinic team', 'measured by the operations lead']) {
+  clients('F6 keeps the measured rates ' + attribution, async ({ reuse }) => {
+    const observation = 'Over 9 weeks at two clinics, missed visits fell from 12% to 7%, ' + attribution + '.';
+    const text = await reuse(observation);
+    assert.ok(text.includes('**Stat Card 1:**\n> Over 9 weeks at two clinics, missed visits fell from 12% to 7%, ' + attribution + '.'));
+    assert.match(text, /Proof Items Found\*\* \| 1 \(1 usable/);
+    for (const incomplete of [
+      'At two clinics, missed visits fell from 12% to 7%.',
+      'At two clinics, missed visits fell from 12% to 7%, ' + attribution + '.',
+      'Over 9 weeks at two clinics, missed visits fell from 12% to 7%.',
+      'Over 9 weeks at two clinics, missed visits fell from 12% to 7%, according to an unknown party.',
+    ]) assert.doesNotMatch(await reuse(incomplete), /Stat Card/);
+  });
+}

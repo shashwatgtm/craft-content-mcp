@@ -123,10 +123,17 @@ export function tagsFor(text, brand, v) {
     return uniq.map((x) => `#${x}`).join(' ');
 }
 const VENDOR_SENTENCE = /^(?:[A-Z][\w&.-]*(?:\s[A-Z][\w&.-]*)?\s+(?:is|are|helps?|gives|lets|makes|provides|offers|builds|sells|runs|sends|turns|connects|automates)\b|At [A-Z][\w&.-]*(?:\s[A-Z][\w&.-]*)? we (?:built|build|make|made|offer|sell))/;
-const COMPARISON_VALUE = '(?:\\d+(?:,\\d{3})*(?:\\.\\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)';
+const DIGITS = String.raw `\d+(?:,\d{3})*(?:\.\d+)?`;
+const SMALL_NUMBER = 'zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve';
+const COMPARISON_VALUE = `(?:${DIGITS}|${SMALL_NUMBER})`;
 const UNMEASURED = /\b(?:unmeasured|no numerical improvement|not (?:yet )?(?:been )?measured)\b/i;
-const QUANTITY = String.raw `(?:(?:\p{Sc}|[A-Z]{3})\s*)?${COMPARISON_VALUE}\b(?:\s*%)?`;
-const RESULT_COMPARISON = new RegExp(String.raw `\bfrom\s+${QUANTITY}\s+(?:[a-z]+\s+){0,3}to\s+${QUANTITY}|\b(?:took|recorded|measured)\s+${QUANTITY}\s+(?:[a-z]+\s+){0,4}instead of\s+${QUANTITY}`, 'iu');
+// Keep both bounds together even when a unit touches its number or the
+// source puts the new value first. Otherwise parseProof can see just "fell".
+const TENS = '(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)';
+const NUMBER = String.raw `(?:${DIGITS}[a-z]*|(?:thir|four|fif|six|seven|eigh|nine)teen|${TENS}(?:[ -](?:one|two|three|four|five|six|seven|eight|nine))?|${SMALL_NUMBER})\b`;
+const QUANTITY = String.raw `(?:(?:about|around|roughly|approximately|nearly)\s+)?(?:(?:\p{Sc}|[A-Z]{3})\s*)?${NUMBER}(?:\s*%)?`;
+const WITH_UNIT = String.raw `${QUANTITY}(?:\s+(?:[a-z]+|/)){0,4}\s+`;
+const RESULT_COMPARISON = new RegExp(String.raw `\b(?:from\s+${WITH_UNIT}to|to\s+${WITH_UNIT}from|(?:took|recorded|measured)\s+${WITH_UNIT}instead of)\s+${QUANTITY}`, 'iu');
 const RATE_CHANGE = /\bfrom\s+\d+(?:\.\d+)?\s*%\s+to\s+\d+(?:\.\d+)?\s*%/i;
 const PERIOD = new RegExp('\\b' + COMPARISON_VALUE + '[- ]+(?:hours?|days?|weeks?|months?|quarters?|years?)\\b|\\bQ[1-4] +\\d{4}\\b', 'i');
 const WITHDRAWN_RESULT = /\b(?:(?:retracted|withdrew|disputed) (?:the |this )?(?:figure|number|result)|(?:figure|number|result) (?:was |is |has been )?(?:retracted|withdrawn|disputed))\b/i;

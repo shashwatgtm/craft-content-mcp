@@ -4,7 +4,7 @@ import { looksLikeInstruction } from './echo-safe.js';
 import { isInstruction } from './rw-content.js';
 import { countWords } from './utils.js';
 import { splitItems, pickKeyPoints, readContext, audienceLine, firstSentence, sentencesOf, q } from "./sector.js";
-import { parseProof, splitProof, fixNumbers, endSentence, shortenClauses, proseJoin, brandFrom, softenClaims, dropTail, KIND_NOTE, missingEvidence, FIGURE } from "./draft.js";
+import { parseProof, splitProof, splitOutsideParens, maskQuoted, unmaskQuoted, fixNumbers, endSentence, shortenClauses, proseJoin, brandFrom, softenClaims, dropTail, KIND_NOTE, missingEvidence, FIGURE } from "./draft.js";
 // Run 21c (draft rewrite): the kit is a set of finished pieces, one per channel, built from the source, the key message, the proof and the
 // voice. Each piece uses whole sentences of the source (a long one is shortened at a clause boundary in posts and tweets only). Nothing is
 // added that the inputs or src/verticals.ts do not hold: no figure, no quote, no customer (B82). What the notes below the pieces say about
@@ -123,9 +123,10 @@ export function tagsFor(text, brand, v) {
     return uniq.map((x) => `#${x}`).join(' ');
 }
 const VENDOR_SENTENCE = /^(?:[A-Z][\w&.-]*(?:\s[A-Z][\w&.-]*)?\s+(?:is|are|helps?|gives|lets|makes|provides|offers|builds|sells|runs|sends|turns|connects|automates)\b|At [A-Z][\w&.-]*(?:\s[A-Z][\w&.-]*)? we (?:built|build|make|made|offer|sell))/;
-const COMPARISON_VALUE = '(?:\\d+(?:\\.\\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)';
+const COMPARISON_VALUE = '(?:\\d+(?:,\\d{3})*(?:\\.\\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)';
 const UNMEASURED = /\b(?:unmeasured|no numerical improvement|not (?:yet )?(?:been )?measured)\b/i;
-const RESULT_COMPARISON = new RegExp(`\\bfrom\\s+${COMPARISON_VALUE}\\s+(?:[a-z]+\\s+){0,3}to\\s+${COMPARISON_VALUE}\\b|\\b(?:took|recorded|measured)\\s+${COMPARISON_VALUE}\\s+(?:[a-z]+\\s+){0,4}instead of\\s+${COMPARISON_VALUE}\\b`, 'i');
+const QUANTITY = String.raw `(?:(?:\p{Sc}|[A-Z]{3})\s*)?${COMPARISON_VALUE}\b(?:\s*%)?`;
+const RESULT_COMPARISON = new RegExp(String.raw `\bfrom\s+${QUANTITY}\s+(?:[a-z]+\s+){0,3}to\s+${QUANTITY}|\b(?:took|recorded|measured)\s+${QUANTITY}\s+(?:[a-z]+\s+){0,4}instead of\s+${QUANTITY}`, 'iu');
 const RATE_CHANGE = /\bfrom\s+\d+(?:\.\d+)?\s*%\s+to\s+\d+(?:\.\d+)?\s*%/i;
 const PERIOD = new RegExp('\\b' + COMPARISON_VALUE + '[- ]+(?:hours?|days?|weeks?|months?|quarters?|years?)\\b|\\bQ[1-4] +\\d{4}\\b', 'i');
 const WITHDRAWN_RESULT = /\b(?:(?:retracted|withdrew|disputed) (?:the |this )?(?:figure|number|result)|(?:figure|number|result) (?:was |is |has been )?(?:retracted|withdrawn|disputed))\b/i;
@@ -135,6 +136,8 @@ const COUNTED_SCOPE = new RegExp('\\b(?:at|across|among|in|for) ' + COMPARISON_V
 const ATTRIBUTION = /\b(?:(?:measured|recorded|reported|tracked) by|according to)\b/i;
 const REPORTER = /^(?:(?:the|an?)\s+)?(?:[a-z]+\s+){0,3}(?:customer|client|operator|team|staff|lead|manager|analyst|auditor|reviewer|researcher|inspector|engineer|supervisor|director|officer|provider|vendor|partner|lab|laboratory|agency|department|firm|company)\b(?=\s*(?:$|[.,;:()!?]|(?:in|at|over|during|for|on|across)\b))/i;
 function hasMeasurer(sentence) {
+    if (/\b(?:unknown|unnamed|unspecified)\b/i.test(sentence))
+        return false;
     if (/\b(?:customer|client|operator|team)[- ](?:reported|measured)\b/i.test(sentence))
         return true;
     const match = ATTRIBUTION.exec(sentence);
@@ -146,8 +149,12 @@ function hasMeasurer(sentence) {
 // Commas often separate the pilot, the comparison and the measurer. They
 // describe one observation and must stay together on the card.
 function measuredComparison(sentence) {
+    // Never let one attribution validate two inseparable comparisons.
+    const comparison = RESULT_COMPARISON.exec(sentence);
+    if (!comparison || RESULT_COMPARISON.test(sentence.slice(comparison.index + comparison[0].length)))
+        return;
     const change = RATE_CHANGE.test(sentence) ? RATE_CHANGE : RESULT_COMPARISON;
-    if (!change.test(sentence) || !PERIOD.test(sentence) || !hasMeasurer(sentence) ||
+    if (!PERIOD.test(sentence) || !hasMeasurer(sentence) ||
         (!/\b(?:pilot|trial|customers?|clients?|teams?|cohort|study)\b/i.test(sentence) && !COUNTED_SCOPE.test(sentence)))
         return;
     if (readSignal(sentence, change).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' ||
@@ -155,6 +162,44 @@ function measuredComparison(sentence) {
         return;
     const text = sentence.trim().replace(/[.\s]+$/, '');
     return { text, shown: text, label: '', kind: 'result', figure: true };
+}
+// Split observations before validating their reporters. A comma can introduce
+// the reporter, so keep it with the result. Protect quoted and parenthetic lists.
+function observations(text) {
+    const sentences = splitOutsideParens(maskQuoted(text), /;/).flatMap(sentencesOf);
+    return sentences.flatMap(sentence => {
+        const matches = [...sentence.matchAll(new RegExp(RESULT_COMPARISON.source, 'giu'))];
+        if (matches.length < 2)
+            return [sentence];
+        const parts = [];
+        let start = 0;
+        for (let i = 1; i < matches.length; i++) {
+            const previous = matches[i - 1];
+            const end = previous.index + previous[0].length;
+            const gap = sentence.slice(end, matches[i].index);
+            const separator = /,(?!\s*(?:as )?(?:(?:measured|recorded|reported|tracked) by|according to)\b)\s*|\s+(?:and|but|while|whereas)\s+/i.exec(gap);
+            if (!separator)
+                continue;
+            const cut = end + separator.index;
+            parts.push(sentence.slice(start, cut).trim());
+            start = cut + separator[0].length;
+        }
+        return [...parts, sentence.slice(start).trim()];
+    }).map(unmaskQuoted);
+}
+function labelledProof(value) {
+    if (!RESULT_COMPARISON.test(value))
+        return parseProof(value);
+    return observations(value).flatMap((item) => {
+        if (!RESULT_COMPARISON.test(item))
+            return parseProof(item);
+        const measured = measuredComparison(item);
+        if (measured)
+            return [measured];
+        // Preserve the original comparison for review. The general list parser
+        // can otherwise separate a figure from its scope or its missing reporter.
+        return [{ text: item, shown: item, label: '', kind: 'unclear', figure: true }];
+    });
 }
 export function generateContentRepurposer(args, approvedResult) {
     const claimsRemoved = [];
@@ -189,18 +234,7 @@ export function generateContentRepurposer(args, approvedResult) {
     // Proof paragraphs ("Proof: ..." or "Results: ...") are read as proof items; the rest of the source gives the key points.
     const paras = content.split(/\n+/).map((l) => l.trim()).filter(Boolean);
     const proofParas = paras.filter((l) => /^(?:proof|results?|evidence|customer results?)\s*:/i.test(l));
-    const proof = proofParas.flatMap(line => {
-        const value = line.replace(/^[A-Za-z ]+:\s*/, '');
-        const measured = !value.includes(';') && sentencesOf(value).length === 1 && measuredComparison(value);
-        if (measured)
-            return [measured];
-        // Do not let the list parser strip a warning from a scoped rate.
-        if (!value.includes(';') && (RATE_CHANGE.test(value) || RESULT_COMPARISON.test(value)) &&
-            ATTRIBUTION.test(value) && sentencesOf(value).length === 1) {
-            return [{ text: value, shown: value, label: '', kind: 'unclear', figure: true }];
-        }
-        return parseProof(value);
-    });
+    const proof = proofParas.flatMap(line => labelledProof(line.replace(/^[A-Za-z ]+:\s*/, '')));
     const body = paras.filter((l) => !proofParas.includes(l)).join('\n');
     // A separate sentence can withdraw the apparent result of a comparison.
     if (UNMEASURED.test(content) || (RATE_CHANGE.test(content) && WITHDRAWN_RESULT.test(content))) {
@@ -209,28 +243,10 @@ export function generateContentRepurposer(args, approvedResult) {
                 item.kind = 'missing';
     }
     else {
-        for (const sentence of sentencesOf(body)) {
+        for (const sentence of observations(body)) {
             const measured = measuredComparison(sentence);
-            if (measured) {
+            if (measured)
                 proof.push(measured);
-                continue;
-            }
-            // A rejected attribution must not become proof through the general parser.
-            if (proofParas.length || (ATTRIBUTION.test(sentence) && !hasMeasurer(sentence)))
-                continue;
-            if (!/\b(?:pilot|customer|team|cohort|study)\b/i.test(sentence) || !RESULT_COMPARISON.test(sentence))
-                continue;
-            if (readSignal(sentence, RESULT_COMPARISON).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' || /\b(?:if|would|could|might|aim|target|expect|forecast|promise|not|never|no)\b/i.test(sentence))
-                continue;
-            const recognized = parseProof(sentence).filter(p => p.kind === 'result');
-            // An ordinary word-number comparison may not match the shared proof parser.
-            // Preserve its complete source sentence and do not infer causation.
-            if (recognized.length)
-                proof.push(...recognized);
-            else {
-                const text = sentence.trim().replace(/[.\s]+$/, '');
-                proof.push({ text, shown: text, label: '', kind: 'result', figure: true });
-            }
         }
     }
     const titleInfo = extractTitle(body, keyMessage);
@@ -736,13 +752,13 @@ function extractCards(k) {
         }
     }
     // A written source can be quoted without attributing its prose to a customer.
-    // Match complete original sentences so edited key points cannot become quotes.
+    // Do not turn a rejected comparison into a quote beside a valid stat card.
     const unmeasured = UNMEASURED.test(k.content);
     const comparison = k.proof.some(p => p.kind === 'result' && RESULT_COMPARISON.test(p.text));
     if (!quotes.length && !k.kind.endsWith('transcript') && (unmeasured || comparison)) {
         for (const sentence of sentencesOf(k.source)) {
             const text = sentence.replace(/\.$/, '');
-            if (text.length > 180 || /[:"“”]|\bpartner\b/i.test(text) || measuredComparison(text))
+            if (text.length > 180 || /[:"“”]|\bpartner\b/i.test(text) || (!unmeasured && RESULT_COMPARISON.test(text)))
                 continue;
             if (unmeasured ? !UNMEASURED.test(text) : !k.points.includes(text))
                 continue;

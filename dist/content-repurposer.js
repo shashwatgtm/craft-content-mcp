@@ -150,16 +150,24 @@ const WITHDRAWN_RESULT = /\b(?:(?:retracted|withdrew|disputed) (?:the |this )?(?
 const COUNTED_SCOPE = new RegExp('\\b(?:at|across|among|in|for) ' + COMPARISON_VALUE + ' (?!hours?\\b|days?\\b|weeks?\\b|months?\\b|quarters?\\b|years?\\b)[a-z]+\\b', 'i');
 const ATTRIBUTION = /\b(?:(?:measured|recorded|reported|tracked) by|according to)\b/i;
 const REPORTER = /^(?:(?:the|an?)\s+)?(?:[a-z]+\s+){0,3}(?:customer|client|operator|team|staff|lead|manager|analyst|auditor|reviewer|researcher|inspector|engineer|supervisor|director|officer|provider|vendor|partner|lab|laboratory|agency|department|firm|company)\b(?=\s*(?:$|[.,;:()!?]|(?:in|at|over|during|for|on|across)\b))/i;
-function hasMeasurer(sentence) {
-    if (/\b(?:unknown|unnamed|unspecified)\b/i.test(sentence))
+function hasMeasurer(sentence, comparison) {
+    // A separate event can have a different reporter. Keep the pilot and
+    // period for the card, but look for attribution only in the change clause.
+    const boundary = /\s+(?:and|but|while|whereas|although|then|which)\s+|;|,\s+(?!(?:as )?(?:(?:measured|recorded|reported|tracked) by|according to)\b)(?=(?:the |an? )?[a-z]+(?:\s+[a-z]+){0,3}\s+(?:reported|measured|recorded|tracked|was|were)\b)/i;
+    const before = sentence.slice(0, comparison.index).split(boundary).at(-1) || '';
+    const after = sentence.slice(comparison.index + comparison[0].length).split(boundary)[0];
+    const clause = before + comparison[0] + after;
+    if (/\b(?:unknown|unnamed|unspecified)\b/i.test(clause))
         return false;
-    if (/\b(?:customer|client|operator|team)[- ](?:reported|measured)\b/i.test(sentence))
-        return true;
-    const match = ATTRIBUTION.exec(sentence);
-    if (!match)
-        return false;
-    const who = sentence.slice(match.index + match[0].length).trimStart().match(REPORTER);
-    return !!who && !/\b(?:unknown|unnamed|unspecified|plan|schedule|forecast|target)\b/i.test(who[0]);
+    const match = ATTRIBUTION.exec(clause);
+    if (match) {
+        const who = clause.slice(match.index + match[0].length).trimStart().match(REPORTER);
+        return !!who && !/\b(?:unknown|unnamed|unspecified|plan|schedule|forecast|target)\b/i.test(who[0]);
+    }
+    // A reporting verb after the figure with an object of its own is not
+    // a trailing source credit such as "(customer reported)".
+    return /\b(?:customer|client|operator|team)[- ](?:reported|measured)\b/i.test(before) ||
+        /\b(?:customer|client|operator|team)[- ](?:reported|measured)\s*\)?[.!?]?\s*$/i.test(after);
 }
 // Commas often separate the pilot, the comparison and the measurer. They
 // describe one observation and must stay together on the card.
@@ -169,7 +177,7 @@ function measuredComparison(sentence) {
     if (!comparison || RESULT_COMPARISON.test(sentence.slice(comparison.index + comparison[0].length)))
         return;
     const change = RATE_CHANGE.test(sentence) ? RATE_CHANGE : RESULT_COMPARISON;
-    if (!PERIOD.test(sentence) || !hasMeasurer(sentence) ||
+    if (!PERIOD.test(sentence) || !hasMeasurer(sentence, comparison) ||
         (!/\b(?:pilot|trial|customers?|clients?|teams?|cohort|study)\b/i.test(sentence) && !COUNTED_SCOPE.test(sentence)))
         return;
     if (readSignal(sentence, change).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' ||

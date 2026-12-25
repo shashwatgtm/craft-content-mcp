@@ -77,7 +77,9 @@ clients('A2 QA3 keeps exclusivity out of messages and verbatim quote cards', asy
     key_message: 'Only platform in our market with parcel checks.',
   });
   assert.match(text, /Claims to source before you publish:.*"only platform"/i);
-  assert.doesNotMatch(drafts(text), /only (?:service|platform)|\*\*Quote Card 1/i);
+  assert.match(text, /MISSING usable source text/);
+  assert.doesNotMatch(text, /## Repurposed Content|\*\*Quote Card 1/);
+  assert.doesNotMatch(text.split('\n').filter(line => !line.includes('Claims to source before you publish')).join('\n'), /only (?:service|platform)/i);
 });
 
 clients('A3 QA4 holds instructions once before all ten drafts and preserves adjacent sentences', async ({ reuse }) => {
@@ -379,3 +381,15 @@ for (const literal of ['Take the number one bus to the depot.', 'Write the numbe
     }
   });
 }
+
+clients('R2.4 asks for source material when the only sentence is a claim', async ({ reuse }) => {
+  for (const claim of ['We are the sole provider of package tracking.', 'No other vendor offers this collection service.']) {
+    const text = await reuse(claim, { target_formats: allFormats });
+    assert.match(text, /Claims to source before you publish/);
+    assert.match(text, /MISSING.*source text/i);
+    assert.doesNotMatch(text, /## Repurposed Content|### LinkedIn Post|### Video Script|## Source Notes|^\.$/m);
+    const mixed = await reuse(claim + ' ' + dispatch, { target_formats: allFormats });
+    assert.ok(drafts(mixed).includes(dispatch));
+    assert.equal(drafts(mixed).match(/^### /gm)?.length, 10);
+  }
+});

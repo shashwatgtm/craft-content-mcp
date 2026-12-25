@@ -49,7 +49,11 @@ export function cleanClaims(text) {
 // word by word without changing the meaning of the rest of the sentence.
 // A number can identify a route or a numeral. Require a ranking verb,
 // a competitive category or a ranking label before withholding it.
-const RANKING = /\b(?:the number one(?= (?!(?:bus|route|train|tram|in|into|on|to)\b)(?:[a-z][a-z\x27-]* ){0,4}(?:choice|provider|platform|vendor|company|brand|product|service|tool|solution|supplier|seller|leader|rank|position|spot)\b)|(?<=(?:are|is|was|were|ranked|ranks) )(?:the )?number one(?=\s*(?:$|[.,!?]|(?:in|for|among|across|worldwide)\b))|ranks? (?:as )?(?:number one|first)|(?:took|won) first place)\b/i;
+const CATEGORY = /(?:choice|provider|platform|vendor|company|brand|product|service|tool|solution|supplier|seller|leader|rank|position|spot)\b/;
+// Transport words can modify a product. Stop at a preposition so a
+// destination such as "to the service desk" cannot supply its category.
+const MODIFIER = /(?!(?:in|into|on|to|at|from|for|by|near|with|and|or|of|is|was)\b)[a-z][a-z0-9'-]*\s+/;
+const RANKING = new RegExp(String.raw `\b(?:the number one(?=\s+(?:${MODIFIER.source}){0,4}${CATEGORY.source})|(?<=(?:are|is|was|were|ranked|ranks) )(?:the )?number one(?=\s*(?:$|[.,!?]|(?:in|for|among|across|worldwide)\b))|ranks? (?:as )?(?:number one|first)|(?:took|won) first place)\b`, 'i');
 const EXCLUSIVITY = new RegExp(String.raw `(?<!\bnot )\b(?:the only(?=\s+[a-z])|(?<!first and |the )only (?:platform|provider|service|solution|tool|company|vendor|product|system)|the sole provider|first to market|${RANKING.source}|no other vendor offers|first in(?! (?:line|(?:the )?(?:queue|sequence|list|order)|\d)))\b`, 'gi');
 // An incomplete opener is enough to disqualify an excerpt in the guide.
 // The entry guard can turn angle brackets into angle quotes.

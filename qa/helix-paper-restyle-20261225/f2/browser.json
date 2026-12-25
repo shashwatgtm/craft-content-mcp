@@ -1,0 +1,726 @@
+{
+  "fields": [
+    "title",
+    "nodes",
+    "visible",
+    "links",
+    "sections",
+    "headings",
+    "labels",
+    "notices"
+  ],
+  "comparison": "SHA256 of compact UTF8 JSON arrays. The only normalization replaces the new widget navigation with the validated prior brand paragraph. All hidden notices are included.",
+  "states": [
+    {
+      "state": "375/404",
+      "reviewed": "c859ee27fbc6f769f6a52b2be38518e8e2402289d3a6f853b5ac7f0e64ceea81",
+      "f2WithOriginalHeader": "c859ee27fbc6f769f6a52b2be38518e8e2402289d3a6f853b5ac7f0e64ceea81",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/404.png",
+      "sha256": "1fe3673dd61e85a8190474bdaf73c689cf75844b5816a89ea8dbc7fb2bb00add"
+    },
+    {
+      "state": "375/connect",
+      "reviewed": "e044591216880a875d87edce30900bae9300c2a3a2e37805ae6f38f67151c334",
+      "f2WithOriginalHeader": "e044591216880a875d87edce30900bae9300c2a3a2e37805ae6f38f67151c334",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/connect.png",
+      "sha256": "672fe7677e55e7da2d373776a845cce04c1c8a5535184fab528e77cd3f14bd9a"
+    },
+    {
+      "state": "375/docs",
+      "reviewed": "3f66cb6f0997a129daf9baa665d3b355ea9c5875eafa1685a876e7d82d6fb21b",
+      "f2WithOriginalHeader": "3f66cb6f0997a129daf9baa665d3b355ea9c5875eafa1685a876e7d82d6fb21b",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/docs.png",
+      "sha256": "d4599eb374fe1fe8ea3a2ceba66641981d24e12289abb8a1e277e8de554e3c54"
+    },
+    {
+      "state": "375/faq",
+      "reviewed": "57507bbd19fd74dee8e9af8c28f1983e57235b5976b9d687939c2dbae95c5200",
+      "f2WithOriginalHeader": "57507bbd19fd74dee8e9af8c28f1983e57235b5976b9d687939c2dbae95c5200",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/faq.png",
+      "sha256": "11de7db36a99a0a261555a997878d3b709c4b8bb5fdec21d181b7d160d7ccdc8"
+    },
+    {
+      "state": "375/home-consent",
+      "reviewed": "39075fa02c18d817ded09966a77e93976785aceb3ac411029516dc520c8aa03c",
+      "f2WithOriginalHeader": "39075fa02c18d817ded09966a77e93976785aceb3ac411029516dc520c8aa03c",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/home-consent.png",
+      "sha256": "d69eddcb70068e0a1eda27dd55d298d58482d7e0296c6e6c5b388224c3e79561"
+    },
+    {
+      "state": "375/home",
+      "reviewed": "6f608f81b7660e7a1ead567436884b0051ccbd5ca920ee2e6fc5ff1c90e86a18",
+      "f2WithOriginalHeader": "6f608f81b7660e7a1ead567436884b0051ccbd5ca920ee2e6fc5ff1c90e86a18",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/home.png",
+      "sha256": "c6cca0dea271e4ac2d9a901b747e95e2794b7b3cb6cffde818482c6ec77be412"
+    },
+    {
+      "state": "375/home-menu",
+      "reviewed": "8859237b5adb22da47bcf2a3e7d26dbf936a21ec222a63a6c80b8fd8fed211f9",
+      "f2WithOriginalHeader": "8859237b5adb22da47bcf2a3e7d26dbf936a21ec222a63a6c80b8fd8fed211f9",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/home-menu.png",
+      "sha256": "900b04151c1073a652a9c2c42d47c6149cee83b3344135a4a779ef745b52cfa9"
+    },
+    {
+      "state": "375/home-assistant",
+      "reviewed": "b2745dd99ca4b0727f9aabeea671e8aba5d240d282f1d03968e7b260b8dd54cb",
+      "f2WithOriginalHeader": "b2745dd99ca4b0727f9aabeea671e8aba5d240d282f1d03968e7b260b8dd54cb",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/home-assistant.png",
+      "sha256": "d7bce94dfd1b8e0371f3059814b73b046e1839b08b9f7cdbd6926c5807651e8b"
+    },
+    {
+      "state": "375/home-selected",
+      "reviewed": "76ff6d775de1f57c1060133f89b5b4276966998065aad09f21c848b8166661e4",
+      "f2WithOriginalHeader": "76ff6d775de1f57c1060133f89b5b4276966998065aad09f21c848b8166661e4",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "375/privacy",
+      "reviewed": "539c3ba07fec073324afa3ac1d838d105a3866e8976445047c9fe271a997b2d0",
+      "f2WithOriginalHeader": "539c3ba07fec073324afa3ac1d838d105a3866e8976445047c9fe271a997b2d0",
+      "marks": 2,
+      "coveredCharactersBefore": 1,
+      "coveredCharactersAfter": 0,
+      "capture": "375/privacy.png",
+      "sha256": "8eeebc57c0c66fece4f27517298ee68a8534ae9b42425ec2f35d3a48b103f3e9"
+    },
+    {
+      "state": "375/terms",
+      "reviewed": "2c4b9471dda63ef22f5af9c74df2d7b6b3e20eec15eedee52f9e5efa3d84fd36",
+      "f2WithOriginalHeader": "2c4b9471dda63ef22f5af9c74df2d7b6b3e20eec15eedee52f9e5efa3d84fd36",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/terms.png",
+      "sha256": "1ddaf82196315307f15e6a0632276d5f0d2fc8cf5901af912e5fe6e21a8c095b"
+    },
+    {
+      "state": "375/tools-case-study-generator",
+      "reviewed": "a38144e61cb2727c0072360ade344642bda9578a5099a7eedaa74e4d0f3a9e14",
+      "f2WithOriginalHeader": "a38144e61cb2727c0072360ade344642bda9578a5099a7eedaa74e4d0f3a9e14",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/tools-case-study-generator.png",
+      "sha256": "9667393033fcedadf05be761ca7626a68e39c1b5810c80aad2f0fe1ab2dc9dd3"
+    },
+    {
+      "state": "375/tools-content-repurposer",
+      "reviewed": "72577e38efebf56e9baefb2b3802c631a8a628817cb012f69fcbe35975d4923c",
+      "f2WithOriginalHeader": "72577e38efebf56e9baefb2b3802c631a8a628817cb012f69fcbe35975d4923c",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/tools-content-repurposer.png",
+      "sha256": "cebd930c0d6d73cd1c1d1a9ee9f6d7a1dfac474ed618a2ef920d1529c5d395a6"
+    },
+    {
+      "state": "375/tools-content-repurposer-assistant",
+      "reviewed": "750aa640e04a2624cb731158f311ae954d3a5ea1458649550246f5dcff805580",
+      "f2WithOriginalHeader": "750aa640e04a2624cb731158f311ae954d3a5ea1458649550246f5dcff805580",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/tools-content-repurposer-assistant.png",
+      "sha256": "52b82d7f0b503db7e776d875a1f3cc787cb50fd23bfcc31d831ed76d9a399311"
+    },
+    {
+      "state": "375/tools-content-repurposer-selected",
+      "reviewed": "30e3b96867167657a60f698e4fcd9aa136db11723a9feb9963201aca99b429d9",
+      "f2WithOriginalHeader": "30e3b96867167657a60f698e4fcd9aa136db11723a9feb9963201aca99b429d9",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "375/tools-craft-content-improver",
+      "reviewed": "c45768cbd42504b59c863569ad3062c193f57b01953bae107b3c25e5bb993e9a",
+      "f2WithOriginalHeader": "c45768cbd42504b59c863569ad3062c193f57b01953bae107b3c25e5bb993e9a",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/tools-craft-content-improver.png",
+      "sha256": "84a79fbd27da17ff62fb1ed6c1a72cc975dd9f80a84b28a9eef57d699f89baf1"
+    },
+    {
+      "state": "375/tools-customer-result-to-content",
+      "reviewed": "808c799825071dedd5237bd122fc8a6835f364ad461de0cf5abd1dd94042e9f7",
+      "f2WithOriginalHeader": "808c799825071dedd5237bd122fc8a6835f364ad461de0cf5abd1dd94042e9f7",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/tools-customer-result-to-content.png",
+      "sha256": "958dd35dcd5640f724146708b97e4975411eaae9e9c3954cefd5aed26cf7e2b2"
+    },
+    {
+      "state": "375/tools-newsletter-builder",
+      "reviewed": "bfce154b30c126b22f085d2fa67547b616bcf146fb14fc87005ea8cc09f2b0e8",
+      "f2WithOriginalHeader": "bfce154b30c126b22f085d2fa67547b616bcf146fb14fc87005ea8cc09f2b0e8",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/tools-newsletter-builder.png",
+      "sha256": "6dd6698a1b8865ab99b52f5be4060b955c7cc9862c71a0ef612882d17f1a6878"
+    },
+    {
+      "state": "375/tools-sales-enablement-content",
+      "reviewed": "0370936f79e7d59b7df6f80236e1773e4fb71576a4d25b655a7a5c79ff128133",
+      "f2WithOriginalHeader": "0370936f79e7d59b7df6f80236e1773e4fb71576a4d25b655a7a5c79ff128133",
+      "marks": 2,
+      "coveredCharactersBefore": 3,
+      "coveredCharactersAfter": 0,
+      "capture": "375/tools-sales-enablement-content.png",
+      "sha256": "163e0105570919cbeaee59799245ac108cb7c7459947fb6652d8904eb67cbe17"
+    },
+    {
+      "state": "375/tools-testimonial-capture",
+      "reviewed": "4c88d560f74871d68ef3291d4aff7650ae27db0879f0ee56088bbdaea263e037",
+      "f2WithOriginalHeader": "4c88d560f74871d68ef3291d4aff7650ae27db0879f0ee56088bbdaea263e037",
+      "marks": 2,
+      "coveredCharactersBefore": 1,
+      "coveredCharactersAfter": 0,
+      "capture": "375/tools-testimonial-capture.png",
+      "sha256": "1537a218eabd20a7b68eea3678393e529ce0e8705e8fb599b98f0cec92e5fd63"
+    },
+    {
+      "state": "375/tools-thought-leadership-series",
+      "reviewed": "b67df611d16646d93d9f0f3518e16dbc93fd68b288de66f13b2c60e3a808c94b",
+      "f2WithOriginalHeader": "b67df611d16646d93d9f0f3518e16dbc93fd68b288de66f13b2c60e3a808c94b",
+      "marks": 2,
+      "coveredCharactersBefore": 2,
+      "coveredCharactersAfter": 0,
+      "capture": "375/tools-thought-leadership-series.png",
+      "sha256": "0398ced9eb077ff7c784a07e6e0a4fd253443c900dd94cacc59175def2724b5a"
+    },
+    {
+      "state": "375/tools-webinar-script",
+      "reviewed": "61333e3bd98953f4837831ee6555de2159d69f27bdfbadbf5076af6f51c669c4",
+      "f2WithOriginalHeader": "61333e3bd98953f4837831ee6555de2159d69f27bdfbadbf5076af6f51c669c4",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/tools-webinar-script.png",
+      "sha256": "93b2634b07981f3b9297f47bdfefe47ff8f0ea7e4688fdea6d9938803d6310c1"
+    },
+    {
+      "state": "375/widget-content-repurposer-waiting",
+      "reviewed": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "f2WithOriginalHeader": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "375/widget-content-repurposer",
+      "reviewed": "c7a5e8852a39312bc9a06fcf0ad9a3a31bb806f8cf4b782c5cc42e597c0ac160",
+      "f2WithOriginalHeader": "c7a5e8852a39312bc9a06fcf0ad9a3a31bb806f8cf4b782c5cc42e597c0ac160",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/widget-content-repurposer.png",
+      "sha256": "edb7a41e2fa48fc2808a4ee4dce44ac2fe980845b365663430202c56329a83c4"
+    },
+    {
+      "state": "375/widget-content-repurposer-full",
+      "reviewed": "c7a5e8852a39312bc9a06fcf0ad9a3a31bb806f8cf4b782c5cc42e597c0ac160",
+      "f2WithOriginalHeader": "c7a5e8852a39312bc9a06fcf0ad9a3a31bb806f8cf4b782c5cc42e597c0ac160",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "375/widget-craft-content-improver-waiting",
+      "reviewed": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "f2WithOriginalHeader": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "375/widget-craft-content-improver",
+      "reviewed": "662230588cc8724ef7f273dc19c2d1c9e18206c0f8852c2803d6c268d04247ae",
+      "f2WithOriginalHeader": "662230588cc8724ef7f273dc19c2d1c9e18206c0f8852c2803d6c268d04247ae",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/widget-craft-content-improver.png",
+      "sha256": "6112bb3f89f75da13e5c8367aba8af0201fc474f9181d4a05b1f7ffa5b6102d3"
+    },
+    {
+      "state": "375/widget-craft-content-improver-full",
+      "reviewed": "662230588cc8724ef7f273dc19c2d1c9e18206c0f8852c2803d6c268d04247ae",
+      "f2WithOriginalHeader": "662230588cc8724ef7f273dc19c2d1c9e18206c0f8852c2803d6c268d04247ae",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "375/widget-customer-result-to-content-waiting",
+      "reviewed": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "f2WithOriginalHeader": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "375/widget-customer-result-to-content",
+      "reviewed": "9b864a91efa5b61ab5a02ecaf1b5216e0e54ce5ea324d5fbfaf970819ccf2d68",
+      "f2WithOriginalHeader": "9b864a91efa5b61ab5a02ecaf1b5216e0e54ce5ea324d5fbfaf970819ccf2d68",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/widget-customer-result-to-content.png",
+      "sha256": "c49d07edf64f5f7481955ea77b5b79e5339ed980859f44100ac616ebdf2f4b95"
+    },
+    {
+      "state": "375/widget-customer-result-to-content-full",
+      "reviewed": "9b864a91efa5b61ab5a02ecaf1b5216e0e54ce5ea324d5fbfaf970819ccf2d68",
+      "f2WithOriginalHeader": "9b864a91efa5b61ab5a02ecaf1b5216e0e54ce5ea324d5fbfaf970819ccf2d68",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "375/widget-wave-handcrafted-voice-check-waiting",
+      "reviewed": "8359282a079821df87b0b869975e0cf892b98d16e616a720403a68942c59326b",
+      "f2WithOriginalHeader": "8359282a079821df87b0b869975e0cf892b98d16e616a720403a68942c59326b",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "375/widget-wave-handcrafted-voice-check",
+      "reviewed": "86dcaa3c890889fd8728e621f4c6a0f363e37953c5184183a905a7d6a4a17a6f",
+      "f2WithOriginalHeader": "86dcaa3c890889fd8728e621f4c6a0f363e37953c5184183a905a7d6a4a17a6f",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/widget-wave-handcrafted-voice-check.png",
+      "sha256": "4915d0c9c7bf78547741ca835fd50ff484f1a0a87c0ee82982ba545a5021a37e"
+    },
+    {
+      "state": "375/widget-wave-handcrafted-voice-check-full",
+      "reviewed": "4758655969a905f5fef168986f1df672a0992bccc2b20f1bfdce631918fb6e0c",
+      "f2WithOriginalHeader": "4758655969a905f5fef168986f1df672a0992bccc2b20f1bfdce631918fb6e0c",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "375/widget-wave-craft-content-improver-waiting",
+      "reviewed": "8359282a079821df87b0b869975e0cf892b98d16e616a720403a68942c59326b",
+      "f2WithOriginalHeader": "8359282a079821df87b0b869975e0cf892b98d16e616a720403a68942c59326b",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "375/widget-wave-craft-content-improver",
+      "reviewed": "33e0f071f1dec70643c5cec91777fbf96f189b79f4ba404eca39820652f20817",
+      "f2WithOriginalHeader": "33e0f071f1dec70643c5cec91777fbf96f189b79f4ba404eca39820652f20817",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "375/widget-wave-craft-content-improver.png",
+      "sha256": "a2b92662e8668dc597282f231895cce0230bc6bfcb24be5c0fed640c9b094734"
+    },
+    {
+      "state": "375/widget-wave-craft-content-improver-full",
+      "reviewed": "2f954100ab31cd22476727eee4be977a4366d50fd890f6bd1a55529e4e347a56",
+      "f2WithOriginalHeader": "2f954100ab31cd22476727eee4be977a4366d50fd890f6bd1a55529e4e347a56",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/404",
+      "reviewed": "0b41b070dbabd3f9ccdd905c632488108317cb173f174073bed92ba3005a59cf",
+      "f2WithOriginalHeader": "0b41b070dbabd3f9ccdd905c632488108317cb173f174073bed92ba3005a59cf",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/404.png",
+      "sha256": "5fa150a2db07096625787e896403ab8a4200879b612e1d0a185d5e48bc55d607"
+    },
+    {
+      "state": "1440/connect",
+      "reviewed": "270392a64ac045950cb6a522789cfebce481741a57dff2633e1c83fd7c5f4a80",
+      "f2WithOriginalHeader": "270392a64ac045950cb6a522789cfebce481741a57dff2633e1c83fd7c5f4a80",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/connect.png",
+      "sha256": "4cc490205fbfb82a8b46eadd83840088387e917bf7068def9614a91f31de4103"
+    },
+    {
+      "state": "1440/docs",
+      "reviewed": "7e5fa1e5ab772c69ee9d2ca09af517d6e1b77fd83daaea7b2b63e181ea462fa1",
+      "f2WithOriginalHeader": "7e5fa1e5ab772c69ee9d2ca09af517d6e1b77fd83daaea7b2b63e181ea462fa1",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/docs.png",
+      "sha256": "7d8fa97b7a68b642e53fec993ad5d736b0c3420734d0abef2449b406494b2682"
+    },
+    {
+      "state": "1440/faq",
+      "reviewed": "8a79608316bf1ed6a310b1ea84a356561810d6338adae6304d34795fec67e451",
+      "f2WithOriginalHeader": "8a79608316bf1ed6a310b1ea84a356561810d6338adae6304d34795fec67e451",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/faq.png",
+      "sha256": "6eb608f98524cae8954933d7a1b2ca799b49e04b925f15d4eacb0ceb0a6ee02a"
+    },
+    {
+      "state": "1440/home-consent",
+      "reviewed": "a687c8801d9678e5e503889e59c9fca32706de985ec2cbe0e42253a6573286d6",
+      "f2WithOriginalHeader": "a687c8801d9678e5e503889e59c9fca32706de985ec2cbe0e42253a6573286d6",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/home-consent.png",
+      "sha256": "7dcc43742c5cb0297eae68c7656f547c9647c625311363d58da195d83859f7aa"
+    },
+    {
+      "state": "1440/home",
+      "reviewed": "5da7733759969adbc7af8e3c56332502438df276bbcde05ed7261d52a9a4db80",
+      "f2WithOriginalHeader": "5da7733759969adbc7af8e3c56332502438df276bbcde05ed7261d52a9a4db80",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/home.png",
+      "sha256": "d6dd2038abca64466f29998b6f45b6af86845ab84fd39321dab5c9da002809b8"
+    },
+    {
+      "state": "1440/home-assistant",
+      "reviewed": "eb2b429dd009a27360a9092807c6aa89eeb0c469cd59f730ec2a44440e1826e2",
+      "f2WithOriginalHeader": "eb2b429dd009a27360a9092807c6aa89eeb0c469cd59f730ec2a44440e1826e2",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/home-assistant.png",
+      "sha256": "8d632d2eb460b291bfce36665b88f4ec3f31b66ad73207cceb1c7780ace02849"
+    },
+    {
+      "state": "1440/home-selected",
+      "reviewed": "bd522e3111c8e86e0bfcde93d0243b09e2b49f82e369495f2a62ec60114cb32e",
+      "f2WithOriginalHeader": "bd522e3111c8e86e0bfcde93d0243b09e2b49f82e369495f2a62ec60114cb32e",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/privacy",
+      "reviewed": "7ee31b7ecbed8c737067f2328dc6f34bdfe3dcca64100d849524ae9aa068e5be",
+      "f2WithOriginalHeader": "7ee31b7ecbed8c737067f2328dc6f34bdfe3dcca64100d849524ae9aa068e5be",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/privacy.png",
+      "sha256": "669fa77f51b9dd5d7e6434f5455f65af14a91b8a1e022f07e5d4b2915412bec2"
+    },
+    {
+      "state": "1440/terms",
+      "reviewed": "b56e028a4dc2bc705efbe6091293fdd10aa771ef6634b288e3df075cddce7218",
+      "f2WithOriginalHeader": "b56e028a4dc2bc705efbe6091293fdd10aa771ef6634b288e3df075cddce7218",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/terms.png",
+      "sha256": "7c688492db13322ee79f2389d0cea58d88cd61818ccbcb7c0b64f1e9c8c623b8"
+    },
+    {
+      "state": "1440/tools-case-study-generator",
+      "reviewed": "cad96dba6ae40161a50c65ac77bbbbe2f11163c883fc1ed043c0e0242cf600b2",
+      "f2WithOriginalHeader": "cad96dba6ae40161a50c65ac77bbbbe2f11163c883fc1ed043c0e0242cf600b2",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/tools-case-study-generator.png",
+      "sha256": "e324e63e5c5b843ff2375c155d610caa80c11769dfaaf527dcaf9e2d0cb38a2f"
+    },
+    {
+      "state": "1440/tools-content-repurposer",
+      "reviewed": "8635740322a1608077eacf6a1562e610d1a01100e863334e7a27b308743ce552",
+      "f2WithOriginalHeader": "8635740322a1608077eacf6a1562e610d1a01100e863334e7a27b308743ce552",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/tools-content-repurposer.png",
+      "sha256": "2562f97943c75554b8287ae08642def2e77071123820ecb5bd6828dcd7f761a0"
+    },
+    {
+      "state": "1440/tools-content-repurposer-assistant",
+      "reviewed": "462271718674c6d4ab4ec4944988b2ec5521227cb0a7dccf134d698f9f7e0537",
+      "f2WithOriginalHeader": "462271718674c6d4ab4ec4944988b2ec5521227cb0a7dccf134d698f9f7e0537",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/tools-content-repurposer-assistant.png",
+      "sha256": "86db57c7e388005ca3e1cef236afc20e4709107f0e8891a3c567b9cd06bfe578"
+    },
+    {
+      "state": "1440/tools-content-repurposer-selected",
+      "reviewed": "642ca00bd75477049efc875aa8ad8e3a41758e24405d89442a63b55af69284c2",
+      "f2WithOriginalHeader": "642ca00bd75477049efc875aa8ad8e3a41758e24405d89442a63b55af69284c2",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/tools-craft-content-improver",
+      "reviewed": "41f53309c5ad26586d9c7edcb529c5cc1ab158c69b9282ea606edf44e1d01439",
+      "f2WithOriginalHeader": "41f53309c5ad26586d9c7edcb529c5cc1ab158c69b9282ea606edf44e1d01439",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/tools-craft-content-improver.png",
+      "sha256": "e88148599e1935a0ed7493c59c7478f70368613f680439efe7544d98ef5a191f"
+    },
+    {
+      "state": "1440/tools-customer-result-to-content",
+      "reviewed": "3cf1f82b3f63ea92a8e4f2c404fa6834d196c52fc33534407553ac2781c5b438",
+      "f2WithOriginalHeader": "3cf1f82b3f63ea92a8e4f2c404fa6834d196c52fc33534407553ac2781c5b438",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/tools-customer-result-to-content.png",
+      "sha256": "7491ade514004ef9bef5a135dbe33152ca9c2816e0bd681a23b50f5ac9eab8c9"
+    },
+    {
+      "state": "1440/tools-newsletter-builder",
+      "reviewed": "0b6dced1568ea7dac0fc8c3cc7bb9ab6d487a642dc4c681186f969d7ba89eb31",
+      "f2WithOriginalHeader": "0b6dced1568ea7dac0fc8c3cc7bb9ab6d487a642dc4c681186f969d7ba89eb31",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/tools-newsletter-builder.png",
+      "sha256": "909878765c0fabfa9a45b7ba281066b2c0f70b365b40be12e5584ff8070bfe54"
+    },
+    {
+      "state": "1440/tools-sales-enablement-content",
+      "reviewed": "b75a18be7d6f7ac2a56ab87579ca08d85982749d070845864329128665d3ef08",
+      "f2WithOriginalHeader": "b75a18be7d6f7ac2a56ab87579ca08d85982749d070845864329128665d3ef08",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/tools-sales-enablement-content.png",
+      "sha256": "db3593b335217bd2a579fd82bd48ea81d97e2aae3af357d7bf9b515a51c04a31"
+    },
+    {
+      "state": "1440/tools-testimonial-capture",
+      "reviewed": "bd182a08ab0d9b4932753aa30129e95fda263c720ed0ab240e80853c8a3a652e",
+      "f2WithOriginalHeader": "bd182a08ab0d9b4932753aa30129e95fda263c720ed0ab240e80853c8a3a652e",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/tools-testimonial-capture.png",
+      "sha256": "822aa843f8cee2f2611377a306f30aba50419713cd18ddf88999e26ef4ee9a2a"
+    },
+    {
+      "state": "1440/tools-thought-leadership-series",
+      "reviewed": "a02200fb224eef592ad1599eb9520e2e0d5f1b0b159a902dee6c3c4888351271",
+      "f2WithOriginalHeader": "a02200fb224eef592ad1599eb9520e2e0d5f1b0b159a902dee6c3c4888351271",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/tools-thought-leadership-series.png",
+      "sha256": "5309d933289e965cf8c4e2b036e41f935e8ab7b2f85dcd05fc4d01e1fa113b78"
+    },
+    {
+      "state": "1440/tools-webinar-script",
+      "reviewed": "4c82b2d8fbbc65ce549c6f4d3f8455393ac00eb32e4b1b151d5e7195df78a54b",
+      "f2WithOriginalHeader": "4c82b2d8fbbc65ce549c6f4d3f8455393ac00eb32e4b1b151d5e7195df78a54b",
+      "marks": 2,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/tools-webinar-script.png",
+      "sha256": "9b12be73ba1dcc6325ae911cd0a60b3a25dccfafb0a21e2aaeafab1d0bdc166f"
+    },
+    {
+      "state": "1440/widget-content-repurposer-waiting",
+      "reviewed": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "f2WithOriginalHeader": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/widget-content-repurposer",
+      "reviewed": "c7a5e8852a39312bc9a06fcf0ad9a3a31bb806f8cf4b782c5cc42e597c0ac160",
+      "f2WithOriginalHeader": "c7a5e8852a39312bc9a06fcf0ad9a3a31bb806f8cf4b782c5cc42e597c0ac160",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/widget-content-repurposer.png",
+      "sha256": "fc976583c5391d43e16ec2eaff17eb5b1e7b21cb53b0913108faa28d7449ecca"
+    },
+    {
+      "state": "1440/widget-content-repurposer-full",
+      "reviewed": "c7a5e8852a39312bc9a06fcf0ad9a3a31bb806f8cf4b782c5cc42e597c0ac160",
+      "f2WithOriginalHeader": "c7a5e8852a39312bc9a06fcf0ad9a3a31bb806f8cf4b782c5cc42e597c0ac160",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/widget-craft-content-improver-waiting",
+      "reviewed": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "f2WithOriginalHeader": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/widget-craft-content-improver",
+      "reviewed": "662230588cc8724ef7f273dc19c2d1c9e18206c0f8852c2803d6c268d04247ae",
+      "f2WithOriginalHeader": "662230588cc8724ef7f273dc19c2d1c9e18206c0f8852c2803d6c268d04247ae",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/widget-craft-content-improver.png",
+      "sha256": "d43a729cd58c7260e3e2ceb15a754fce8add355f540e70bdb0cb82d867655f66"
+    },
+    {
+      "state": "1440/widget-craft-content-improver-full",
+      "reviewed": "662230588cc8724ef7f273dc19c2d1c9e18206c0f8852c2803d6c268d04247ae",
+      "f2WithOriginalHeader": "662230588cc8724ef7f273dc19c2d1c9e18206c0f8852c2803d6c268d04247ae",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/widget-customer-result-to-content-waiting",
+      "reviewed": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "f2WithOriginalHeader": "13159766a4ec8078412b88b5cdc10fe417aa4d22a05d4b52fe71219ebf0f0110",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/widget-customer-result-to-content",
+      "reviewed": "9b864a91efa5b61ab5a02ecaf1b5216e0e54ce5ea324d5fbfaf970819ccf2d68",
+      "f2WithOriginalHeader": "9b864a91efa5b61ab5a02ecaf1b5216e0e54ce5ea324d5fbfaf970819ccf2d68",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/widget-customer-result-to-content.png",
+      "sha256": "fb9d552cda7a09447c9a03a5702fdda15083c6e55e05df917e3c4e85ec7bdd92"
+    },
+    {
+      "state": "1440/widget-customer-result-to-content-full",
+      "reviewed": "9b864a91efa5b61ab5a02ecaf1b5216e0e54ce5ea324d5fbfaf970819ccf2d68",
+      "f2WithOriginalHeader": "9b864a91efa5b61ab5a02ecaf1b5216e0e54ce5ea324d5fbfaf970819ccf2d68",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/widget-wave-handcrafted-voice-check-waiting",
+      "reviewed": "8359282a079821df87b0b869975e0cf892b98d16e616a720403a68942c59326b",
+      "f2WithOriginalHeader": "8359282a079821df87b0b869975e0cf892b98d16e616a720403a68942c59326b",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/widget-wave-handcrafted-voice-check",
+      "reviewed": "86dcaa3c890889fd8728e621f4c6a0f363e37953c5184183a905a7d6a4a17a6f",
+      "f2WithOriginalHeader": "86dcaa3c890889fd8728e621f4c6a0f363e37953c5184183a905a7d6a4a17a6f",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/widget-wave-handcrafted-voice-check.png",
+      "sha256": "3249c880a111c32809d0a34242625338445c5e12cb385b17bc46fb7d5fa83dd1"
+    },
+    {
+      "state": "1440/widget-wave-handcrafted-voice-check-full",
+      "reviewed": "4758655969a905f5fef168986f1df672a0992bccc2b20f1bfdce631918fb6e0c",
+      "f2WithOriginalHeader": "4758655969a905f5fef168986f1df672a0992bccc2b20f1bfdce631918fb6e0c",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/widget-wave-craft-content-improver-waiting",
+      "reviewed": "8359282a079821df87b0b869975e0cf892b98d16e616a720403a68942c59326b",
+      "f2WithOriginalHeader": "8359282a079821df87b0b869975e0cf892b98d16e616a720403a68942c59326b",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    },
+    {
+      "state": "1440/widget-wave-craft-content-improver",
+      "reviewed": "33e0f071f1dec70643c5cec91777fbf96f189b79f4ba404eca39820652f20817",
+      "f2WithOriginalHeader": "33e0f071f1dec70643c5cec91777fbf96f189b79f4ba404eca39820652f20817",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0,
+      "capture": "1440/widget-wave-craft-content-improver.png",
+      "sha256": "c78f1a346c88b3aa6574ed4ec94c5c28e34e720e57641ca85741934f6f09ba85"
+    },
+    {
+      "state": "1440/widget-wave-craft-content-improver-full",
+      "reviewed": "2f954100ab31cd22476727eee4be977a4366d50fd890f6bd1a55529e4e347a56",
+      "f2WithOriginalHeader": "2f954100ab31cd22476727eee4be977a4366d50fd890f6bd1a55529e4e347a56",
+      "marks": 1,
+      "coveredCharactersBefore": 0,
+      "coveredCharactersAfter": 0
+    }
+  ],
+  "contrast": {
+    "#FBF7F1/#1D1416": 16.91,
+    "#FFFFFF/#C1121F": 6.22,
+    "#FFFDF9/#641220": 12.53,
+    "#1D1416/#FFFDF9": 17.76,
+    "#641220/#FFFDF9": 12.53,
+    "#5A4B4E/#FFFDF9": 8.1,
+    "#641220/#F2C6BF": 8.25,
+    "#641220/#F8E1DA": 10.17,
+    "#641220/#F3F0EB": 11.2,
+    "#641220/#D8E8EE": 10.12,
+    "#1D1416/#F2C6BF": 11.69,
+    "#1D1416/#F8E1DA": 14.41,
+    "#1D1416/#F3F0EB": 15.87,
+    "#1D1416/#D8E8EE": 14.35,
+    "#641220/#F3EADF": 10.7,
+    "#1D1416/#FBF7F1": 16.91,
+    "#641220/#FBF7F1": 11.93,
+    "#1D1416/#F3EADF": 15.16,
+    "#5A4B4E/#F3EADF": 6.92,
+    "#5A4B4E/#F2C6BF": 5.33,
+    "#5A4B4E/#F8E1DA": 6.57,
+    "#5A4B4E/#F3F0EB": 7.24,
+    "#5A4B4E/#D8E8EE": 6.54,
+    "#5A4B4E/#FBF7F1": 7.71,
+    "#4D0D18/#F8E1DA": 12.1,
+    "#4D0D18/#FFFDF9": 14.91,
+    "#FFFDF9/#4D0D18": 14.91
+  }
+}

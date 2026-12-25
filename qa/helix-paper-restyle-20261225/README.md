@@ -1,6 +1,6 @@
 # Helix Paper review for CRAFT Content
 
-**[Read the F1 findings, verification and screenshots](f1/README.md)** for the current branch. The original review below records the earlier implementation at `073ef096`. F1 supersedes its mark, widget navigation, role button and hidden notice findings.
+**[Read the F2 review and current screenshots](f2/README.md)** for the latest branch. The [F1 review](f1/README.md) and the original comparison below are historical. F2 supersedes the earlier widget navigation, accent colours and screenshots.
 
 The comparison uses release `6b82f4b67fdde8a7c97498cf8eaa2f0892dae8f2` and the application files in `6a2256d392741591461c062e3972115719409e5c`. The [file manifest](files.txt) lists the application, generator and test changes. The review files are outside the app and npm package.
 

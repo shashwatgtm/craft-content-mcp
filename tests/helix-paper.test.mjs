@@ -138,3 +138,13 @@ test('G3 role choices are underlined until selected', () => {
   assert.match(rules('.roles button:hover'), /color: var\(--hover\);/);
   assert.match(rules('.roles button[aria-pressed=true]'), /background: var\(--ox\); color: var\(--cream\); text-decoration: none;/);
 });
+
+test('M1 mobile audience lines reserve the launcher width', () => {
+  const css = read('public/assets/helix-look.css');
+  const rule = css.match(/@media \(max-width: 767px\) \{\s*\.hx-look \.hero \.hx-for, \.hx-look \.hero \.sub \{ padding-inline-end: (\d+)px; \}/);
+  assert.ok(rule && Number(rule[1]) + 16 >= 44, 'allow for the tab after the minimum page gutter');
+  for (const tool of ['sales-enablement-content','thought-leadership-series']) {
+    const {document} = parseHTML(read('public/tools/' + tool + '/index.html'));
+    assert.ok(document.querySelector('.hx-look .hero .hx-for'), tool);
+  }
+});

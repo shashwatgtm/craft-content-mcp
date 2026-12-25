@@ -892,3 +892,8 @@ html.hx-look .gd-hub .gd-filter.lk-shut:hover .gd-pills input:checked + label sp
   .hero-grid > .hx10-split-text { display: flex; flex-direction: column; }
   .hero-grid > .hx10-split-text > .hx10-actions, .hero-grid > .hx10-split-text > .ctas { order: -1; margin-top: 4px; margin-bottom: 18px; }
 }
+
+/* Keep hero copy clear of the fixed 44px assistant tab on phones. */
+@media (max-width: 767px) {
+  .hx-look .hero .hx-for, .hx-look .hero .sub { padding-inline-end: 32px; }
+}

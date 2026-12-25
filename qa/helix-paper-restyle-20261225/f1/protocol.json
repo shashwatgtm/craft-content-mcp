@@ -1,0 +1,563 @@
+{
+  "reviewed": "073ef096f9818894ee818f4dc48b7593d1233791",
+  "application": "401f53b71a3b39affadc0860f12ef59fb6fc6476",
+  "method": "Compared full stdio listing response lines with matching request IDs, ordered text blocks and complete JSON answers. Each matching answer hash covers one batch of JSON arrays of text blocks separated by newlines. The current profile used three batches. Repeated requests are included.",
+  "totals": {
+    "answers": 10664,
+    "fixture": 130,
+    "HTTP": 7118,
+    "success": 6499,
+    "refusals": 4165,
+    "probe": 98,
+    "refusedProbes": 98,
+    "suite": 10436,
+    "InMemoryTransport": 2884,
+    "StdioServerTransport": 662
+  },
+  "different": 0,
+  "metadataChanges": [],
+  "canonicalHTML": {
+    "ui://helix/results/v1.html": {
+      "before": "f1483df10f6f390dc7e2be6c310125f61ee1bbf1a618975fb6b5a2c7a676704a",
+      "after": "841cd27c2f01e142d9dde48fb034beaabf15a8a8ea678492de5b664246a8e888"
+    },
+    "ui://helix/results/chains/v1.html": {
+      "before": "3aa04599b4beae24ff582379849be1afb1f610aa0a2826b794c6a76842c553ce",
+      "after": "898a4598162ea201c677e1ad87dea405eba252729ab391c62e25229758333882"
+    },
+    "ui://helix/handcrafted_voice_check/v1.html": {
+      "before": "2a701f963ce77e243d6453b373d191818f60471639ef382711db8d74a834cdfd",
+      "after": "4f935ca6be10cbcc89940e734d6030a966f60272d7ae51e7a38167f0efd2a552"
+    },
+    "ui://helix/craft_content_improver/v1.html": {
+      "before": "2a701f963ce77e243d6453b373d191818f60471639ef382711db8d74a834cdfd",
+      "after": "4f935ca6be10cbcc89940e734d6030a966f60272d7ae51e7a38167f0efd2a552"
+    }
+  },
+  "aliasChecksPerBuild": 342,
+  "rejectedURIsPerBuild": 10,
+  "builds": [
+    {
+      "base": {
+        "profile": "current",
+        "payload": "meta",
+        "domainEnabled": false,
+        "buildHash": "4f821ad44001"
+      },
+      "f1": {
+        "profile": "current",
+        "payload": "meta",
+        "domainEnabled": false,
+        "buildHash": "ea7d11663068"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "c3ff6bfce2cd35b1ce8df7c86522ccc01c82443f4250b0cc79dc11c6383e17d1",
+        "resources/list": "f64a15ff8f47b57ace38a5292919bafd2b42bae48d7e863fade2a7d4fa890e4b"
+      },
+      "toolsList": {
+        "bytes": 35729,
+        "sha256": "3269eb78fe3bdb104e1bcdcb58b16a1e57d4171c8e60cc85e3f65f077457e575"
+      },
+      "resourcesList": {
+        "bytes": 1017,
+        "sha256": "9d557a286eff0da3ef6447d013c490064752fc49881a2a36491c3872d92a4c20"
+      },
+      "listedUris": [
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 9514,
+        "fixture": 28,
+        "HTTP": 6953,
+        "success": 6066,
+        "refusals": 3448,
+        "probe": 35,
+        "refusedProbes": 35,
+        "suite": 9451,
+        "InMemoryTransport": 1899,
+        "StdioServerTransport": 662
+      },
+      "matchingTextHashes": [
+        "e58a1b60f9b8e753a59cba933891a6f6f5e30d43a7d1441cb6ee2281bda28e7c",
+        "f41ae8ec006747793593316b508aba778e12ccba6b329e3905f4108d826f2dcf",
+        "d878a590dc46933b5274f4a0d488672aa8af353b245bac68dcb7c75e019309c7"
+      ],
+      "differences": []
+    },
+    {
+      "base": {
+        "profile": "wave",
+        "payload": "meta",
+        "domainEnabled": false,
+        "buildHash": "71c499189140"
+      },
+      "f1": {
+        "profile": "wave",
+        "payload": "meta",
+        "domainEnabled": false,
+        "buildHash": "e9c6d5c0bc67"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "d991c617bcfb76d80ae4cc4e9851052b9e96e40fbef69f574515624a54d0fbca",
+        "resources/list": "65e8296574ef7395e7da62a2ced455f7e9cc1a900849159aaf0080bde12eaebb"
+      },
+      "toolsList": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "resourcesList": {
+        "bytes": 1397,
+        "sha256": "0be4134e58dc6c5080447e1a91d936aad8e5f549025e148da23e38af06ad28f9"
+      },
+      "listedUris": [
+        "ui://helix/handcrafted_voice_check/v1.html",
+        "ui://helix/craft_content_improver/v1.html",
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 808,
+        "fixture": 22,
+        "HTTP": 31,
+        "success": 268,
+        "probe": 9,
+        "refusals": 540,
+        "refusedProbes": 9,
+        "suite": 777,
+        "InMemoryTransport": 777
+      },
+      "matchingTextHashes": [
+        "24d92c9bdd714a0e293bfe0cb9d3179b22f341335d8e427e1accd87c42f4d073"
+      ],
+      "differences": []
+    },
+    {
+      "base": {
+        "profile": "wave",
+        "payload": "meta",
+        "domainEnabled": true,
+        "buildHash": "1670c7a08cb4"
+      },
+      "f1": {
+        "profile": "wave",
+        "payload": "meta",
+        "domainEnabled": true,
+        "buildHash": "d715f338708c"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "d991c617bcfb76d80ae4cc4e9851052b9e96e40fbef69f574515624a54d0fbca",
+        "resources/list": "c79c32f94dc91822e5a21a875300a460cf19462e3c9529eb7fb9e310d7dbd9ab"
+      },
+      "toolsList": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "resourcesList": {
+        "bytes": 1502,
+        "sha256": "05167028284de70d9c83300d5da4ac7806f6ed416ee49fd96dd66e828300cc30"
+      },
+      "listedUris": [
+        "ui://helix/handcrafted_voice_check/v1.html",
+        "ui://helix/craft_content_improver/v1.html",
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 2,
+        "fixture": 2,
+        "HTTP": 2,
+        "success": 2
+      },
+      "matchingTextHashes": [
+        "46f639e084a1302fafc26e584406e7d0cd14a43c023a0818b398cacdd985a59c"
+      ],
+      "differences": []
+    },
+    {
+      "base": {
+        "profile": "wave",
+        "payload": "full",
+        "domainEnabled": false,
+        "buildHash": "c010069c555b"
+      },
+      "f1": {
+        "profile": "wave",
+        "payload": "full",
+        "domainEnabled": false,
+        "buildHash": "45e919c696f7"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "d991c617bcfb76d80ae4cc4e9851052b9e96e40fbef69f574515624a54d0fbca",
+        "resources/list": "65e8296574ef7395e7da62a2ced455f7e9cc1a900849159aaf0080bde12eaebb"
+      },
+      "toolsList": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "resourcesList": {
+        "bytes": 1397,
+        "sha256": "0be4134e58dc6c5080447e1a91d936aad8e5f549025e148da23e38af06ad28f9"
+      },
+      "listedUris": [
+        "ui://helix/handcrafted_voice_check/v1.html",
+        "ui://helix/craft_content_improver/v1.html",
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 229,
+        "fixture": 22,
+        "HTTP": 22,
+        "success": 106,
+        "suite": 207,
+        "InMemoryTransport": 207,
+        "refusals": 123
+      },
+      "matchingTextHashes": [
+        "b96aca52a55bdfb21910e5f9d6cc248892b21c9b37b7a5e6c7eaae470c0d110e"
+      ],
+      "differences": []
+    },
+    {
+      "base": {
+        "profile": "wave",
+        "payload": "full",
+        "domainEnabled": true,
+        "buildHash": "dd0b2a692c4e"
+      },
+      "f1": {
+        "profile": "wave",
+        "payload": "full",
+        "domainEnabled": true,
+        "buildHash": "ae344d89b609"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "d991c617bcfb76d80ae4cc4e9851052b9e96e40fbef69f574515624a54d0fbca",
+        "resources/list": "c79c32f94dc91822e5a21a875300a460cf19462e3c9529eb7fb9e310d7dbd9ab"
+      },
+      "toolsList": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "resourcesList": {
+        "bytes": 1502,
+        "sha256": "05167028284de70d9c83300d5da4ac7806f6ed416ee49fd96dd66e828300cc30"
+      },
+      "listedUris": [
+        "ui://helix/handcrafted_voice_check/v1.html",
+        "ui://helix/craft_content_improver/v1.html",
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 2,
+        "fixture": 2,
+        "HTTP": 2,
+        "success": 2
+      },
+      "matchingTextHashes": [
+        "46f639e084a1302fafc26e584406e7d0cd14a43c023a0818b398cacdd985a59c"
+      ],
+      "differences": []
+    },
+    {
+      "base": {
+        "profile": "slice",
+        "payload": "meta",
+        "domainEnabled": false,
+        "buildHash": "918dff5e5844"
+      },
+      "f1": {
+        "profile": "slice",
+        "payload": "meta",
+        "domainEnabled": false,
+        "buildHash": "74e4b54a5699"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "293bc94dde02f9f49822a86525ca39db0da4e8e807b71db538b6b916b2ee241d",
+        "resources/list": "f64a15ff8f47b57ace38a5292919bafd2b42bae48d7e863fade2a7d4fa890e4b"
+      },
+      "toolsList": {
+        "bytes": 35616,
+        "sha256": "b82c10589ceb30683daaedaa92bfa6228da7e6a69a0c57d402abafaeed196573"
+      },
+      "resourcesList": {
+        "bytes": 1017,
+        "sha256": "9d557a286eff0da3ef6447d013c490064752fc49881a2a36491c3872d92a4c20"
+      },
+      "listedUris": [
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 1,
+        "suite": 1,
+        "InMemoryTransport": 1,
+        "success": 1
+      },
+      "matchingTextHashes": [
+        "e5650a05297706fa238daeaf4a48049fe526b599b4a545effc675b9b8cd0c933"
+      ],
+      "differences": []
+    },
+    {
+      "base": {
+        "profile": "current",
+        "payload": "meta",
+        "domainEnabled": true,
+        "buildHash": "fe33b05c8c44"
+      },
+      "f1": {
+        "profile": "current",
+        "payload": "meta",
+        "domainEnabled": true,
+        "buildHash": "0f1ae6723f40"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "c3ff6bfce2cd35b1ce8df7c86522ccc01c82443f4250b0cc79dc11c6383e17d1",
+        "resources/list": "03d35492116f547c718ef12be344421d714fd832f743c542f5417910344116a0"
+      },
+      "toolsList": {
+        "bytes": 35729,
+        "sha256": "3269eb78fe3bdb104e1bcdcb58b16a1e57d4171c8e60cc85e3f65f077457e575"
+      },
+      "resourcesList": {
+        "bytes": 1122,
+        "sha256": "fdd1840c5f443823c1473f7c7139c11ae763032f64800d260eb390e6f71282e5"
+      },
+      "listedUris": [
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 18,
+        "fixture": 9,
+        "HTTP": 18,
+        "success": 9,
+        "probe": 9,
+        "refusals": 9,
+        "refusedProbes": 9
+      },
+      "matchingTextHashes": [
+        "769d06d209b6762f7f504994fd4ad81bd3a0e1ca83acce0029bf0248519be3c8"
+      ],
+      "differences": []
+    },
+    {
+      "base": {
+        "profile": "current",
+        "payload": "full",
+        "domainEnabled": false,
+        "buildHash": "f46892f66c84"
+      },
+      "f1": {
+        "profile": "current",
+        "payload": "full",
+        "domainEnabled": false,
+        "buildHash": "38a782ac714a"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "c3ff6bfce2cd35b1ce8df7c86522ccc01c82443f4250b0cc79dc11c6383e17d1",
+        "resources/list": "f64a15ff8f47b57ace38a5292919bafd2b42bae48d7e863fade2a7d4fa890e4b"
+      },
+      "toolsList": {
+        "bytes": 35729,
+        "sha256": "3269eb78fe3bdb104e1bcdcb58b16a1e57d4171c8e60cc85e3f65f077457e575"
+      },
+      "resourcesList": {
+        "bytes": 1017,
+        "sha256": "9d557a286eff0da3ef6447d013c490064752fc49881a2a36491c3872d92a4c20"
+      },
+      "listedUris": [
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 18,
+        "fixture": 9,
+        "HTTP": 18,
+        "success": 9,
+        "probe": 9,
+        "refusals": 9,
+        "refusedProbes": 9
+      },
+      "matchingTextHashes": [
+        "769d06d209b6762f7f504994fd4ad81bd3a0e1ca83acce0029bf0248519be3c8"
+      ],
+      "differences": []
+    },
+    {
+      "base": {
+        "profile": "current",
+        "payload": "full",
+        "domainEnabled": true,
+        "buildHash": "7e3230cd8323"
+      },
+      "f1": {
+        "profile": "current",
+        "payload": "full",
+        "domainEnabled": true,
+        "buildHash": "13ca710afc95"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "c3ff6bfce2cd35b1ce8df7c86522ccc01c82443f4250b0cc79dc11c6383e17d1",
+        "resources/list": "03d35492116f547c718ef12be344421d714fd832f743c542f5417910344116a0"
+      },
+      "toolsList": {
+        "bytes": 35729,
+        "sha256": "3269eb78fe3bdb104e1bcdcb58b16a1e57d4171c8e60cc85e3f65f077457e575"
+      },
+      "resourcesList": {
+        "bytes": 1122,
+        "sha256": "fdd1840c5f443823c1473f7c7139c11ae763032f64800d260eb390e6f71282e5"
+      },
+      "listedUris": [
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 18,
+        "fixture": 9,
+        "HTTP": 18,
+        "success": 9,
+        "probe": 9,
+        "refusals": 9,
+        "refusedProbes": 9
+      },
+      "matchingTextHashes": [
+        "769d06d209b6762f7f504994fd4ad81bd3a0e1ca83acce0029bf0248519be3c8"
+      ],
+      "differences": []
+    },
+    {
+      "base": {
+        "profile": "slice",
+        "payload": "meta",
+        "domainEnabled": true,
+        "buildHash": "dd7e70d42608"
+      },
+      "f1": {
+        "profile": "slice",
+        "payload": "meta",
+        "domainEnabled": true,
+        "buildHash": "d9dce16b4915"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "293bc94dde02f9f49822a86525ca39db0da4e8e807b71db538b6b916b2ee241d",
+        "resources/list": "03d35492116f547c718ef12be344421d714fd832f743c542f5417910344116a0"
+      },
+      "toolsList": {
+        "bytes": 35616,
+        "sha256": "b82c10589ceb30683daaedaa92bfa6228da7e6a69a0c57d402abafaeed196573"
+      },
+      "resourcesList": {
+        "bytes": 1122,
+        "sha256": "fdd1840c5f443823c1473f7c7139c11ae763032f64800d260eb390e6f71282e5"
+      },
+      "listedUris": [
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 18,
+        "fixture": 9,
+        "HTTP": 18,
+        "success": 9,
+        "probe": 9,
+        "refusals": 9,
+        "refusedProbes": 9
+      },
+      "matchingTextHashes": [
+        "769d06d209b6762f7f504994fd4ad81bd3a0e1ca83acce0029bf0248519be3c8"
+      ],
+      "differences": []
+    },
+    {
+      "base": {
+        "profile": "slice",
+        "payload": "full",
+        "domainEnabled": false,
+        "buildHash": "2cdb507562a1"
+      },
+      "f1": {
+        "profile": "slice",
+        "payload": "full",
+        "domainEnabled": false,
+        "buildHash": "6b2cb5860383"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "293bc94dde02f9f49822a86525ca39db0da4e8e807b71db538b6b916b2ee241d",
+        "resources/list": "f64a15ff8f47b57ace38a5292919bafd2b42bae48d7e863fade2a7d4fa890e4b"
+      },
+      "toolsList": {
+        "bytes": 35616,
+        "sha256": "b82c10589ceb30683daaedaa92bfa6228da7e6a69a0c57d402abafaeed196573"
+      },
+      "resourcesList": {
+        "bytes": 1017,
+        "sha256": "9d557a286eff0da3ef6447d013c490064752fc49881a2a36491c3872d92a4c20"
+      },
+      "listedUris": [
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 18,
+        "fixture": 9,
+        "HTTP": 18,
+        "success": 9,
+        "probe": 9,
+        "refusals": 9,
+        "refusedProbes": 9
+      },
+      "matchingTextHashes": [
+        "769d06d209b6762f7f504994fd4ad81bd3a0e1ca83acce0029bf0248519be3c8"
+      ],
+      "differences": []
+    },
+    {
+      "base": {
+        "profile": "slice",
+        "payload": "full",
+        "domainEnabled": true,
+        "buildHash": "ad18fe4a3691"
+      },
+      "f1": {
+        "profile": "slice",
+        "payload": "full",
+        "domainEnabled": true,
+        "buildHash": "46b802dd7cbf"
+      },
+      "stdioListLineSha256": {
+        "tools/list": "293bc94dde02f9f49822a86525ca39db0da4e8e807b71db538b6b916b2ee241d",
+        "resources/list": "03d35492116f547c718ef12be344421d714fd832f743c542f5417910344116a0"
+      },
+      "toolsList": {
+        "bytes": 35616,
+        "sha256": "b82c10589ceb30683daaedaa92bfa6228da7e6a69a0c57d402abafaeed196573"
+      },
+      "resourcesList": {
+        "bytes": 1122,
+        "sha256": "fdd1840c5f443823c1473f7c7139c11ae763032f64800d260eb390e6f71282e5"
+      },
+      "listedUris": [
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 18,
+        "fixture": 9,
+        "HTTP": 18,
+        "success": 9,
+        "probe": 9,
+        "refusals": 9,
+        "refusedProbes": 9
+      },
+      "matchingTextHashes": [
+        "769d06d209b6762f7f504994fd4ad81bd3a0e1ca83acce0029bf0248519be3c8"
+      ],
+      "differences": []
+    }
+  ]
+}

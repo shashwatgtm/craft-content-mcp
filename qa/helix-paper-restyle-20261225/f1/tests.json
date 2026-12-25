@@ -1,0 +1,60 @@
+{
+  "reviewed": {
+    "tests": 11582,
+    "pass": 11578,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 3,
+    "todo": 0,
+    "failNames": [
+      "scripts/test-in-field.mjs"
+    ],
+    "skippedNames": [
+      "newsletter rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "thought leadership rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "webinar rewrite: pool scenarios (private) use their inputs and pass the same gates"
+    ]
+  },
+  "f1": {
+    "tests": 11589,
+    "pass": 11585,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 3,
+    "todo": 0,
+    "failNames": [
+      "scripts/test-in-field.mjs"
+    ],
+    "skippedNames": [
+      "newsletter rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "thought leadership rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "webinar rewrite: pool scenarios (private) use their inputs and pass the same gates"
+    ]
+  },
+  "addedChecks": [
+    "G1 public headers and footer lockups use the official mark",
+    "G1 favicons match the official files byte for byte",
+    "G3 role choices are underlined until selected",
+    "M1 mobile audience lines reserve the launcher width",
+    "G2 every results header has the official mark, navigation and one contact action",
+    "B1 compare the complete hidden Wave notice with both shipped licences and the reviewed DOM",
+    "M2 local widget generators refuse changed templates before writing any output"
+  ],
+  "lostPasses": [],
+  "passNamesWithRepetitionsSha256": "1a5e2577de42c129cf7799b3912fec7800bdd76948a38468db1ade377ebb93bf",
+  "f1ExistingPassNamesWithRepetitionsSha256": "1a5e2577de42c129cf7799b3912fec7800bdd76948a38468db1ade377ebb93bf",
+  "waveChecksPassed": {
+    "resource-slice-on": 42,
+    "resource-full": 42,
+    "resource-current": 42,
+    "resource-current-full": 42,
+    "resource-slice": 42,
+    "resource-wave-on": 42,
+    "resource-full-on": 42,
+    "resource-slice-full-on": 42,
+    "resource-current-on": 42,
+    "resource-wave": 42,
+    "resource-current-full-on": 42,
+    "resource-slice-full": 42
+  }
+}

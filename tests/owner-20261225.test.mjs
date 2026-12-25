@@ -533,3 +533,18 @@ clients('R3.3 uses the supplied result when a proof line is the only usable copy
   assert.ok(text.includes('**Stat Card 1:**\n> ' + result));
   assert.doesNotMatch(drafts(text), /^\.$/m);
 });
+
+for (const change of ['from 18ms to 8ms', 'from 18 to about 8', 'to 8 from 18',
+  'from 18 / day to 8 / day', 'from thirty to twenty', 'from 27 minutes to 18 minutes']) {
+  clients('R3.1 checks alternate comparison wording ' + change, async ({ reuse }) => {
+    const result = 'In a five week pilot, the reading fell ' + change;
+    for (const reference of ['', ', according to plan']) {
+      noResult(await reuse('Proof: ' + result + reference + '; The gate stayed open.'));
+      noResult(await reuse(result + reference + '.'));
+    }
+    const good = result + ', measured by the operations lead.';
+    for (const label of ['', 'Proof: ']) {
+      assert.ok((await reuse(label + good)).includes('**Stat Card 1:**\n> ' + good));
+    }
+  });
+}

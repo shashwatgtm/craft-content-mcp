@@ -27,7 +27,7 @@ test("content_repurposer: the LinkedIn post, the email and the blog summary each
 
 test("content_repurposer: every other format keeps it too", async () => {
   const t = await call("content_repurposer", { source_content: SOURCE, source_type: "blog_post", target_formats: "twitter_thread, quote_cards, infographic_outline, video_script, podcast_talking_points, slide_deck_outline, newsletter_section" });
-  for (const h of ["Twitter/X Thread", "Quote Cards", "Infographic Outline", "Video Script (60 to 90 seconds)", "Podcast Talking Points", "Slide Deck Outline", "Newsletter Section"]) {
+  for (const h of ["Twitter/X Thread", "Quote Cards", "Infographic Outline", "Video Script\n", "Podcast Talking Points", "Slide Deck Outline", "Newsletter Section"]) {
     assert.match(piece(t, h), /not verified Northwind company findings/, h);
   }
 });

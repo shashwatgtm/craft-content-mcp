@@ -16,27 +16,54 @@ const palette = new Set([
 ]);
 
 function checkStyles(name, source) {
-  const text = source.replace(/\/\*[\s\S]*?\*\//g, '');
-  assert.doesNotMatch(text, /IBM\s*Plex\s*Mono|VT323|Archivo|Unbounded|\b(?:monospace|system-ui|Arial|Georgia|Consolas|Helvetica|Courier|Segoe UI|Times New Roman)\b/i, name);
+  // The Wave renderer decodes numeric entity keys such as "#124" (a pipe).
+  const text = source.replaceAll('%23', '#')
+    .replace(/d09GMg[A-Za-z0-9+/=]+/g, '') // embedded WOFF2
+    .replace(/#124(?=\||": "\|")/g, '')
+    .replace(/\/\*[\s\S]*?\*\//g, '');
+  const retired = /IBM\s*Plex\s*Mono|VT323|Archivo|Unbounded|\b(?:monospace|system-ui|Arial|Georgia|Consolas|Helvetica|Courier|Segoe UI|Times New Roman)\b/i;
+  assert.equal(text.match(retired)?.[0], undefined, name);
   const bad = new Set();
   const literals = /#[\da-f]{3,8}\b|\b(?:rgba?|hsla?|hwb|(?:ok)?l(?:ab|ch)|color|color-mix|light-dark)\([^)]*\)/gi;
   for (const [value] of text.matchAll(literals)) {
     if (!palette.has(value.replace(/\s/g, '').toUpperCase())) bad.add(value);
   }
-  // Reject named colours too. Inspect values only, so ids, classes and copy are not colours.
-  for (const [, value] of text.matchAll(/\b(?:[\w-]*color|background|fill|stroke|border(?:-\w+)?|outline|box-shadow|text-shadow|accent-color)\s*:\s*([^;{}"'<>]+)/gi)) {
+  // Check gradient placement separately. A valid sky stop still fails on a card.
+  for (const [, selector, body] of text.matchAll(/(?:^|[{}])([^{}]+)\{([^{}]*)(?=\})/g)) {
+    if (/#(?:F2C6BF|F8E1DA|F3F0EB|D8E8EE)\b/i.test(body)) {
+      assert.match(selector.trim(), /^(?:h1|(?:\.(?:hx-)?hero(?:,\s*)?)+)$/, name);
+    }
+  }
+  // Reject named colours too, including custom properties, inline SVG and JS assignments.
+  const names = /(?:--[\w-]+\s*:\s*|(?:color|fill|stroke|fillStyle|strokeStyle|background(?:Color)?)\s*=\s*["'])([a-z]+)(?=\s*[;}"'])/gi;
+  for (const [, word] of text.matchAll(names)) {
+    if (!/^(?:currentColor|transparent|none|inherit|initial|unset|auto)$/i.test(word)) bad.add(word);
+  }
+  for (const [, value] of text.matchAll(/(?<![\w-])(?:[\w-]*color|background(?:-image)?|fill|stroke|border(?:-(?:top|bottom|left|right))?|outline|box-shadow|text-shadow)\s*:\s*([^;{}"'<>]+)/gi)) {
     const rest = value.replace(literals, '').replace(/var\(--[\w-]+\)/g, '');
     for (const [word] of rest.matchAll(/(?<![\w-])[a-z][a-z-]*\b/gi)) {
-      if (!/^(?:currentColor|transparent|none|inherit|initial|unset|auto|important|solid|dashed|dotted|double|thin|medium|thick|inset|outset|linear-gradient|radial-gradient|circle|at|to|top|right|bottom|left|center|no-repeat|repeat|scroll|local|fixed|cover|contain|padding-box|border-box)$/i.test(word)) bad.add(word);
+      if (!/^(?:currentColor|transparent|none|inherit|initial|unset|auto|important|solid|dashed|dotted|double|thin|medium|thick|inset|outset|linear-gradient|radial-gradient|circle|var|url|farthest-side|at|to|top|right|bottom|left|center|no-repeat|repeat|scroll|local|fixed|cover|contain|padding-box|border-box)$/i.test(word)) bad.add(word);
     }
   }
   assert.deepEqual([...bad], [], name);
   for (const [, stack] of text.matchAll(/(?:font-family|--serif|--display)\s*:\s*([^;}<>]+)/gi)) {
     assert.match(stack.trim().replace(/['"]/g, ''), /^(?:Fraunces(?:,\s*serif)?|Instrument Sans(?:,\s*sans-serif)?|inherit|var\(--(?:serif|display)\))$/, name);
   }
+  for (const [, value] of text.matchAll(/\bfont\s*:\s*([^;}<>]+)/gi)) {
+    assert.match(value.trim().replace(/['"]/g, ''), /(?:^inherit| (?:Fraunces,\s*serif|Instrument Sans,\s*sans-serif|var\(--(?:serif|display)\)))$/, name);
+  }
 }
 
 test('public styles, inline markup and script styles use Helix Paper', () => {
+  assert.match(read('public/_headers'), /font-src 'self';/);
+  const fonts = read('public/assets/fonts.css');
+  for (const family of ['fraunces', 'instrumentsans']) {
+    for (const style of ['normal', 'italic']) {
+      const file = '/assets/fonts/' + family + '-' + style + '-latin.woff2';
+      assert.ok(fonts.includes(file), file);
+      assert.equal(read('public' + file).slice(0, 4), 'wOF2');
+    }
+  }
   for (const path of readdirSync(new URL('public/', root), {recursive:true})) {
     if (/\.(?:css|html|m?js)$/.test(path)) checkStyles(path, read('public/' + path));
     assert.doesNotMatch(path, /(?:Archivo|IBMPlexMono|VT323).*\.(?:woff2?|txt)$/i);
@@ -52,7 +79,11 @@ test('every shipped widget uses Helix Paper in source and dist', () => {
     const generated = read('src/' + name + '.ts').match(/export const \w+ = (".*");/);
     assert.equal(JSON.parse(generated[1]) === html, true, name + ' differs from dist');
     checkStyles(name, html);
-    assert.match(html, /font-src 'self'/);
+    assert.match(html, /font-src 'self';/);
+    for (const font of ['fraunces', 'instrumentsans']) {
+      const file = new URL('public/assets/fonts/' + font + '-normal-latin.woff2', root);
+      assert.ok(html.includes(readFileSync(file).toString('base64')), name + ' missing ' + font);
+    }
     assert.match(html, /Fraunces/);
     assert.match(html, /Instrument Sans/);
   }

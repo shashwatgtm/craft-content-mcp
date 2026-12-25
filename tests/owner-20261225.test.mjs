@@ -593,3 +593,19 @@ clients('R4.1 keeps unfamiliar numeric ranges out of the general proof parser', 
     assert.ok((await reuse(fact + attribution)).includes('**Stat Card 1:**\n> ' + fact + attribution + '.'));
   }
 });
+
+for (const fact of [delay, trial + 'review time fell from 42 to 28 minutes']) {
+  clients('R4.2 binds a reporter to the change in ' + fact, async ({ reuse }) => {
+    for (const suffix of ['', ' according to plan']) {
+      for (const event of [', and the team reported a new shift', ' while the team measured the loading bay',
+        ', the team reported a shift change', ' and a schedule was reported by the customer']) {
+        rejected(await reuse(proofSource(fact + suffix + event + '.')));
+        rejected(await reuse(fact + suffix + event + '.'));
+      }
+    }
+    rejected(await reuse('The team reported a new shift and ' + fact + '.'));
+    for (const source of [fact + attribution, fact + ' (customer reported)', 'The team reported that ' + fact]) {
+      assert.match(await reuse(source + '.'), /\*\*Stat Card 1:/);
+    }
+  });
+}

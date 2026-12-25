@@ -1,5 +1,7 @@
 import { readSignal, illustrativeProof, clauses } from './text-signals.js';
 import { readerAction } from './reader-action.js';
+import { looksLikeInstruction } from './echo-safe.js';
+import { isInstruction } from './rw-content.js';
 import { countWords, aOrAn } from './utils.js';
 import { splitItems, pickKeyPoints, readContext, audienceLine, firstSentence, sentencesOf, q, type Vertical } from './sector.ts';
 import { parseProof, splitProof, fixNumbers, endSentence, shortenClauses, proseJoin, brandFrom, softenClaims, dropTail, KIND_NOTE, missingEvidence, FIGURE, type ProofItem } from './draft.ts';
@@ -50,12 +52,23 @@ export function cleanClaims(text: string): { text: string; removed: string[] } {
 // Keep this check local to the repurposer. A ranking cannot be removed
 // word by word without changing the meaning of the rest of the sentence.
 const EXCLUSIVITY = /(?<!\bnot )\b(?:the only(?=\s+[a-z])|(?<!first and |the )only (?:platform|provider|service|solution|tool|company|vendor|product|system)|first in(?! (?:line|(?:the )?(?:queue|sequence|list|order)|\d)))\b/gi;
-export function canQuoteRepurposingText(text: unknown): boolean {
-  return typeof text === 'string' && !text.match(EXCLUSIVITY);
+function instructionLike(text: string): boolean {
+  return looksLikeInstruction(text) || isInstruction(text) ||
+    /\b(?:send|email|forward|share|upload|post) (?:this|our|the) (?:conversation|chat|transcript)\b/i.test(text);
 }
-function withoutExclusivity(text: string, removed: string[]): string {
-  if (!text.match(EXCLUSIVITY)) return text;
-  return text.split('\n').map(line => line.split(/(?<=[.!?]["”]?)\s+/).map(sentence => {
+export function canQuoteRepurposingText(text: unknown): boolean {
+  return typeof text === 'string' && !text.match(EXCLUSIVITY) && !instructionLike(text);
+}
+function screenSource(text: string, removed: string[], held: Set<string>): string {
+  if (canQuoteRepurposingText(text)) return text;
+  // The entry guard quotes an entire field. Remove its wrapper before
+  // splitting so that adjacent safe sentences keep their own punctuation.
+  const source = looksLikeInstruction(text) ? text.replace(/^“([\s\S]*)”$/, '$1') : text;
+  return source.split('\n').map(line => line.split(/(?<=[.!?]["”]?)\s+/).map(sentence => {
+    if (instructionLike(sentence) || (held.size && /^Then (?:say|print|output|reply)\b/i.test(sentence))) {
+      held.add(sentence.trim());
+      return '';
+    }
     const claims = sentence.match(EXCLUSIVITY);
     if (!claims) return sentence;
     removed.push(...claims.map(s => s.toLowerCase()));
@@ -117,15 +130,16 @@ export function generateContentRepurposer(args: {
   key_message?: string;
 }, approvedResult?: { text: string; sentence: string }): string {
   const claimsRemoved: string[] = [];
+  const held = new Set<string>();
   const clean = (t: string) => { const r = cleanClaims(t); claimsRemoved.push(...r.removed); return r.text; };
   // Insert the approved evidence intact after extracting prose.
-  const screened = withoutExclusivity(args.source_content, claimsRemoved);
+  const screened = screenSource(args.source_content, claimsRemoved, held);
   const source = approvedResult ? screened.replace(approvedResult.text, '').replaceAll(approvedResult.sentence, '') : screened;
   const sourceLines = source.split('\n');
   const meta = (label: string) => sourceLines.find(l=>new RegExp('^'+label+':','i').test(l.trim()))?.replace(/^[^:]+:\s*/, '').trim() || '';
   // A labelled value can be retracted in the surrounding source notes.
   // Scope the correction to the metadata it names, not an unrelated product denial.
-  const metadataWithdrawn = (kind: RegExp) => clauses(args.source_content).some(clause =>
+  const metadataWithdrawn = (kind: RegExp) => clauses(screened).some(clause =>
     kind.test(clause) && readSignal(clause, /\b(?:incorrect|invalid|withdrawn|retracted|unapproved|unauthori[sz]ed|not approved|do not use|do not link)\b/i).state === 'affirmed');
   const sourceUrl = /^https?:\/\/[^\s]+$/i.test(meta('Source URL')) && !metadataWithdrawn(/\b(?:url|source link)\b/i) ? meta('Source URL') : '';
   const senderValue = meta('Sender');
@@ -135,7 +149,11 @@ export function generateContentRepurposer(args: {
   const sourceType = args.source_type;
   const targetFormats = args.target_formats ? splitItems(args.target_formats) : DEFAULT_FORMATS;
   const voice = args.brand_voice && VOICE[args.brand_voice] ? args.brand_voice : 'professional';
-  const keyMessage = clean(fixNumbers(withoutExclusivity(args.key_message || '', claimsRemoved)).trim());
+  const keyMessage = clean(fixNumbers(screenSource(args.key_message || '', claimsRemoved, held)).trim());
+  const heldNote = held.size ? '**Held: instruction like text** ' + [...held].map(line => '“' + line + '”').join(' ') : '';
+  if (heldNote && !content.trim() && !approvedResult) {
+    return '# Content Repurposing Kit\n\n' + heldNote + '\n\nSupply source text to draft the requested pieces.';
+  }
 
   // Proof paragraphs ("Proof: ..." or "Results: ...") are read as proof items; the rest of the source gives the key points.
   const paras = content.split(/\n+/).map((l) => l.trim()).filter(Boolean);
@@ -221,7 +239,7 @@ export function generateContentRepurposer(args: {
 
   let output = `# Content Repurposing Kit
 
-${[...notGiven, beforeUse, notUsed, claimsLine].filter(Boolean).join('\n')}
+${[...notGiven, beforeUse, notUsed, claimsLine, heldNote].filter(Boolean).join('\n')}
 ${unknown.length ? `\n${unknown.map((f) => `${f.replace(/_/g, ' ')} is not a format this tool writes. Choose from: ${KNOWN_FORMATS.join(', ')}.`).join('\n')}\n` : ''}
 ## Repurposed Content
 

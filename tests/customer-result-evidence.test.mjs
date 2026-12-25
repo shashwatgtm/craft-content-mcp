@@ -7,7 +7,7 @@ const sha = value => createHash('sha256').update(JSON.stringify(value)).digest('
 
 test('every other tool preserves its reviewed MCP response', async () => {
   // The eight reviewed answers include the current region question and the two results views.
-  // Fix 1 renders three verbatim fleet excerpts with the pilot limit and no named speaker.
+  // F6 keeps the fleet limitations and withholds the comparison without a reporter.
   const baseline = fixture('other-tool-outputs-20261212.json');
   const samples = fixture('round5-reader-cases.json');
   const { tools } = await rpc('tools/list');

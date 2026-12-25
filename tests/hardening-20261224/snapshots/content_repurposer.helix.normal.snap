@@ -8,6 +8,7 @@
 <div id="result">
 <section>
 <h2>Content Repurposing Kit</h2>
+<p>Not given: a proof line. No supported result was recognized in the source prose or its labelled proof; add a measured customer result with its scope and source.</p>
 <p>Draft only. Before you use it: confirm the source URL for the "Read the full blog post" line of the newsletter section before sending. Supply confirmed Reader action, Source URL and Sender as labelled lines in the source notes.</p>
 </section>
 <p>Pick a format to read. Nothing is sent or published. Check the source and the publication permission first.</p>
@@ -44,7 +45,7 @@
 </tr>
 <tr>
 <td data-label="Attribute">Proof Items Found</td>
-<td data-label="Value">1 (1 usable as results or quotes, 0 kept out: none)</td>
+<td data-label="Value">0</td>
 </tr>
 <tr>
 <td data-label="Attribute">Brand Voice</td>
@@ -71,7 +72,7 @@
 </section>
 <section>
 <h2>Proof Used</h2>
-<p>- The pilot report recorded a fall from 12 to 9 days in October 2026. *(a result)*</p>
+<p>- None: the source holds no proof line.</p>
 <p>No hashtag is suggested: the text names no brand and no sector term. Add the brand name and one term your readers search for.</p>
 </section>
 <section>
@@ -119,6 +120,7 @@
 <summary>Full server response</summary>
 <pre id="full"># Content Repurposing Kit
 
+Not given: a proof line. No supported result was recognized in the source prose or its labelled proof; add a measured customer result with its scope and source.
 Draft only. Before you use it: confirm the source URL for the "Read the full blog post" line of the newsletter section before sending. Supply confirmed Reader action, Source URL and Sender as labelled lines in the source notes.
 
 ## Repurposed Content
@@ -147,8 +149,6 @@ Invoices wait in an unassigned queue.
 
 - The pilot report recorded a fall from 12 to 9 days in October 2026.
 
-Result: The pilot report recorded a fall from 12 to 9 days in October 2026.
-
 Assign one reviewer to each queue.
 
 ---
@@ -163,7 +163,7 @@ Assign one reviewer to each queue.
 | **Source Type** | blog post |
 | **Word Count** | 37 |
 | **Key Points Found** | 3 |
-| **Proof Items Found** | 1 (1 usable as results or quotes, 0 kept out: none) |
+| **Proof Items Found** | 0 |
 | **Brand Voice** | professional |
 | **Core Message** | Assign one reviewer to each queue. |
 | **Formats** | Custom selection |
@@ -178,7 +178,7 @@ Assign one reviewer to each queue.
 **Brand voice (professional):** plain and formal greeting, sign-off and closing question; the sentences taken from your source are kept as you wrote them.
 
 ### Proof Used
-- The pilot report recorded a fall from 12 to 9 days in October 2026. *(a result)*
+- None: the source holds no proof line.
 
 No hashtag is suggested: the text names no brand and no sector term. Add the brand name and one term your readers search for.
 

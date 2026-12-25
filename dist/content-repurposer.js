@@ -140,7 +140,7 @@ const WITH_UNIT = String.raw `${QUANTITY}(?:\s+[a-z]+){0,4}`;
 const BOUNDS = String.raw `(?:from\s+${WITH_UNIT}\s+to|to\s+${WITH_UNIT},?\s+(?:(?:down|up)\s+)?from|(?:took|recorded|measured)\s+${WITH_UNIT}\s+instead of)\s+${QUANTITY}`;
 // A prior period can be the baseline even when only the change is numeric.
 // Detect the comparison before the list parser can split off either bound.
-const BASELINE = String.raw `${WITH_UNIT},?\s+(?:compared (?:with|to)|versus|vs\.?|against|(?:up|down) from)\s+(?:${QUANTITY}|(?=\S))`;
+const BASELINE = String.raw `${WITH_UNIT},?\s+(?:compared (?:with|to)|versus|vs\.?|against|previously|formerly|(?:up|down) from)\s+(?:${QUANTITY}|(?=\S))`;
 // Unknown modifiers and units must not send a numeric range back to
 // parseProof, where a change verb on its own counts as a result.
 const VALUE_PHRASE = String.raw `(?:[a-z]+\s+){0,3}\p{Sc}?${DIGITS}`;

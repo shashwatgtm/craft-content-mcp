@@ -672,3 +672,12 @@ for (const measured of [true, false]) {
     }
   });
 }
+
+clients('R4.1 keeps a prior value introduced by previously with its current value', async ({ reuse }) => {
+  for (const change of ['returns fell to 8, previously 32', 'returns fell to 8, formerly 32', 'returns fell to 8, versus 32 last month']) {
+    const fact = trial + change;
+    rejected(await reuse(proofSource(fact + '; The gate stayed open.')));
+    rejected(await reuse(proofSource(fact + ', according to plan.')));
+    assert.ok((await reuse(fact + attribution)).includes('**Stat Card 1:**\n> ' + fact + attribution + '.'));
+  }
+});

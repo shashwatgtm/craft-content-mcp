@@ -1,0 +1,1059 @@
+{
+  "dataCompared": [
+    "nodes",
+    "visible",
+    "links",
+    "headings",
+    "sections",
+    "labels",
+    "title"
+  ],
+  "digest": "SHA256 of compact UTF8 JSON arrays in the order listed",
+  "states": [
+    {
+      "state": "1440/404",
+      "r2": "62fec837a5a943813570956ea7321cef4067c689c6513a8f92a169cb5a583d5c",
+      "paper": "62fec837a5a943813570956ea7321cef4067c689c6513a8f92a169cb5a583d5c",
+      "differences": [],
+      "screenshot": "1440/404.png",
+      "screenshotSize": [
+        1440,
+        1837
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/connect",
+      "r2": "aff8767ac2634e456380ba99ca228c0d6aa53599ecaf99485e4448eb1a31382e",
+      "paper": "aff8767ac2634e456380ba99ca228c0d6aa53599ecaf99485e4448eb1a31382e",
+      "differences": [],
+      "screenshot": "1440/connect.png",
+      "screenshotSize": [
+        1440,
+        12223
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 3,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/docs",
+      "r2": "d8db6d5973bb543fe93198f411b576628ac4393276ace0fdbf8bead49ae88831",
+      "paper": "d8db6d5973bb543fe93198f411b576628ac4393276ace0fdbf8bead49ae88831",
+      "differences": [],
+      "screenshot": "1440/docs.png",
+      "screenshotSize": [
+        1440,
+        15813
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 2,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/faq",
+      "r2": "997d68103268b0bcef1a690f3ae8d108f31a7b0df7cc85e7084f99c27113eac5",
+      "paper": "997d68103268b0bcef1a690f3ae8d108f31a7b0df7cc85e7084f99c27113eac5",
+      "differences": [],
+      "screenshot": "1440/faq.png",
+      "screenshotSize": [
+        1440,
+        5138
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 2,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/home",
+      "r2": "58d497f67c2b00a310ffa7dec065f3244d067d8b1f1502d0de5cd0b2407b7286",
+      "paper": "58d497f67c2b00a310ffa7dec065f3244d067d8b1f1502d0de5cd0b2407b7286",
+      "differences": [],
+      "screenshot": "1440/home.png",
+      "screenshotSize": [
+        1440,
+        7966
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 5,
+        "card": 3,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/home-assistant",
+      "r2": "db222e20360ca7a9df0894debbee152370e45550962f45b12948bfcfcc192971",
+      "paper": "db222e20360ca7a9df0894debbee152370e45550962f45b12948bfcfcc192971",
+      "differences": [],
+      "screenshot": "1440/home-assistant.png",
+      "screenshotSize": [
+        1440,
+        1024
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 5,
+        "card": 3,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/home-consent",
+      "r2": "2cc8ccaa3d6570dc0316e79575649b03969da91630fca9fb09fc8eaf553d80ba",
+      "paper": "2cc8ccaa3d6570dc0316e79575649b03969da91630fca9fb09fc8eaf553d80ba",
+      "differences": [],
+      "screenshot": "1440/home-consent.png",
+      "screenshotSize": [
+        1440,
+        1024
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 5,
+        "card": 3,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/privacy",
+      "r2": "cac1e84ba6d61144fcbc5af47df7811e6ab5e681497c3774f4e537412799ecc1",
+      "paper": "cac1e84ba6d61144fcbc5af47df7811e6ab5e681497c3774f4e537412799ecc1",
+      "differences": [],
+      "screenshot": "1440/privacy.png",
+      "screenshotSize": [
+        1440,
+        4406
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/terms",
+      "r2": "364633f86afff2f84cdea917187955cb707797ab0b86e2d3c2f1d791992f54e8",
+      "paper": "364633f86afff2f84cdea917187955cb707797ab0b86e2d3c2f1d791992f54e8",
+      "differences": [],
+      "screenshot": "1440/terms.png",
+      "screenshotSize": [
+        1440,
+        4157
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/tools-case-study-generator",
+      "r2": "7d576b8d4b0ce5a4f7c76cb8071c58b1f566e50626c99d7c77dbac848a729ab6",
+      "paper": "7d576b8d4b0ce5a4f7c76cb8071c58b1f566e50626c99d7c77dbac848a729ab6",
+      "differences": [],
+      "screenshot": "1440/tools-case-study-generator.png",
+      "screenshotSize": [
+        1440,
+        10477
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/tools-content-repurposer",
+      "r2": "9c28de13528552ab68dd19e16c8e3a3528379c46a8db2d2c863ae35e3defb5a3",
+      "paper": "9c28de13528552ab68dd19e16c8e3a3528379c46a8db2d2c863ae35e3defb5a3",
+      "differences": [],
+      "screenshot": "1440/tools-content-repurposer.png",
+      "screenshotSize": [
+        1440,
+        10201
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/tools-content-repurposer-assistant",
+      "r2": "2fc82c5fab2830985e3610ce45de75193a8968878db9ee49f4ab4825df592d95",
+      "paper": "2fc82c5fab2830985e3610ce45de75193a8968878db9ee49f4ab4825df592d95",
+      "differences": [],
+      "screenshot": "1440/tools-content-repurposer-assistant.png",
+      "screenshotSize": [
+        1440,
+        1024
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/tools-craft-content-improver",
+      "r2": "dcdc7d41e741e09cd0b189ccfb943e996e205d5c9954b3e069c1e7228d3eb3d5",
+      "paper": "dcdc7d41e741e09cd0b189ccfb943e996e205d5c9954b3e069c1e7228d3eb3d5",
+      "differences": [],
+      "screenshot": "1440/tools-craft-content-improver.png",
+      "screenshotSize": [
+        1440,
+        10444
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/tools-customer-result-to-content",
+      "r2": "9ae8d8eb0e2a759b203a9129b2f007f6c711397a608d396296bcbc14f99e9af5",
+      "paper": "9ae8d8eb0e2a759b203a9129b2f007f6c711397a608d396296bcbc14f99e9af5",
+      "differences": [],
+      "screenshot": "1440/tools-customer-result-to-content.png",
+      "screenshotSize": [
+        1440,
+        4816
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 3,
+        "card": 6,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/tools-newsletter-builder",
+      "r2": "67cb8353463067a45814311cd7b08ffdf300602cefd723d2a5c514dc52744c36",
+      "paper": "67cb8353463067a45814311cd7b08ffdf300602cefd723d2a5c514dc52744c36",
+      "differences": [],
+      "screenshot": "1440/tools-newsletter-builder.png",
+      "screenshotSize": [
+        1440,
+        9776
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/tools-sales-enablement-content",
+      "r2": "391163710d49ad99a87ce8d4fb2e6f9e1cba1651352b9b46e6079a17931581a2",
+      "paper": "391163710d49ad99a87ce8d4fb2e6f9e1cba1651352b9b46e6079a17931581a2",
+      "differences": [],
+      "screenshot": "1440/tools-sales-enablement-content.png",
+      "screenshotSize": [
+        1440,
+        10367
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/tools-testimonial-capture",
+      "r2": "32922db339402684cfd566caaf23d6ca1903ea52f5291e4836fe612f53c2bd92",
+      "paper": "32922db339402684cfd566caaf23d6ca1903ea52f5291e4836fe612f53c2bd92",
+      "differences": [],
+      "screenshot": "1440/tools-testimonial-capture.png",
+      "screenshotSize": [
+        1440,
+        10217
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/tools-thought-leadership-series",
+      "r2": "bd8f1e3586a77ffe12322a98da98bb7f0ad4bd6adb089db6491a433c6adb3268",
+      "paper": "bd8f1e3586a77ffe12322a98da98bb7f0ad4bd6adb089db6491a433c6adb3268",
+      "differences": [],
+      "screenshot": "1440/tools-thought-leadership-series.png",
+      "screenshotSize": [
+        1440,
+        10057
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/tools-webinar-script",
+      "r2": "2f4883488185a78467f2bb995d89edce5854ddf26998faac9c7eb9e57904f7b4",
+      "paper": "2f4883488185a78467f2bb995d89edce5854ddf26998faac9c7eb9e57904f7b4",
+      "differences": [],
+      "screenshot": "1440/tools-webinar-script.png",
+      "screenshotSize": [
+        1440,
+        10617
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/widget-content-repurposer",
+      "r2": "ed2c24f7335a1d63ef963cb1cec474f0784a0caf1c82fbb28e313744561d504a",
+      "paper": "ed2c24f7335a1d63ef963cb1cec474f0784a0caf1c82fbb28e313744561d504a",
+      "differences": [],
+      "screenshot": "1440/widget-content-repurposer.png",
+      "screenshotSize": [
+        1440,
+        1671
+      ],
+      "componentChecks": {
+        "header": 1,
+        "card": 2,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/widget-content-repurposer-full",
+      "r2": "ed2c24f7335a1d63ef963cb1cec474f0784a0caf1c82fbb28e313744561d504a",
+      "paper": "ed2c24f7335a1d63ef963cb1cec474f0784a0caf1c82fbb28e313744561d504a",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "card": 2,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/widget-content-repurposer-waiting",
+      "r2": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "paper": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/widget-craft-content-improver",
+      "r2": "f2d1f22b49bc6da4af794599eb0f08badbd10f381deecbb8ec3734168656a9c5",
+      "paper": "f2d1f22b49bc6da4af794599eb0f08badbd10f381deecbb8ec3734168656a9c5",
+      "differences": [],
+      "screenshot": "1440/widget-craft-content-improver.png",
+      "screenshotSize": [
+        1440,
+        5736
+      ],
+      "componentChecks": {
+        "header": 1,
+        "card": 22,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/widget-craft-content-improver-full",
+      "r2": "f2d1f22b49bc6da4af794599eb0f08badbd10f381deecbb8ec3734168656a9c5",
+      "paper": "f2d1f22b49bc6da4af794599eb0f08badbd10f381deecbb8ec3734168656a9c5",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "card": 22,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/widget-craft-content-improver-waiting",
+      "r2": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "paper": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/widget-customer-result-to-content",
+      "r2": "ae8a400da02d91a23a2cfc8b8095c10d30bdbffb3f1434caccc464eba3a6e3d4",
+      "paper": "ae8a400da02d91a23a2cfc8b8095c10d30bdbffb3f1434caccc464eba3a6e3d4",
+      "differences": [],
+      "screenshot": "1440/widget-customer-result-to-content.png",
+      "screenshotSize": [
+        1440,
+        3808
+      ],
+      "componentChecks": {
+        "header": 1,
+        "card": 7,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/widget-customer-result-to-content-full",
+      "r2": "ae8a400da02d91a23a2cfc8b8095c10d30bdbffb3f1434caccc464eba3a6e3d4",
+      "paper": "ae8a400da02d91a23a2cfc8b8095c10d30bdbffb3f1434caccc464eba3a6e3d4",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "card": 7,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/widget-customer-result-to-content-waiting",
+      "r2": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "paper": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "1440/widget-wave-craft-content-improver",
+      "r2": "483e88de90de6b86f4a42edc20ff0e5101ee93ad748cf1a719878143bfb7e932",
+      "paper": "483e88de90de6b86f4a42edc20ff0e5101ee93ad748cf1a719878143bfb7e932",
+      "differences": [],
+      "screenshot": "1440/widget-wave-craft-content-improver.png",
+      "screenshotSize": [
+        1440,
+        5649
+      ],
+      "componentChecks": {
+        "header": 1,
+        "card": 18,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    },
+    {
+      "state": "1440/widget-wave-craft-content-improver-full",
+      "r2": "a80c020119b3a6120a157b1fdf2de4b24194ad4a78f1534b7356db61b15f632e",
+      "paper": "a80c020119b3a6120a157b1fdf2de4b24194ad4a78f1534b7356db61b15f632e",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "card": 18,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    },
+    {
+      "state": "1440/widget-wave-craft-content-improver-waiting",
+      "r2": "a02751f7f7312588194225ba04e33031b5e84402efe321c113349446f447ea8a",
+      "paper": "a02751f7f7312588194225ba04e33031b5e84402efe321c113349446f447ea8a",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    },
+    {
+      "state": "1440/widget-wave-handcrafted-voice-check",
+      "r2": "ca3e4613d81ac9b07bc7e4fa99539c4f3baa169b9eef29170ff582d4c7982fd3",
+      "paper": "ca3e4613d81ac9b07bc7e4fa99539c4f3baa169b9eef29170ff582d4c7982fd3",
+      "differences": [],
+      "screenshot": "1440/widget-wave-handcrafted-voice-check.png",
+      "screenshotSize": [
+        1440,
+        2201
+      ],
+      "componentChecks": {
+        "header": 1,
+        "card": 7,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    },
+    {
+      "state": "1440/widget-wave-handcrafted-voice-check-full",
+      "r2": "6d5008aeea275e4f51a87ad84e2e23263af1b77582bf86b7f7172d4ab846709e",
+      "paper": "6d5008aeea275e4f51a87ad84e2e23263af1b77582bf86b7f7172d4ab846709e",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "card": 7,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    },
+    {
+      "state": "1440/widget-wave-handcrafted-voice-check-waiting",
+      "r2": "a02751f7f7312588194225ba04e33031b5e84402efe321c113349446f447ea8a",
+      "paper": "a02751f7f7312588194225ba04e33031b5e84402efe321c113349446f447ea8a",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    },
+    {
+      "state": "375/404",
+      "r2": "a12248723a0f4774fb4b4ab3521f9d8e80a52d620ba9133595dd935dcf4f7f7a",
+      "paper": "a12248723a0f4774fb4b4ab3521f9d8e80a52d620ba9133595dd935dcf4f7f7a",
+      "differences": [],
+      "screenshot": "375/404.png",
+      "screenshotSize": [
+        375,
+        2306
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/connect",
+      "r2": "a02117ea5a7333695af3c69c1644b96cf1fc7479fa84aaf8a0347033255a6aef",
+      "paper": "a02117ea5a7333695af3c69c1644b96cf1fc7479fa84aaf8a0347033255a6aef",
+      "differences": [],
+      "screenshot": "375/connect.png",
+      "screenshotSize": [
+        375,
+        19349
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 3,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/docs",
+      "r2": "0d9d363e824d98bea691f386dbc703d888bd0507790635969bea6e90e3ef0368",
+      "paper": "0d9d363e824d98bea691f386dbc703d888bd0507790635969bea6e90e3ef0368",
+      "differences": [],
+      "screenshot": "375/docs.png",
+      "screenshotSize": [
+        375,
+        29777
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 2,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/faq",
+      "r2": "a5d44435cd6bf5796cd37595ea11ca6158fcc42ccab241d7aa3a3e3e30c48dd4",
+      "paper": "a5d44435cd6bf5796cd37595ea11ca6158fcc42ccab241d7aa3a3e3e30c48dd4",
+      "differences": [],
+      "screenshot": "375/faq.png",
+      "screenshotSize": [
+        375,
+        7704
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 2,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/home",
+      "r2": "32e778b74ec874cd25a3f18acfa272c5ce4be54e61b4c4eeb5522dbe3c284c6b",
+      "paper": "32e778b74ec874cd25a3f18acfa272c5ce4be54e61b4c4eeb5522dbe3c284c6b",
+      "differences": [],
+      "screenshot": "375/home.png",
+      "screenshotSize": [
+        375,
+        12818
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 5,
+        "card": 3,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/home-assistant",
+      "r2": "8e072eca85aa11320e116ffb99d31fb96a496e67f22dba9112babb285794c621",
+      "paper": "8e072eca85aa11320e116ffb99d31fb96a496e67f22dba9112babb285794c621",
+      "differences": [],
+      "screenshot": "375/home-assistant.png",
+      "screenshotSize": [
+        375,
+        812
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 5,
+        "card": 3,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/home-consent",
+      "r2": "577ab7fbf25460c1f4fa96d37fc60dd187f04d0c44a23bea9b2d97cf00328ba2",
+      "paper": "577ab7fbf25460c1f4fa96d37fc60dd187f04d0c44a23bea9b2d97cf00328ba2",
+      "differences": [],
+      "screenshot": "375/home-consent.png",
+      "screenshotSize": [
+        375,
+        812
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 5,
+        "card": 3,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/home-menu",
+      "r2": "b61a72ea15b8e948522c0fea908d0a816e190b96c2bc70336019e39368e93972",
+      "paper": "b61a72ea15b8e948522c0fea908d0a816e190b96c2bc70336019e39368e93972",
+      "differences": [],
+      "screenshot": "375/home-menu.png",
+      "screenshotSize": [
+        375,
+        812
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 5,
+        "card": 3,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/privacy",
+      "r2": "b3b3bbd9252d10a26512bf13d645072a4c4c9162404df46d69d320bf35a80c56",
+      "paper": "b3b3bbd9252d10a26512bf13d645072a4c4c9162404df46d69d320bf35a80c56",
+      "differences": [],
+      "screenshot": "375/privacy.png",
+      "screenshotSize": [
+        375,
+        6936
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/terms",
+      "r2": "bbc0b510951d2a14b581ca799ae2b88df5e4eeb564a52826629b0eda6c322875",
+      "paper": "bbc0b510951d2a14b581ca799ae2b88df5e4eeb564a52826629b0eda6c322875",
+      "differences": [],
+      "screenshot": "375/terms.png",
+      "screenshotSize": [
+        375,
+        6169
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/tools-case-study-generator",
+      "r2": "469cda09af1281b6780f419d3e41821b49256cf9eb3bd54deb3e2952ee19b460",
+      "paper": "469cda09af1281b6780f419d3e41821b49256cf9eb3bd54deb3e2952ee19b460",
+      "differences": [],
+      "screenshot": "375/tools-case-study-generator.png",
+      "screenshotSize": [
+        375,
+        14552
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/tools-content-repurposer",
+      "r2": "5dbf4b2d22cc703bb78b3bbdf37ded7acae9ff11a0fde47ab6f20ef9f53b06ff",
+      "paper": "5dbf4b2d22cc703bb78b3bbdf37ded7acae9ff11a0fde47ab6f20ef9f53b06ff",
+      "differences": [],
+      "screenshot": "375/tools-content-repurposer.png",
+      "screenshotSize": [
+        375,
+        14048
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/tools-content-repurposer-assistant",
+      "r2": "66010ec931fa14237166ec0c3c349fe94bc45401f1c2a29b7a6bdbb9f1fa88cd",
+      "paper": "66010ec931fa14237166ec0c3c349fe94bc45401f1c2a29b7a6bdbb9f1fa88cd",
+      "differences": [],
+      "screenshot": "375/tools-content-repurposer-assistant.png",
+      "screenshotSize": [
+        375,
+        812
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/tools-craft-content-improver",
+      "r2": "1dda039e28ee2e7f728affe60dd1d60b7cf60a35fdad88f4671f9df8681a43ba",
+      "paper": "1dda039e28ee2e7f728affe60dd1d60b7cf60a35fdad88f4671f9df8681a43ba",
+      "differences": [],
+      "screenshot": "375/tools-craft-content-improver.png",
+      "screenshotSize": [
+        375,
+        15123
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/tools-customer-result-to-content",
+      "r2": "dc3cbddd2f6b6014f7233bd63a7872c7f97c74949c46ee5865110a62fe7788d4",
+      "paper": "dc3cbddd2f6b6014f7233bd63a7872c7f97c74949c46ee5865110a62fe7788d4",
+      "differences": [],
+      "screenshot": "375/tools-customer-result-to-content.png",
+      "screenshotSize": [
+        375,
+        7004
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 3,
+        "card": 6,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/tools-newsletter-builder",
+      "r2": "ad6825f8dd9c0a91eba46919d668ceddbe170cb608f0544489454aa1c7918812",
+      "paper": "ad6825f8dd9c0a91eba46919d668ceddbe170cb608f0544489454aa1c7918812",
+      "differences": [],
+      "screenshot": "375/tools-newsletter-builder.png",
+      "screenshotSize": [
+        375,
+        13301
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/tools-sales-enablement-content",
+      "r2": "a0bc18d0e7dd2da6530456ffdb07264f27598a47cd0592890e762a314b6b8ca1",
+      "paper": "a0bc18d0e7dd2da6530456ffdb07264f27598a47cd0592890e762a314b6b8ca1",
+      "differences": [],
+      "screenshot": "375/tools-sales-enablement-content.png",
+      "screenshotSize": [
+        375,
+        14028
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/tools-testimonial-capture",
+      "r2": "1b3ea0efd975454a89bfec8e3b152e4631e565f2212edd9ec5c70855c053a685",
+      "paper": "1b3ea0efd975454a89bfec8e3b152e4631e565f2212edd9ec5c70855c053a685",
+      "differences": [],
+      "screenshot": "375/tools-testimonial-capture.png",
+      "screenshotSize": [
+        375,
+        14003
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/tools-thought-leadership-series",
+      "r2": "a3b0d4cdd8d3ae73bec473c71a01ac29a2dd4fddfd2eb6953db0705cce46ac23",
+      "paper": "a3b0d4cdd8d3ae73bec473c71a01ac29a2dd4fddfd2eb6953db0705cce46ac23",
+      "differences": [],
+      "screenshot": "375/tools-thought-leadership-series.png",
+      "screenshotSize": [
+        375,
+        13831
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/tools-webinar-script",
+      "r2": "898887f5c455dfef4401a2e8517c5fe2cb1f7ad51fd3014da89a6b536a61108e",
+      "paper": "898887f5c455dfef4401a2e8517c5fe2cb1f7ad51fd3014da89a6b536a61108e",
+      "differences": [],
+      "screenshot": "375/tools-webinar-script.png",
+      "screenshotSize": [
+        375,
+        14483
+      ],
+      "componentChecks": {
+        "header": 1,
+        "primaryAction": 1,
+        "card": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/widget-content-repurposer",
+      "r2": "ed2c24f7335a1d63ef963cb1cec474f0784a0caf1c82fbb28e313744561d504a",
+      "paper": "ed2c24f7335a1d63ef963cb1cec474f0784a0caf1c82fbb28e313744561d504a",
+      "differences": [],
+      "screenshot": "375/widget-content-repurposer.png",
+      "screenshotSize": [
+        375,
+        2021
+      ],
+      "componentChecks": {
+        "header": 1,
+        "card": 2,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/widget-content-repurposer-full",
+      "r2": "ed2c24f7335a1d63ef963cb1cec474f0784a0caf1c82fbb28e313744561d504a",
+      "paper": "ed2c24f7335a1d63ef963cb1cec474f0784a0caf1c82fbb28e313744561d504a",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "card": 2,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/widget-content-repurposer-waiting",
+      "r2": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "paper": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/widget-craft-content-improver",
+      "r2": "f2d1f22b49bc6da4af794599eb0f08badbd10f381deecbb8ec3734168656a9c5",
+      "paper": "f2d1f22b49bc6da4af794599eb0f08badbd10f381deecbb8ec3734168656a9c5",
+      "differences": [],
+      "screenshot": "375/widget-craft-content-improver.png",
+      "screenshotSize": [
+        375,
+        8082
+      ],
+      "componentChecks": {
+        "header": 1,
+        "card": 22,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/widget-craft-content-improver-full",
+      "r2": "f2d1f22b49bc6da4af794599eb0f08badbd10f381deecbb8ec3734168656a9c5",
+      "paper": "f2d1f22b49bc6da4af794599eb0f08badbd10f381deecbb8ec3734168656a9c5",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "card": 22,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/widget-craft-content-improver-waiting",
+      "r2": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "paper": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/widget-customer-result-to-content",
+      "r2": "ae8a400da02d91a23a2cfc8b8095c10d30bdbffb3f1434caccc464eba3a6e3d4",
+      "paper": "ae8a400da02d91a23a2cfc8b8095c10d30bdbffb3f1434caccc464eba3a6e3d4",
+      "differences": [],
+      "screenshot": "375/widget-customer-result-to-content.png",
+      "screenshotSize": [
+        375,
+        6384
+      ],
+      "componentChecks": {
+        "header": 1,
+        "card": 7,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/widget-customer-result-to-content-full",
+      "r2": "ae8a400da02d91a23a2cfc8b8095c10d30bdbffb3f1434caccc464eba3a6e3d4",
+      "paper": "ae8a400da02d91a23a2cfc8b8095c10d30bdbffb3f1434caccc464eba3a6e3d4",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "card": 7,
+        "primaryAction": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/widget-customer-result-to-content-waiting",
+      "r2": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "paper": "6b38f8fd6e592bdb3e97ac030e3b5205f7211f377a621eddb78c1a037b1a355e",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "footer": 1
+      }
+    },
+    {
+      "state": "375/widget-wave-craft-content-improver",
+      "r2": "483e88de90de6b86f4a42edc20ff0e5101ee93ad748cf1a719878143bfb7e932",
+      "paper": "483e88de90de6b86f4a42edc20ff0e5101ee93ad748cf1a719878143bfb7e932",
+      "differences": [],
+      "screenshot": "375/widget-wave-craft-content-improver.png",
+      "screenshotSize": [
+        375,
+        8280
+      ],
+      "componentChecks": {
+        "header": 1,
+        "card": 18,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    },
+    {
+      "state": "375/widget-wave-craft-content-improver-full",
+      "r2": "a80c020119b3a6120a157b1fdf2de4b24194ad4a78f1534b7356db61b15f632e",
+      "paper": "a80c020119b3a6120a157b1fdf2de4b24194ad4a78f1534b7356db61b15f632e",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "card": 18,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    },
+    {
+      "state": "375/widget-wave-craft-content-improver-waiting",
+      "r2": "a02751f7f7312588194225ba04e33031b5e84402efe321c113349446f447ea8a",
+      "paper": "a02751f7f7312588194225ba04e33031b5e84402efe321c113349446f447ea8a",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    },
+    {
+      "state": "375/widget-wave-handcrafted-voice-check",
+      "r2": "ca3e4613d81ac9b07bc7e4fa99539c4f3baa169b9eef29170ff582d4c7982fd3",
+      "paper": "ca3e4613d81ac9b07bc7e4fa99539c4f3baa169b9eef29170ff582d4c7982fd3",
+      "differences": [],
+      "screenshot": "375/widget-wave-handcrafted-voice-check.png",
+      "screenshotSize": [
+        375,
+        2457
+      ],
+      "componentChecks": {
+        "header": 1,
+        "card": 7,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    },
+    {
+      "state": "375/widget-wave-handcrafted-voice-check-full",
+      "r2": "6d5008aeea275e4f51a87ad84e2e23263af1b77582bf86b7f7172d4ab846709e",
+      "paper": "6d5008aeea275e4f51a87ad84e2e23263af1b77582bf86b7f7172d4ab846709e",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "card": 7,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    },
+    {
+      "state": "375/widget-wave-handcrafted-voice-check-waiting",
+      "r2": "a02751f7f7312588194225ba04e33031b5e84402efe321c113349446f447ea8a",
+      "paper": "a02751f7f7312588194225ba04e33031b5e84402efe321c113349446f447ea8a",
+      "differences": [],
+      "componentChecks": {
+        "header": 1,
+        "footer": 1,
+        "primaryAction": 1
+      }
+    }
+  ]
+}

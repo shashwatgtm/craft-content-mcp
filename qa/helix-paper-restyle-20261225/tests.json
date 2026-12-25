@@ -1,0 +1,194 @@
+{
+  "base": "6b82f4b67fdde8a7c97498cf8eaa2f0892dae8f2",
+  "application": "6a2256d392741591461c062e3972115719409e5c",
+  "release": {
+    "tests": 11580,
+    "pass": 11576,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 3,
+    "todo": 0,
+    "failures": [
+      "scripts/test-in-field.mjs"
+    ],
+    "skips": [
+      "newsletter rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "thought leadership rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "webinar rewrite: pool scenarios (private) use their inputs and pass the same gates"
+    ]
+  },
+  "branch": {
+    "tests": 11582,
+    "pass": 11578,
+    "fail": 1,
+    "cancelled": 0,
+    "skipped": 3,
+    "todo": 0,
+    "failures": [
+      "scripts/test-in-field.mjs"
+    ],
+    "skips": [
+      "newsletter rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "thought leadership rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "webinar rewrite: pool scenarios (private) use their inputs and pass the same gates"
+    ]
+  },
+  "passComparison": "Compared passed names with multiplicities after removing durations. Each digest uses sorted names in compact UTF8 JSON.",
+  "releasePassSha256": "bae9de0f8c76fa08ef7e74dfb4c9e90807e01a23ce06dd8f30c4b3196a1c4fa8",
+  "branchPriorPassSha256": "bae9de0f8c76fa08ef7e74dfb4c9e90807e01a23ce06dd8f30c4b3196a1c4fa8",
+  "priorPassesLost": [],
+  "additionalPasses": [
+    "public styles, inline markup and script styles use Helix Paper",
+    "every shipped widget uses Helix Paper in source and dist"
+  ],
+  "newTestsOnRelease": {
+    "tests": 2,
+    "pass": 0,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "failures": [
+      "public styles, inline markup and script styles use Helix Paper",
+      "every shipped widget uses Helix Paper in source and dist"
+    ],
+    "skips": []
+  },
+  "newTestsOnBranch": {
+    "tests": 2,
+    "pass": 2,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "failures": [],
+    "skips": []
+  },
+  "waveResourceTests": {
+    "current": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failures": [],
+      "skips": []
+    },
+    "slice": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failures": [],
+      "skips": []
+    },
+    "wave": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failures": [],
+      "skips": []
+    },
+    "wave-on": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failures": [],
+      "skips": []
+    },
+    "full": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failures": [],
+      "skips": []
+    },
+    "full-on": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failures": [],
+      "skips": []
+    }
+  },
+  "initialReleaseRun": {
+    "tests": 11221,
+    "pass": 11216,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 3,
+    "todo": 0,
+    "failures": [
+      "scripts/test-in-field.mjs",
+      "tests/wave4-fix5-sector-craft-content-mcp.test.mjs"
+    ],
+    "skips": [
+      "newsletter rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "thought leadership rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "webinar rewrite: pool scenarios (private) use their inputs and pass the same gates"
+    ]
+  },
+  "initialBranchRun": {
+    "tests": 11582,
+    "pass": 11577,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 3,
+    "todo": 0,
+    "failures": [
+      "scripts/test-in-field.mjs",
+      "large and adversarial inputs run quickly"
+    ],
+    "skips": [
+      "newsletter rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "thought leadership rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "webinar rewrite: pool scenarios (private) use their inputs and pass the same gates"
+    ]
+  },
+  "threeWorkerRun": {
+    "tests": 11582,
+    "pass": 11577,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 3,
+    "todo": 0,
+    "failures": [
+      "scripts/test-in-field.mjs",
+      "large and adversarial inputs run quickly"
+    ],
+    "skips": [
+      "newsletter rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "thought leadership rewrite: pool scenarios (private) use their inputs and pass the same gates",
+      "webinar rewrite: pool scenarios (private) use their inputs and pass the same gates"
+    ]
+  },
+  "isolatedTimingFile": {
+    "tests": 14,
+    "pass": 14,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "failures": [],
+    "skips": []
+  },
+  "auditVulnerabilities": {
+    "all": 0,
+    "omitDev": 0
+  }
+}

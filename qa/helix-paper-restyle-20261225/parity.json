@@ -1,0 +1,337 @@
+{
+  "base": "6b82f4b67fdde8a7c97498cf8eaa2f0892dae8f2",
+  "comparison": "Compared all returned text blocks byte for byte in order, and compared whole JSON results including error status and metadata. Compared tools/list result bytes over both local HTTP and stdio. Read each fixed resource and alias via MCP, comparing aliases to their canonical HTML and preserving resource metadata.",
+  "suiteCapture": "Observed requests from the baseline repository tests via an independent Node preload and replayed them against uninstrumented builds. Includes repeated requests. Added direct fixture cases and custom malformed input probes. Current answers were processed in three batches, so all three hashes are listed in order. Hashes cover the ordered JSON arrays of returned text blocks and a newline per answer. No fixture inputs or answer text are included in this file.",
+  "clientProfiles": "The build supports HELIX_PROFILE and WAVE_PAYLOAD. There is no HELIX_CLIENT_PROFILE build.",
+  "coverage": {
+    "wave4SectorCases": 360,
+    "sectorVerification": "Every FIX5 combination was present, in order and unique. Each of the eight tools had nine sectors and five forms. All 360 answers are part of the 662 stdio comparisons.",
+    "invalidProbes": "Empty arguments, incorrect field types and blank text on every tool, plus a fractional count, negative count, negative price, invalid date, invalid duration, oversized field, code marker and unknown tool.",
+    "unavailable": "The private in field script requires an external fixture directory and made no calls. The separate capture under node_modules prevented Node from loading TypeScript for lane-p-runtime-parity.test.mjs. All nine tests in that file passed on the ordinary checkouts. They only call the region reader directly.",
+    "aliases": "The 318 historical addresses comprise 316 registered Wave aliases and two earlier shared results addresses. The 12 other valid addresses exercise both Wave widgets with the four release Wave hashes, the release current hash and an unregistered valid hash."
+  },
+  "total": {
+    "answers": 10528,
+    "suite": 10436,
+    "fixture": 48,
+    "probe": 44,
+    "refusedProbes": 44,
+    "success": 6418,
+    "refusals": 4110,
+    "HTTP": 6982,
+    "InMemoryTransport": 2884,
+    "StdioServerTransport": 662,
+    "protocolError": 0
+  },
+  "different": 0,
+  "captured": 10436,
+  "historicalAliases": 318,
+  "additionalAliases": 12,
+  "malformedUris": 10,
+  "fixedUris": [
+    "ui://helix/results/v1.html",
+    "ui://helix/results/chains/v1.html",
+    "ui://helix/handcrafted_voice_check/v1.html",
+    "ui://helix/craft_content_improver/v1.html"
+  ],
+  "profiles": [
+    {
+      "profile": "current",
+      "payload": "meta",
+      "domainEnabled": false,
+      "baseHash": "f0abcd056cda",
+      "headHash": "4f821ad44001",
+      "changedCompiledModules": [
+        "build-profile.js",
+        "chain-results-html.js",
+        "helix-results-html.js",
+        "widget-document.js"
+      ],
+      "toolCount": 9,
+      "toolsList": {
+        "bytes": 35729,
+        "sha256": "3269eb78fe3bdb104e1bcdcb58b16a1e57d4171c8e60cc85e3f65f077457e575"
+      },
+      "toolsListHead": {
+        "bytes": 35729,
+        "sha256": "3269eb78fe3bdb104e1bcdcb58b16a1e57d4171c8e60cc85e3f65f077457e575"
+      },
+      "metadataChanges": [],
+      "listedResources": [
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 9486,
+        "suite": 9451,
+        "HTTP": 6925,
+        "success": 6039,
+        "InMemoryTransport": 1899,
+        "refusals": 3447,
+        "probe": 35,
+        "refusedProbes": 35,
+        "StdioServerTransport": 662
+      },
+      "answersByTool": {
+        "case_study_generator": 1457,
+        "newsletter_builder": 1150,
+        "webinar_script": 1081,
+        "content_repurposer": 740,
+        "thought_leadership_series": 1036,
+        "testimonial_capture": 1335,
+        "sales_enablement_content": 1242,
+        "craft_content_improver": 718,
+        "customer_result_to_content": 705,
+        "unknown": 22
+      },
+      "differences": [],
+      "baseTextSha256": [
+        "d5020728a06c69cc31350cb19249b64b26d6664ed9e22e469e92f4db3ec888b9",
+        "747a2a302a89c8be9aaf9a4f71e55c8f8d8bfdcfd8c8983e072996a4cb33f128",
+        "3c959c7bc8cf3eafc3d3fdb66eeb34c78a68910138c3b827ff506637ae09e88e"
+      ],
+      "headTextSha256": [
+        "d5020728a06c69cc31350cb19249b64b26d6664ed9e22e469e92f4db3ec888b9",
+        "747a2a302a89c8be9aaf9a4f71e55c8f8d8bfdcfd8c8983e072996a4cb33f128",
+        "3c959c7bc8cf3eafc3d3fdb66eeb34c78a68910138c3b827ff506637ae09e88e"
+      ]
+    },
+    {
+      "profile": "wave",
+      "payload": "meta",
+      "domainEnabled": false,
+      "baseHash": "fb57e036011f",
+      "headHash": "71c499189140",
+      "changedCompiledModules": [
+        "build-profile.js",
+        "chain-results-html.js",
+        "helix-results-html.js",
+        "widget-document.js"
+      ],
+      "toolCount": 12,
+      "toolsList": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "toolsListHead": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "metadataChanges": [],
+      "listedResources": [
+        "ui://helix/handcrafted_voice_check/v1.html",
+        "ui://helix/craft_content_improver/v1.html",
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 808,
+        "fixture": 22,
+        "HTTP": 31,
+        "success": 268,
+        "probe": 9,
+        "refusals": 540,
+        "refusedProbes": 9,
+        "suite": 777,
+        "InMemoryTransport": 777
+      },
+      "answersByTool": {
+        "craft_content_improver": 115,
+        "handcrafted_voice_check": 113,
+        "launch_copy_check": 369,
+        "newsletter_source_check": 211
+      },
+      "differences": [],
+      "baseTextSha256": "24d92c9bdd714a0e293bfe0cb9d3179b22f341335d8e427e1accd87c42f4d073",
+      "headTextSha256": "24d92c9bdd714a0e293bfe0cb9d3179b22f341335d8e427e1accd87c42f4d073"
+    },
+    {
+      "profile": "wave",
+      "payload": "meta",
+      "domainEnabled": true,
+      "baseHash": "0db89cd29746",
+      "headHash": "1670c7a08cb4",
+      "changedCompiledModules": [
+        "build-profile.js",
+        "chain-results-html.js",
+        "helix-results-html.js",
+        "widget-document.js"
+      ],
+      "toolCount": 12,
+      "toolsList": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "toolsListHead": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "metadataChanges": [],
+      "listedResources": [
+        "ui://helix/handcrafted_voice_check/v1.html",
+        "ui://helix/craft_content_improver/v1.html",
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 2,
+        "fixture": 2,
+        "HTTP": 2,
+        "success": 2
+      },
+      "answersByTool": {
+        "craft_content_improver": 1,
+        "handcrafted_voice_check": 1
+      },
+      "differences": [],
+      "baseTextSha256": "46f639e084a1302fafc26e584406e7d0cd14a43c023a0818b398cacdd985a59c",
+      "headTextSha256": "46f639e084a1302fafc26e584406e7d0cd14a43c023a0818b398cacdd985a59c"
+    },
+    {
+      "profile": "wave",
+      "payload": "full",
+      "domainEnabled": false,
+      "baseHash": "d1597aa640c1",
+      "headHash": "c010069c555b",
+      "changedCompiledModules": [
+        "build-profile.js",
+        "chain-results-html.js",
+        "helix-results-html.js",
+        "widget-document.js"
+      ],
+      "toolCount": 12,
+      "toolsList": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "toolsListHead": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "metadataChanges": [],
+      "listedResources": [
+        "ui://helix/handcrafted_voice_check/v1.html",
+        "ui://helix/craft_content_improver/v1.html",
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 229,
+        "fixture": 22,
+        "HTTP": 22,
+        "success": 106,
+        "suite": 207,
+        "InMemoryTransport": 207,
+        "refusals": 123
+      },
+      "answersByTool": {
+        "craft_content_improver": 115,
+        "handcrafted_voice_check": 110,
+        "launch_copy_check": 2,
+        "newsletter_source_check": 2
+      },
+      "differences": [],
+      "baseTextSha256": "b96aca52a55bdfb21910e5f9d6cc248892b21c9b37b7a5e6c7eaae470c0d110e",
+      "headTextSha256": "b96aca52a55bdfb21910e5f9d6cc248892b21c9b37b7a5e6c7eaae470c0d110e"
+    },
+    {
+      "profile": "wave",
+      "payload": "full",
+      "domainEnabled": true,
+      "baseHash": "02fc56b23e29",
+      "headHash": "dd0b2a692c4e",
+      "changedCompiledModules": [
+        "build-profile.js",
+        "chain-results-html.js",
+        "helix-results-html.js",
+        "widget-document.js"
+      ],
+      "toolCount": 12,
+      "toolsList": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "toolsListHead": {
+        "bytes": 41489,
+        "sha256": "7d0c0973bead603917bcc958da98c956ac9cee7670f27ff9ea43033a72b3bd19"
+      },
+      "metadataChanges": [],
+      "listedResources": [
+        "ui://helix/handcrafted_voice_check/v1.html",
+        "ui://helix/craft_content_improver/v1.html",
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 2,
+        "fixture": 2,
+        "HTTP": 2,
+        "success": 2
+      },
+      "answersByTool": {
+        "craft_content_improver": 1,
+        "handcrafted_voice_check": 1
+      },
+      "differences": [],
+      "baseTextSha256": "46f639e084a1302fafc26e584406e7d0cd14a43c023a0818b398cacdd985a59c",
+      "headTextSha256": "46f639e084a1302fafc26e584406e7d0cd14a43c023a0818b398cacdd985a59c"
+    },
+    {
+      "profile": "slice",
+      "payload": "meta",
+      "domainEnabled": false,
+      "baseHash": "57e21c278a73",
+      "headHash": "918dff5e5844",
+      "changedCompiledModules": [
+        "build-profile.js",
+        "chain-results-html.js",
+        "helix-results-html.js",
+        "widget-document.js"
+      ],
+      "toolCount": 9,
+      "toolsList": {
+        "bytes": 35616,
+        "sha256": "b82c10589ceb30683daaedaa92bfa6228da7e6a69a0c57d402abafaeed196573"
+      },
+      "toolsListHead": {
+        "bytes": 35616,
+        "sha256": "b82c10589ceb30683daaedaa92bfa6228da7e6a69a0c57d402abafaeed196573"
+      },
+      "metadataChanges": [],
+      "listedResources": [
+        "ui://helix/results/v1.html",
+        "ui://helix/results/chains/v1.html"
+      ],
+      "answers": {
+        "answers": 1,
+        "suite": 1,
+        "InMemoryTransport": 1,
+        "success": 1
+      },
+      "answersByTool": {
+        "craft_content_improver": 1
+      },
+      "differences": [],
+      "baseTextSha256": "e5650a05297706fa238daeaf4a48049fe526b599b4a545effc675b9b8cd0c933",
+      "headTextSha256": "e5650a05297706fa238daeaf4a48049fe526b599b4a545effc675b9b8cd0c933"
+    }
+  ],
+  "resourceHtmlSha256": {
+    "ui://helix/results/v1.html": {
+      "before": "a581023d24d321f33b9622078f6b9b1ce658e0773cde47a96403e4370c7ff853",
+      "after": "f1483df10f6f390dc7e2be6c310125f61ee1bbf1a618975fb6b5a2c7a676704a"
+    },
+    "ui://helix/results/chains/v1.html": {
+      "before": "328ddd1c8886f6bff610b9650138645b87aed90c74f2930d7b433bb4dc63dbad",
+      "after": "3aa04599b4beae24ff582379849be1afb1f610aa0a2826b794c6a76842c553ce"
+    },
+    "ui://helix/handcrafted_voice_check/v1.html": {
+      "before": "fb6a5433ae621b2c211848fa851b7ce343ec9b9bd30e82912ae42c7764251ec9",
+      "after": "2a701f963ce77e243d6453b373d191818f60471639ef382711db8d74a834cdfd"
+    },
+    "ui://helix/craft_content_improver/v1.html": {
+      "before": "fb6a5433ae621b2c211848fa851b7ce343ec9b9bd30e82912ae42c7764251ec9",
+      "after": "2a701f963ce77e243d6453b373d191818f60471639ef382711db8d74a834cdfd"
+    }
+  }
+}

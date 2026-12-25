@@ -481,3 +481,25 @@ for (const join of [', ', ' and ']) {
     }
   });
 }
+
+for (const category of ['mapping service', 'delivery platform', 'regional parcel tracking solution']) {
+  clients('R3.2 withholds a top ranking for a ' + category + ' in both fields', async ({ reuse }) => {
+    const rank = 'We are the number one ' + category + ' for couriers.';
+    for (const text of [
+      await reuse(rank + ' ' + dispatch, { target_formats: allFormats }),
+      await reuse(dispatch, { key_message: rank, target_formats: allFormats }),
+    ]) {
+      assert.match(text, /Claims to source before you publish:.*"the number one"/i);
+      assert.doesNotMatch(text.split('## Repurposed Content')[1], /number one/i);
+      assert.match(text, /Subject: The depot records each return before collection/);
+      assert.match(text, /Core Message\*\* \| The depot records each return before collection/);
+      assert.ok(drafts(text).includes(dispatch));
+    }
+    for (const literal of ['Take the number one bus to the depot.', 'Write the number one in the first box.', 'Only 3 clinics open on weekends.']) {
+      for (const text of [await reuse(literal), await reuse(dispatch, { key_message: literal })]) {
+        assert.doesNotMatch(text, /Claims to source before you publish/);
+        assert.ok(drafts(text).includes(literal));
+      }
+    }
+  });
+}

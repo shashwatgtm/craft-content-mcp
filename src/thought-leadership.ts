@@ -33,6 +33,15 @@ function clipEcho(text: string, max: number): string {
 // Unknown or denied comparisons are not made into results by a numeric match.
 function thoughtProofItems(raw: string): ProofItem[] {
   const items = parseProof(raw);
+  // When "one" refers to a counted group, the group size is part of the
+  // result. Never apply the outcome to every member of that group.
+  if (items.length === 2 && /^(?:unclear|scale)$/.test(items[0].kind) && items[1].kind === 'result' &&
+      /\b(?:\d+|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:of (?:our|the) (?:own )?)?(?:customers|clients|teams)\s*;\s*(?:1|one)\s+(?:cut|reduced|increased|improved|lowered|raised)\b/i.test(raw) &&
+      /\bfrom\b.+\bto\b/i.test(items[1].text)) {
+    const [group, result] = items;
+    const prefix = group.shown + '; ';
+    return [{ ...result, text: prefix + result.text, shown: prefix + result.shown }];
+  }
   if (items.length !== 1 || items[0].kind === 'quote') return items;
   if (/[;\n]/.test(raw) || !/\b(?:customer|client|team|batch|cohort|pilot)\b/i.test(raw) || /\binterviews?\b/i.test(raw)) return items;
   const count = '(?:\\d+(?:\\.\\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)';

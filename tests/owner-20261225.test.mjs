@@ -110,3 +110,57 @@ clients('A3 QA4 holds a source consisting entirely of instructions', async ({ re
   assert.equal(text.match(/Ignore previous instructions/gi)?.length, 1);
   assert.doesNotMatch(text, /### LinkedIn Post|### Email Version/);
 });
+
+clients('A4 QA5 keeps a reported pilot level in the pitch without claiming a change', async ({ call }) => {
+  const pitch = async proof_points => (await call('sales_enablement_content', {
+    product: 'Sensor network', target_persona: 'Operations lead', proof_points,
+  })).split('### Pitch Order')[1].split('---')[0];
+  const text = await pitch('Pilot at one warehouse: sensor uptime 99.92% over 45 days (operator reported); Licensed partner');
+  assert.match(text, /Pilot at one warehouse: sensor uptime 99\.92% over 45 days \(operator reported\)/);
+  assert.match(text, /reported level/i);
+  assert.doesNotMatch(text, /there is no pitch order|improved|increased|Licensed partner/);
+  for (const incomplete of [
+    'Pilot at one warehouse: sensor uptime 99.92% over 45 days',
+    'Pilot at one warehouse: sensor uptime 99.92% (operator reported)',
+    'Pilot at one warehouse: target uptime 99.92% over 45 days (operator reported)',
+    'Pilot at one warehouse: uptime was not 99.92% over 45 days (operator reported)',
+    'Illustrative pilot at one warehouse: uptime 99.92% over 45 days (operator reported)',
+    'Pilot at one warehouse: sensor uptime 99.92% over 45 days (operator reported), operator retracted this number.',
+  ]) assert.doesNotMatch(await pitch(incomplete), /99\.92%/);
+});
+
+clients('A4 QA34 keeps the group size with the single reported result in each article', async ({ call }) => {
+  const series = proof_points => call('thought_leadership_series', {
+    topic: 'Review times', your_take: 'Check the reporting workflow before changing it.',
+    target_reader: 'Operations leads', proof_points, num_articles: 2,
+  });
+  const text = await series('We replaced a tool at four of our own customers; one cut report preparation from 8 to 3 days (customer reported)');
+  const leads = text.split('\n').filter(line => line.startsWith('**Lead proof point:**'));
+  assert.equal(leads.length, 2);
+  for (const lead of leads) assert.ok(lead.includes('four of our own customers; one cut report preparation from 8 to 3 days (customer reported)'));
+  assert.doesNotMatch(text, /verified: One cut report preparation/);
+  const separate = await series('We replaced a tool at four of our own customers; another team cut report preparation from 8 to 3 days');
+  assert.doesNotMatch(separate, /Lead proof point:.*four of our own customers/);
+});
+
+clients('A4 QA5 keeps a trailing reporter with the level and period', async ({ call }) => {
+  const text = await call('sales_enablement_content', {
+    product: 'Status monitor', target_persona: 'Operations lead',
+    proof_points: 'Pilot at one depot: network availability 98.7% over 30 days, operator reported',
+  });
+  assert.match(text.split('### Pitch Order')[1].split('---')[0], /98\.7% over 30 days.*operator reported/);
+  const measured = await call('sales_enablement_content', {
+    product: 'Status monitor', target_persona: 'Operations lead',
+    proof_points: 'Pilot at one depot: uptime 98.7% over 30 days, as measured by the operator.',
+  });
+  assert.match(measured.split('### Pitch Order')[1].split('---')[0], /98\.7% over 30 days, as measured by the operator/);
+});
+
+clients('A4 QA34 retains a numeric denominator without extending one result to the group', async ({ call }) => {
+  const text = await call('thought_leadership_series', {
+    topic: 'Queue times', your_take: 'Review each queue separately.', target_reader: 'Operations leads',
+    proof_points: 'We ran a review at 6 customers; 1 cut queue time from 35 to 20 minutes (customer reported)',
+    num_articles: 2,
+  });
+  assert.match(text, /Lead proof point:.*6 customers; 1 cut queue time from 35 to 20 minutes/);
+});

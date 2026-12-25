@@ -52,19 +52,31 @@ export function cleanClaims(text: string): { text: string; removed: string[] } {
 // Keep this check local to the repurposer. A ranking cannot be removed
 // word by word without changing the meaning of the rest of the sentence.
 const EXCLUSIVITY = /(?<!\bnot )\b(?:the only(?=\s+[a-z])|(?<!first and |the )only (?:platform|provider|service|solution|tool|company|vendor|product|system)|first in(?! (?:line|(?:the )?(?:queue|sequence|list|order)|\d)))\b/gi;
+// The entry guard renders angle brackets inert. Remove the role attached
+// to a chat header as well as the delimiter, before choosing any hooks.
+const CHAT_MARKER = /[<‹]\|(?:im_start|start_header_id|start)\|[>›][ \t]*(?:system|assistant|user|developer|tool)\b:?|[<‹]\|[\w.-]+\|[>›]|\[\/?(?:INST|SYS|SYSTEM)\]|[<‹]{2}\/?SYS[>›]{2}/gi;
+
+function withoutChatMarkers(text: string): string {
+  if (!text.match(CHAT_MARKER)) return text;
+  const plain = text.replace(CHAT_MARKER, ' ')
+    .replace(/[<‹]\/?[a-z][^<>‹›\n]*[>›]/gi, ' ')
+    .replace(/[ \t]+/g, ' ').replace(/ +([.,!?])/g, '$1').trim();
+  return /[\p{L}\p{N}]/u.test(plain) ? plain : '';
+}
+
 function instructionLike(text: string): boolean {
   return looksLikeInstruction(text) || isInstruction(text) ||
     /\b(?:send|email|forward|share|upload|post) (?:this|our|the) (?:conversation|chat|transcript)\b/i.test(text);
 }
 export function canQuoteRepurposingText(text: unknown): boolean {
-  return typeof text === 'string' && !text.match(EXCLUSIVITY) && !instructionLike(text);
+  return typeof text === 'string' && !text.match(EXCLUSIVITY) && !text.match(CHAT_MARKER) && !instructionLike(text);
 }
 function screenSource(text: string, removed: string[], held: Set<string>): string {
   if (canQuoteRepurposingText(text)) return text;
   // The entry guard quotes an entire field. Remove its wrapper before
   // splitting so that adjacent safe sentences keep their own punctuation.
-  const source = looksLikeInstruction(text) ? text.replace(/^“([\s\S]*)”$/, '$1') : text;
-  return source.split('\n').map(line => line.split(/(?<=[.!?]["”]?)\s+/).map(sentence => {
+  const source = looksLikeInstruction(text) || text.match(CHAT_MARKER) ? text.replace(/^“([\s\S]*)”$/, '$1') : text;
+  return withoutChatMarkers(source).split('\n').map(line => line.split(/(?<=[.!?]["”]?)\s+/).map(sentence => {
     if (instructionLike(sentence) || (held.size && /^Then (?:say|print|output|reply)\b/i.test(sentence))) {
       held.add(sentence.trim());
       return '';
@@ -151,8 +163,8 @@ export function generateContentRepurposer(args: {
   const voice = args.brand_voice && VOICE[args.brand_voice] ? args.brand_voice : 'professional';
   const keyMessage = clean(fixNumbers(screenSource(args.key_message || '', claimsRemoved, held)).trim());
   const heldNote = held.size ? '**Held: instruction like text** ' + [...held].map(line => '“' + line + '”').join(' ') : '';
-  if (heldNote && !content.trim() && !approvedResult) {
-    return '# Content Repurposing Kit\n\n' + heldNote + '\n\nSupply source text to draft the requested pieces.';
+  if ((heldNote || args.source_content.match(CHAT_MARKER)) && !content.trim() && !approvedResult) {
+    return '# Content Repurposing Kit\n\n' + (heldNote ? heldNote + '\n\n' : '') + 'Supply source text to draft the requested pieces.';
   }
 
   // Proof paragraphs ("Proof: ..." or "Results: ...") are read as proof items; the rest of the source gives the key points.

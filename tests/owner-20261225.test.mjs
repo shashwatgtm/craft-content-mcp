@@ -503,3 +503,33 @@ for (const category of ['mapping service', 'delivery platform', 'regional parcel
     }
   });
 }
+
+for (const metadata of [
+  'Sender: Dispatch desk',
+  'Reader action: Check the collection log.',
+  'Source URL: https://example.invalid/returns',
+  'Sender: Dispatch desk\nReader action: Check the collection log.\nSource URL: https://example.invalid/returns',
+]) {
+  clients('R3.3 requests usable copy for metadata alone ' + metadata.split('\n').length + ' lines starting with ' + metadata.split(':')[0], async ({ reuse }) => {
+    const empty = await reuse(metadata, { target_formats: allFormats });
+    assert.match(empty, /MISSING usable source text/);
+    assert.doesNotMatch(empty, /## Repurposed Content|### LinkedIn Post|## Source Notes|^\.$/m);
+    const usable = await reuse(metadata + '\n' + dispatch, { target_formats: allFormats });
+    assert.ok(drafts(usable).includes(dispatch));
+    assert.equal(drafts(usable).match(/^### /gm)?.length, 10);
+  });
+}
+
+clients('R3.3 treats empty evidence labels as missing copy after extraction', async ({ reuse }) => {
+  const text = await reuse('Sender: Returns desk\nProof:\nResults:', { target_formats: allFormats });
+  assert.match(text, /MISSING usable source text/);
+  assert.doesNotMatch(text, /## Repurposed Content|^\.$/m);
+});
+
+clients('R3.3 uses the supplied result when a proof line is the only usable copy', async ({ reuse }) => {
+  const result = 'In a 5 week trial, missed checks fell from 18% to 8%, measured by the team.';
+  const text = await reuse('Proof: ' + result, { target_formats: allFormats });
+  assert.match(text, /### LinkedIn Post\s+---\s+In a 5 week trial, missed checks fell from 18% to 8%, measured by the team\./);
+  assert.ok(text.includes('**Stat Card 1:**\n> ' + result));
+  assert.doesNotMatch(drafts(text), /^\.$/m);
+});

@@ -178,8 +178,13 @@ export function generateContentRepurposer(args, approvedResult) {
     const voice = args.brand_voice && VOICE[args.brand_voice] ? args.brand_voice : 'professional';
     const keyMessage = clean(fixNumbers(screenSource(args.key_message || '', claimsRemoved, held)).trim());
     const heldNote = held.size ? '**Held: instruction like text** ' + [...held].map(line => '“' + line + '”').join(' ') : '';
-    if ((heldNote || CHAT_MARKER.test(args.source_content)) && !content.trim() && !approvedResult) {
-        return '# Content Repurposing Kit\n\n' + (heldNote ? heldNote + '\n\n' : '') + 'Supply source text to draft the requested pieces.';
+    if (!approvedResult && !/[\p{L}\p{N}]/u.test(content) &&
+        (claimsRemoved.length || heldNote || CHAT_MARKER.test(args.source_content))) {
+        const claims = claimsRemoved.length
+            ? '**Claims to source before you publish:** ' + proseJoin([...new Set(claimsRemoved)].map(c => '"' + c + '"')) + '.'
+            : '';
+        const request = claims ? 'MISSING usable source text. Supply source text with a supported statement.' : 'Supply source text to draft the requested pieces.';
+        return ['# Content Repurposing Kit', claims, heldNote, request].filter(Boolean).join('\n\n');
     }
     // Proof paragraphs ("Proof: ..." or "Results: ...") are read as proof items; the rest of the source gives the key points.
     const paras = content.split(/\n+/).map((l) => l.trim()).filter(Boolean);

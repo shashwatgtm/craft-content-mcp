@@ -51,7 +51,10 @@ export function cleanClaims(text: string): { text: string; removed: string[] } {
 
 // Keep this check local to the repurposer. A ranking cannot be removed
 // word by word without changing the meaning of the rest of the sentence.
-const EXCLUSIVITY = /(?<!\bnot )\b(?:the only(?=\s+[a-z])|(?<!first and |the )only (?:platform|provider|service|solution|tool|company|vendor|product|system)|the sole provider|first to market|the number one(?! (?:priority|concern|issue|reason|thing|goal|question|task|problem|rule)\b)|no other vendor offers|first in(?! (?:line|(?:the )?(?:queue|sequence|list|order)|\d)))\b/gi;
+// A number can identify a route or a numeral. Require a ranking verb,
+// a competitive category or a ranking label before withholding it.
+const RANKING = /\b(?:the number one(?= (?:choice|provider|platform|vendor|company|brand|product|service|tool|solution|supplier|seller|leader|rank|position|spot)\b)|(?<=(?:are|is|was|were|ranked|ranks) )(?:the )?number one(?=\s*(?:$|[.,!?]|(?:in|for|among|across|worldwide)\b))|ranks? (?:as )?(?:number one|first)|(?:took|won) first place)\b/i;
+const EXCLUSIVITY = new RegExp(String.raw`(?<!\bnot )\b(?:the only(?=\s+[a-z])|(?<!first and |the )only (?:platform|provider|service|solution|tool|company|vendor|product|system)|the sole provider|first to market|${RANKING.source}|no other vendor offers|first in(?! (?:line|(?:the )?(?:queue|sequence|list|order)|\d)))\b`, 'gi');
 
 // An incomplete opener is enough to disqualify an excerpt in the guide.
 // The entry guard can turn angle brackets into angle quotes.

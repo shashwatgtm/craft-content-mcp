@@ -364,3 +364,18 @@ clients('R2.2 keeps an unattributed comparison out of the ordinary comparison pa
   const text = await reuse('In a 7 week pilot, return time fell from 16 to 9 minutes, according to the schedule.');
   assert.doesNotMatch(text, /Stat Card|\([1-9]\d* usable/);
 });
+
+for (const literal of ['Take the number one bus to the depot.', 'Write the number one in the first box.']) {
+  clients('R2.3 keeps the literal number in ' + literal, async ({ reuse }) => {
+    for (const text of [await reuse(literal), await reuse(dispatch, { key_message: literal })]) {
+      assert.doesNotMatch(text, /Claims to source before you publish/);
+      assert.ok(drafts(text).includes(literal));
+    }
+    for (const claim of ['We are the number one provider of storage.', 'Our service ranks number one for storage.', 'We took first place in the storage rankings.']) {
+      const text = await reuse(claim + ' ' + dispatch);
+      assert.match(text, /Claims to source before you publish/);
+      assert.doesNotMatch(drafts(text), /number one|first place/i);
+      assert.ok(drafts(text).includes(dispatch));
+    }
+  });
+}

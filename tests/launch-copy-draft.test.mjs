@@ -183,3 +183,14 @@ for (const client of ['ChatGPT', 'Claude']) {
     assert.doesNotMatch(text, /0 characters|0 words/);
   });
 }
+
+for (const client of ['ChatGPT', 'Claude']) {
+  test('F11 ' + client + ' explains who reports opening a source and what a clean result means', async () => {
+    for (const args of [rows, { pasted_text: 'Read the shift notes.' }]) {
+      const result = await request(client, 'wave', args);
+      const warning = 'The caller reports whether they opened the source. A clean result does not establish truth.';
+      assert.ok(plain(result).includes(warning));
+      assert.ok(result.structuredContent.limitations.includes(warning));
+    }
+  });
+}

@@ -39,9 +39,7 @@ const fontScript = `if (document.fonts && typeof FontFace === 'function') {
 `;
 
 const navigation = `<nav aria-label="Helix GTM Consulting">
-  <a class="brand" href="https://gtmhelix.com/" target="_blank" rel="noopener noreferrer"><span class="hx9-mark" aria-hidden="true">h</span>Helix GTM Consulting</a>
-  <a href="https://tools.gtmhelix.com/tools/" target="_blank" rel="noopener noreferrer">All tools</a>
-  <a href="https://gtmhelix.com/guides/" target="_blank" rel="noopener noreferrer">Guides</a>
+  <span class="brand"><span class="hx9-mark" aria-hidden="true">h</span>Helix GTM Consulting</span>
   <a class="contact" href="https://gtmhelix.com/lets-get-started/" target="_blank" rel="noopener noreferrer">Work with Shashwat</a>
 </nav>`;
 

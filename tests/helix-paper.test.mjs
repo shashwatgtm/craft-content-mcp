@@ -155,15 +155,11 @@ test('G2 every results header has the official mark, navigation and one contact 
     checkMark(document.querySelector('style').textContent);
     const nav = document.querySelector('header nav');
     assert.equal(nav?.querySelector('.hx9-mark')?.outerHTML, mark);
-    assert.deepEqual([...nav.querySelectorAll('a')].map(a => [a.textContent, a.getAttribute('href')]), [
-      ['hHelix GTM Consulting', 'https://gtmhelix.com/'],
-      ['All tools', 'https://tools.gtmhelix.com/tools/'],
-      ['Guides', 'https://gtmhelix.com/guides/'],
-      ['Work with Shashwat', 'https://gtmhelix.com/lets-get-started/'],
-    ]);
+    assert.equal(nav.querySelector('.brand').textContent, 'hHelix GTM Consulting');
+    assert.equal(nav.querySelector('.contact').getAttribute('href'), 'https://gtmhelix.com/lets-get-started/');
     assert.equal(nav.querySelectorAll('.contact').length, 1);
     assert.equal(nav.querySelector('.contact').textContent, 'Work with Shashwat');
-    assert.equal(nav.querySelectorAll('a[target="_blank"][rel="noopener noreferrer"]').length, 4);
+    assert.equal(nav.querySelectorAll('a[target="_blank"][rel="noopener noreferrer"]').length, 1);
   }
 });
 
@@ -176,4 +172,17 @@ test('B1 compare the complete hidden Wave notice with both shipped licences and 
   assert.equal(text, files.join('\n'));
   // Pin the complete text node at 073ef096. The r2 notice covered the retired fonts.
   assert.equal(createHash('sha256').update(text).digest('hex'), '1cd594aa4f24371fca6e252db53c3a0283e8714fefdc8df58cf784890b9dc7c3');
+});
+
+test('G2 the contact action is the only destination in every rendered header', () => {
+  const dir = 'tests/hardening-20261224/snapshots/';
+  const snapshots = readdirSync(new URL(dir, root)).filter(f => /\.(helix|wave)\..*\.snap$/.test(f));
+  assert.equal(snapshots.length, 9);
+  for (const html of [HELIX_RESULTS_HTML, CHAIN_RESULTS_HTML, WIDGET_HTML, ...snapshots.map(f => read(dir + f))]) {
+    const header = parseHTML(html).document.querySelector('header');
+    assert.equal(header.querySelectorAll('a').length, 1);
+    assert.equal(header.querySelector('a').textContent, 'Work with Shashwat');
+    assert.equal(header.querySelector('.brand').closest('a'), null);
+    assert.doesNotMatch(header.textContent, /All tools|Guides/);
+  }
 });

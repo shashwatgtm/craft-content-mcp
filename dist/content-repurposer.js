@@ -119,13 +119,16 @@ const RESULT_COMPARISON = new RegExp(`\\bfrom\\s+${COMPARISON_VALUE}\\s+(?:[a-z]
 const RATE_CHANGE = /\bfrom\s+\d+(?:\.\d+)?\s*%\s+to\s+\d+(?:\.\d+)?\s*%/i;
 const PERIOD = new RegExp('\\b' + COMPARISON_VALUE + '[- ]+(?:hours?|days?|weeks?|months?|quarters?|years?)\\b|\\bQ[1-4] +\\d{4}\\b', 'i');
 const WITHDRAWN_RESULT = /\b(?:(?:retracted|withdrew|disputed) (?:the |this )?(?:figure|number|result)|(?:figure|number|result) (?:was |is |has been )?(?:retracted|withdrawn|disputed))\b/i;
-const MEASURER = /\b(?:(?:measured|recorded|reported|tracked) by (?:(?:the|an?) )?(?!(?:the|an?|unknown|unnamed|nobody|unspecified|none)\b)[a-z]+|(?:customer|client|operator|team)[- ](?:reported|measured))\b/i;
+// A counted location or group can supply scope without the word "pilot".
+// A duration alone does not identify the group that was measured.
+const COUNTED_SCOPE = new RegExp('\\b(?:at|across|among|in|for) ' + COMPARISON_VALUE + ' (?!hours?\\b|days?\\b|weeks?\\b|months?\\b|quarters?\\b|years?\\b)[a-z]+\\b', 'i');
+const MEASURER = /\b(?:(?:(?:measured|recorded|reported|tracked) by|according to) (?:(?:the|an?) )?(?!(?:the|an?|unknown|unnamed|nobody|unspecified|none)\b)[a-z]+|(?:customer|client|operator|team)[- ](?:reported|measured))\b/i;
 // Commas often separate the pilot, the comparison and the measurer. They
 // describe one observation and must stay together on the card.
 function measuredComparison(sentence) {
     const change = RATE_CHANGE.test(sentence) ? RATE_CHANGE : RESULT_COMPARISON;
     if (!change.test(sentence) || !PERIOD.test(sentence) || !MEASURER.test(sentence) ||
-        !/\b(?:pilot|trial|customer|client|team|cohort|study)\b/i.test(sentence))
+        (!/\b(?:pilot|trial|customers?|clients?|teams?|cohort|study)\b/i.test(sentence) && !COUNTED_SCOPE.test(sentence)))
         return;
     if (readSignal(sentence, change).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' ||
         missingEvidence(sentence) || /\b(?:if|would|could|might|will|aim|target|expect|forecast|promise|not|never|no|unverified|projected)\b/i.test(sentence))
@@ -168,7 +171,7 @@ export function generateContentRepurposer(args, approvedResult) {
             return [measured];
         // Do not let the list parser strip a warning from a scoped rate.
         if (!value.includes(';') && RATE_CHANGE.test(value) && PERIOD.test(value) &&
-            /\b(?:measured|reported|recorded|tracked) by\b/i.test(value) && sentencesOf(value).length === 1) {
+            /\b(?:(?:measured|reported|recorded|tracked) by|according to)\b/i.test(value) && sentencesOf(value).length === 1) {
             return [{ text: value, shown: value, label: '', kind: 'unclear', figure: true }];
         }
         return parseProof(value);

@@ -24,5 +24,9 @@ export default async (request, context) => {
 export const config = {
   path: '/*',
   excludedPath: ['/assistant/launcher.mjs', '/assistant/panel.mjs', '/assistant/launcher.css', '/assistant/handoff.mjs', '/assistant/tool-next.json', '/assistant/sites.json', '/assets/*', '/og/*', '/images/*',
-    '/lets-get-started', '/lets-get-started/*', '/contact', '/contact/*', '/forms/*', '/thank-you/*', '/404.html', '/500.html', '/writing/subscribed/*', '/ai-trendwatch', '/ai-trendwatch/*', '/favicon.ico', '/favicon.svg', '/robots.txt', '/sitemap.xml'],
+    '/lets-get-started', '/lets-get-started/*', '/contact', '/contact/*', '/forms/*', '/thank-you/*', '/404.html', '/500.html', '/writing/subscribed/*', '/ai-trendwatch', '/ai-trendwatch/*', '/favicon.ico', '/favicon.svg', '/robots.txt', '/sitemap.xml',
+    // 25 Dec 2026: the launcher only adds its tag to HTML pages, so the MCP, API and well known endpoints and static files skip it to save edge invocations.
+    '/mcp', '/mcp/*', '/mcp-sse', '/mcp-sse/*', '/api', '/api/*', '/.well-known/*', '/.netlify/*', '/tools/icp-intelligence/api/*',
+    '/*.css', '/*.js', '/*.mjs', '/*.map', '/*.json', '/*.png', '/*.jpg', '/*.jpeg', '/*.gif', '/*.svg', '/*.webp', '/*.avif', '/*.ico',
+    '/*.woff', '/*.woff2', '/*.ttf', '/*.pdf', '/*.webmanifest', '/*.mp4', '/*.zip', '/*.xml', '/*.txt'],
 };

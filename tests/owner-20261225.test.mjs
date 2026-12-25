@@ -609,3 +609,17 @@ for (const fact of [delay, trial + 'review time fell from 42 to 28 minutes']) {
     }
   });
 }
+
+for (const prefix of ['', 'Proof: ', 'Evidence: A gate opened; ']) {
+  clients('R4.3 checks customer quote cards ' + (prefix || 'outside proof'), async ({ reuse }) => {
+    const quote = words => dispatch + '\n' + prefix + 'Customer quote: “' + words + '.”';
+    for (const source of ['', ' according to the plan']) {
+      rejected(await reuse(quote(delay + source)));
+      rejected(await reuse(quote(trial + 'returns fell to 17, down from 34' + source)));
+    }
+    const ordinary = await reuse(quote('We file each return at the depot'));
+    assert.match(ordinary, /Quote Card \d+:\*\*\n> "We file each return at the depot\."/);
+    const supported = await reuse(quote(delay + attribution));
+    assert.ok(supported.includes('> "' + delay + attribution + '."'));
+  });
+}

@@ -642,3 +642,15 @@ for (const category of ['B2B mapping service', 'bus booking platform', 'route pl
     }
   });
 }
+
+for (const label of ['Sender : Returns desk', 'Reader action  : Check the log.', 'Source URL : https://example.invalid/',
+  'Title:', 'Title : \nSender : Returns desk\nProof :']) {
+  clients('R4.5 treats empty copy after normalising ' + JSON.stringify(label), async ({ reuse }) => {
+    const missing = await reuse(label);
+    assert.match(missing, /MISSING usable source text/);
+    assert.doesNotMatch(missing, /## Repurposed Content|### LinkedIn Post|## Source Notes/);
+    const valid = await reuse(label + '\n' + dispatch);
+    assert.ok(drafts(valid).includes(dispatch));
+    assert.match(valid, /Core Message\*\* \| The depot records each return before collection/);
+  });
+}

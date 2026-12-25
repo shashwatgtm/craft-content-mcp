@@ -235,7 +235,11 @@ export function generateContentRepurposer(args, approvedResult) {
     // Insert the approved evidence intact after extracting prose.
     const screened = screenSource(args.source_content, claimsRemoved, held);
     const source = approvedResult ? screened.replace(approvedResult.text, '').replaceAll(approvedResult.sentence, '') : screened;
-    const sourceLines = source.split('\n');
+    // Metadata labels allow the same spacing around the colon as proof
+    // labels. A title with no value contributes no source text.
+    const sourceLines = source.split('\n')
+        .map(line => line.replace(/^\s*(Sender|Reader action|Source URL)\s+:/i, '$1:'))
+        .filter(line => !/^\s*Title\s*:\s*$/i.test(line));
     const meta = (label) => sourceLines.find(l => new RegExp('^' + label + ':', 'i').test(l.trim()))?.replace(/^[^:]+:\s*/, '').trim() || '';
     // A labelled value can be retracted in the surrounding source notes.
     // Scope the correction to the metadata it names, not an unrelated product denial.

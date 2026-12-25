@@ -74,6 +74,23 @@ const COMPARISON_VALUE = '(?:\\d+(?:\\.\\d+)?|zero|one|two|three|four|five|six|s
 const UNMEASURED = /\b(?:unmeasured|no numerical improvement|not (?:yet )?(?:been )?measured)\b/i;
 const RESULT_COMPARISON = new RegExp(`\\bfrom\\s+${COMPARISON_VALUE}\\s+(?:[a-z]+\\s+){0,3}to\\s+${COMPARISON_VALUE}\\b|\\b(?:took|recorded|measured)\\s+${COMPARISON_VALUE}\\s+(?:[a-z]+\\s+){0,4}instead of\\s+${COMPARISON_VALUE}\\b`, 'i');
 
+const RATE_CHANGE = /\bfrom\s+\d+(?:\.\d+)?\s*%\s+to\s+\d+(?:\.\d+)?\s*%/i;
+const PERIOD = new RegExp('\\b' + COMPARISON_VALUE + '[- ]+(?:hours?|days?|weeks?|months?|quarters?|years?)\\b|\\bQ[1-4] +\\d{4}\\b', 'i');
+const WITHDRAWN_RESULT = /\b(?:(?:retracted|withdrew|disputed) (?:the |this )?(?:figure|number|result)|(?:figure|number|result) (?:was |is |has been )?(?:retracted|withdrawn|disputed))\b/i;
+const MEASURER = /\b(?:(?:measured|recorded|reported|tracked) by (?:(?:the|an?) )?(?!(?:the|an?|unknown|unnamed|nobody|unspecified|none)\b)[a-z]+|(?:customer|client|operator|team)[- ](?:reported|measured))\b/i;
+
+// Commas often separate the pilot, the comparison and the measurer. They
+// describe one observation and must stay together on the card.
+function measuredComparison(sentence: string): ProofItem | undefined {
+  const change = RATE_CHANGE.test(sentence) ? RATE_CHANGE : RESULT_COMPARISON;
+  if (!change.test(sentence) || !PERIOD.test(sentence) || !MEASURER.test(sentence) ||
+      !/\b(?:pilot|trial|customer|client|team|cohort|study)\b/i.test(sentence)) return;
+  if (readSignal(sentence, change).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' ||
+      missingEvidence(sentence) || /\b(?:if|would|could|might|will|aim|target|expect|forecast|promise|not|never|no|unverified|projected)\b/i.test(sentence)) return;
+  const text = sentence.trim().replace(/[.\s]+$/, '');
+  return { text, shown: text, label: '', kind: 'result', figure: true };
+}
+
 export function generateContentRepurposer(args: {
   your_sector?: string;
   source_content: string;
@@ -105,13 +122,29 @@ export function generateContentRepurposer(args: {
   // Proof paragraphs ("Proof: ..." or "Results: ...") are read as proof items; the rest of the source gives the key points.
   const paras = content.split(/\n+/).map((l) => l.trim()).filter(Boolean);
   const proofParas = paras.filter((l) => /^(?:proof|results?|evidence|customer results?)\s*:/i.test(l));
-  const proof = parseProof(proofParas.map((l) => l.replace(/^[A-Za-z ]+:\s*/, '')).join('\n'));
+  const proof = proofParas.flatMap(line => {
+    const value = line.replace(/^[A-Za-z ]+:\s*/, '');
+    const measured = !value.includes(';') && sentencesOf(value).length === 1 && measuredComparison(value);
+    if (measured) return [measured];
+    // Do not let the list parser strip a warning from a scoped rate.
+    if (!value.includes(';') && RATE_CHANGE.test(value) && PERIOD.test(value) &&
+        /\b(?:measured|reported|recorded|tracked) by\b/i.test(value) && sentencesOf(value).length === 1) {
+      return [{ text: value, shown: value, label: '', kind: 'unclear' as const, figure: true }];
+    }
+    return parseProof(value);
+  });
   const body = paras.filter((l) => !proofParas.includes(l)).join('\n');
   // A separate sentence can withdraw the apparent result of a comparison.
-  if (UNMEASURED.test(content)) {
+  if (UNMEASURED.test(content) || (RATE_CHANGE.test(content) && WITHDRAWN_RESULT.test(content))) {
     for (const item of proof) if (item.kind === 'result') item.kind = 'missing';
-  } else if (!proofParas.length) {
+  } else {
     for (const sentence of sentencesOf(body)) {
+      const measured = measuredComparison(sentence);
+      if (measured) {
+        proof.push(measured);
+        continue;
+      }
+      if (proofParas.length) continue;
       if (!/\b(?:pilot|customer|team|cohort|study)\b/i.test(sentence) || !RESULT_COMPARISON.test(sentence)) continue;
       if (readSignal(sentence, RESULT_COMPARISON).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' || /\b(?:if|would|could|might|aim|target|expect|forecast|promise|not|never|no)\b/i.test(sentence)) continue;
       const recognized = parseProof(sentence).filter(p => p.kind === 'result');
@@ -615,18 +648,19 @@ function extractCards(k: Kit): ({ text: string; by?: string; stat?: false } | { 
   if (!quotes.length && !k.kind.endsWith('transcript') && (unmeasured || comparison)) {
     for (const sentence of sentencesOf(k.source)) {
       const text = sentence.replace(/\.$/, '');
-      if (text.length > 180 || /[:"“”]|\bpartner\b/i.test(text)) continue;
+      if (text.length > 180 || /[:"“”]|\bpartner\b/i.test(text) || measuredComparison(text)) continue;
       if (unmeasured ? !UNMEASURED.test(text) : !k.points.includes(text)) continue;
       quotes.push({ text });
       if (unmeasured) break; // The remaining limitations accompany this excerpt.
     }
   }
   const unique = quotes.filter((quote, i) => quotes.findIndex(other => norm(other.text) === norm(quote.text) && other.by === quote.by) === i);
-  const stats = unique.length < 3 ? k.proof
-    .filter(p => !isPartnerItem(p) && p.kind === 'result' && (p.figure || RESULT_COMPARISON.test(p.text)) && p.shown.length <= 220)
+  const stats = k.proof
+    .filter(p => !isPartnerItem(p) && p.kind === 'result' && (p.figure || RESULT_COMPARISON.test(p.text)))
+    .filter(p => (unique.length < 3 && p.shown.length <= 220) || measuredComparison(p.text))
     .filter(p => !unique.some(q => norm(q.text) === norm(p.shown)))
-    .map(p => ({ text: endSentence(p.shown), stat: true as const })) : [];
-  return [...unique, ...stats].slice(0, 5);
+    .map(p => ({ text: endSentence(p.shown), stat: true as const }));
+  return [...unique.slice(0, stats.length ? 4 : 5), ...stats].slice(0, 5);
 }
 
 // Hashtags: the brand named in the key message or in "At X we built" (never a random word of the text), the sector's own terms that the

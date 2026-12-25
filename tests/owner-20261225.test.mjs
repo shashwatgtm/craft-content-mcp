@@ -548,3 +548,48 @@ for (const change of ['from 18ms to 8ms', 'from 18 to about 8', 'to 8 from 18',
     }
   });
 }
+
+const trial = 'In a 7 week pilot at two depots, ';
+const delay = trial + 'delays fell from 16% to 9%';
+const attribution = ', measured by the operations lead';
+const proofSource = proof => dispatch + '\nProof: ' + proof;
+const rejected = text => {
+  noResult(text);
+  assert.doesNotMatch(drafts(text), /\*\*Quote Card \d/);
+};
+
+for (const change of [
+  'waits fell from 34 minutes to under 17 minutes',
+  'waits fell from over 34 minutes to 17 minutes',
+  'returns fell from 34/day to 17/day',
+  'returns fell to 17, down from 34',
+  'returns fell 17% compared with the previous quarter',
+  'returns were 17 compared with 34 previously',
+]) {
+  clients('R4.1 checks both bounds before parsing ' + change, async ({ reuse }) => {
+    const fact = trial + change;
+    for (const source of ['', ' according to plan', ' according to the schedule', ' measured by the target', ' according to the forecast']) {
+      for (const tail of ['', '; The gate stayed open.']) {
+        rejected(await reuse(proofSource(fact + source + tail)));
+      }
+    }
+    for (const [good, index] of [[fact + attribution, 1], [proofSource(fact + attribution + '; The gate stayed open.'), 2]]) {
+      const text = await reuse(good);
+      assert.ok(text.includes('**Stat Card ' + index + ':**\n> ' + fact + attribution + '.'));
+      assert.match(text, /Proof Items Found\*\* \| \d+ \(1 usable/);
+    }
+    const mixed = await reuse(proofSource(delay + attribution + '; ' + fact));
+    assert.match(mixed, /Proof Items Found\*\* \| 2 \(1 usable/);
+    assert.ok(mixed.includes('**Stat Card 2:**\n> ' + delay + attribution + '.'));
+    assert.doesNotMatch(mixed.split('### Quote Cards')[1].split('## Source Notes')[0], /17|34/);
+  });
+}
+
+clients('R4.1 keeps unfamiliar numeric ranges out of the general proof parser', async ({ reuse }) => {
+  for (const change of ['waits fell from just over 32 minutes to barely 11 minutes',
+    'returns fell to 12 per shift, a drop from 33 per shift']) {
+    const fact = trial + change;
+    rejected(await reuse(proofSource(fact + '; The gate stayed open.')));
+    assert.ok((await reuse(fact + attribution)).includes('**Stat Card 1:**\n> ' + fact + attribution + '.'));
+  }
+});

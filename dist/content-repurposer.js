@@ -131,9 +131,17 @@ const UNMEASURED = /\b(?:unmeasured|no numerical improvement|not (?:yet )?(?:bee
 // source puts the new value first. Otherwise parseProof can see just "fell".
 const TENS = '(?:twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)';
 const NUMBER = String.raw `(?:${DIGITS}[a-z]*|(?:thir|four|fif|six|seven|eigh|nine)teen|${TENS}(?:[ -](?:one|two|three|four|five|six|seven|eight|nine))?|${SMALL_NUMBER})\b`;
-const QUANTITY = String.raw `(?:(?:about|around|roughly|approximately|nearly)\s+)?(?:(?:\p{Sc}|[A-Z]{3})\s*)?${NUMBER}(?:\s*%)?`;
-const WITH_UNIT = String.raw `${QUANTITY}(?:\s+(?:[a-z]+|/)){0,4}\s+`;
-const RESULT_COMPARISON = new RegExp(String.raw `\b(?:from\s+${WITH_UNIT}to|to\s+${WITH_UNIT}from|(?:took|recorded|measured)\s+${WITH_UNIT}instead of)\s+${QUANTITY}`, 'iu');
+const QUANTITY = String.raw `(?:(?:about|around|roughly|approximately|nearly|under|over|below|above|(?:less|more) than)\s+)?(?:(?:\p{Sc}|[A-Z]{3})\s*)?${NUMBER}(?:\s*%)?(?:\s*\/\s*[a-z]+)?`;
+const WITH_UNIT = String.raw `${QUANTITY}(?:\s+[a-z]+){0,4}`;
+const BOUNDS = String.raw `(?:from\s+${WITH_UNIT}\s+to|to\s+${WITH_UNIT},?\s+(?:(?:down|up)\s+)?from|(?:took|recorded|measured)\s+${WITH_UNIT}\s+instead of)\s+${QUANTITY}`;
+// A prior period can be the baseline even when only the change is numeric.
+// Detect the comparison before the list parser can split off either bound.
+const BASELINE = String.raw `${WITH_UNIT},?\s+(?:compared (?:with|to)|versus|vs\.?|against|(?:up|down) from)\s+(?:${QUANTITY}|(?=\S))`;
+// Unknown modifiers and units must not send a numeric range back to
+// parseProof, where a change verb on its own counts as a result.
+const VALUE_PHRASE = String.raw `(?:[a-z]+\s+){0,3}\p{Sc}?${DIGITS}`;
+const RANGE = String.raw `(?:from\s+${VALUE_PHRASE}[^;.!?\n]{0,60}?\bto|to\s+${VALUE_PHRASE}[^;.!?\n]{0,60}?\bfrom)\s+${VALUE_PHRASE}`;
+const RESULT_COMPARISON = new RegExp(String.raw `\b(?:${BOUNDS}|${BASELINE}|${RANGE})`, 'iu');
 const RATE_CHANGE = /\bfrom\s+\d+(?:\.\d+)?\s*%\s+to\s+\d+(?:\.\d+)?\s*%/i;
 const PERIOD = new RegExp('\\b' + COMPARISON_VALUE + '[- ]+(?:hours?|days?|weeks?|months?|quarters?|years?)\\b|\\bQ[1-4] +\\d{4}\\b', 'i');
 const WITHDRAWN_RESULT = /\b(?:(?:retracted|withdrew|disputed) (?:the |this )?(?:figure|number|result)|(?:figure|number|result) (?:was |is |has been )?(?:retracted|withdrawn|disputed))\b/i;

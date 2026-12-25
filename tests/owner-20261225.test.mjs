@@ -340,3 +340,27 @@ clients('R2.1 removes a separated role from the format notice', async ({ reuse }
   cleanHeader(text);
   assert.match(text, /### Email Version/);
 });
+
+const change = 'In a 7 week trial at two depots, late returns fell from 16% to 9%, ';
+for (const reference of ['according to plan', 'according to the schedule', 'measured by the project plan',
+  'reported by the team schedule']) {
+  clients('R2.2 withholds proof attributed to ' + reference, async ({ reuse }) => {
+    for (const prefix of ['', 'Proof: ']) {
+      const text = await reuse(prefix + change + reference + '.');
+      assert.doesNotMatch(text, /Stat Card|\([1-9]\d* usable/);
+    }
+    for (const nonReporter of ['according to the delivery target', 'according to the forecast']) {
+      assert.doesNotMatch(await reuse(change + nonReporter + '.'), /Stat Card/);
+    }
+    for (const reporter of ['according to the clinic team', 'measured by the operations lead', 'AS MEASURED BY THE CUSTOMER']) {
+      const text = await reuse(change + reporter + '.');
+      assert.ok(text.includes('**Stat Card 1:**\n> In a 7 week trial at two depots, late returns fell from 16% to 9%, ' + reporter + '.'));
+      assert.match(text, /Proof Items Found\*\* \| 1 \(1 usable/);
+    }
+  });
+}
+
+clients('R2.2 keeps an unattributed comparison out of the ordinary comparison parser', async ({ reuse }) => {
+  const text = await reuse('In a 7 week pilot, return time fell from 16 to 9 minutes, according to the schedule.');
+  assert.doesNotMatch(text, /Stat Card|\([1-9]\d* usable/);
+});

@@ -130,13 +130,22 @@ const WITHDRAWN_RESULT = /\b(?:(?:retracted|withdrew|disputed) (?:the |this )?(?
 // A counted location or group can supply scope without the word "pilot".
 // A duration alone does not identify the group that was measured.
 const COUNTED_SCOPE = new RegExp('\\b(?:at|across|among|in|for) ' + COMPARISON_VALUE + ' (?!hours?\\b|days?\\b|weeks?\\b|months?\\b|quarters?\\b|years?\\b)[a-z]+\\b', 'i');
-const MEASURER = /\b(?:(?:(?:measured|recorded|reported|tracked) by|according to) (?:(?:the|an?) )?(?!(?:the|an?|unknown|unnamed|nobody|unspecified|none)\b)[a-z]+|(?:customer|client|operator|team)[- ](?:reported|measured))\b/i;
+const ATTRIBUTION = /\b(?:(?:measured|recorded|reported|tracked) by|according to)\b/i;
+const REPORTER = /^(?:(?:the|an?)\s+)?(?:[a-z]+\s+){0,3}(?:customer|client|operator|team|staff|lead|manager|analyst|auditor|reviewer|researcher|inspector|engineer|supervisor|director|officer|provider|vendor|partner|lab|laboratory|agency|department|firm|company)\b(?=\s*(?:$|[.,;:()!?]|(?:in|at|over|during|for|on|across)\b))/i;
+
+function hasMeasurer(sentence: string): boolean {
+  if (/\b(?:customer|client|operator|team)[- ](?:reported|measured)\b/i.test(sentence)) return true;
+  const match = ATTRIBUTION.exec(sentence);
+  if (!match) return false;
+  const who = sentence.slice(match.index + match[0].length).trimStart().match(REPORTER);
+  return !!who && !/\b(?:unknown|unnamed|unspecified|plan|schedule|forecast|target)\b/i.test(who[0]);
+}
 
 // Commas often separate the pilot, the comparison and the measurer. They
 // describe one observation and must stay together on the card.
 function measuredComparison(sentence: string): ProofItem | undefined {
   const change = RATE_CHANGE.test(sentence) ? RATE_CHANGE : RESULT_COMPARISON;
-  if (!change.test(sentence) || !PERIOD.test(sentence) || !MEASURER.test(sentence) ||
+  if (!change.test(sentence) || !PERIOD.test(sentence) || !hasMeasurer(sentence) ||
       (!/\b(?:pilot|trial|customers?|clients?|teams?|cohort|study)\b/i.test(sentence) && !COUNTED_SCOPE.test(sentence))) return;
   if (readSignal(sentence, change).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' ||
       missingEvidence(sentence) || /\b(?:if|would|could|might|will|aim|target|expect|forecast|promise|not|never|no|unverified|projected)\b/i.test(sentence)) return;
@@ -186,8 +195,8 @@ export function generateContentRepurposer(args: {
     const measured = !value.includes(';') && sentencesOf(value).length === 1 && measuredComparison(value);
     if (measured) return [measured];
     // Do not let the list parser strip a warning from a scoped rate.
-    if (!value.includes(';') && RATE_CHANGE.test(value) && PERIOD.test(value) &&
-        /\b(?:(?:measured|reported|recorded|tracked) by|according to)\b/i.test(value) && sentencesOf(value).length === 1) {
+    if (!value.includes(';') && (RATE_CHANGE.test(value) || RESULT_COMPARISON.test(value)) &&
+        ATTRIBUTION.test(value) && sentencesOf(value).length === 1) {
       return [{ text: value, shown: value, label: '', kind: 'unclear' as const, figure: true }];
     }
     return parseProof(value);
@@ -203,7 +212,8 @@ export function generateContentRepurposer(args: {
         proof.push(measured);
         continue;
       }
-      if (proofParas.length) continue;
+      // A rejected attribution must not become proof through the general parser.
+      if (proofParas.length || (ATTRIBUTION.test(sentence) && !hasMeasurer(sentence))) continue;
       if (!/\b(?:pilot|customer|team|cohort|study)\b/i.test(sentence) || !RESULT_COMPARISON.test(sentence)) continue;
       if (readSignal(sentence, RESULT_COMPARISON).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' || /\b(?:if|would|could|might|aim|target|expect|forecast|promise|not|never|no)\b/i.test(sentence)) continue;
       const recognized = parseProof(sentence).filter(p => p.kind === 'result');

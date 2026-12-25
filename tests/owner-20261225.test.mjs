@@ -654,3 +654,21 @@ for (const label of ['Sender : Returns desk', 'Reader action  : Check the log.',
     assert.match(valid, /Core Message\*\* \| The depot records each return before collection/);
   });
 }
+
+for (const measured of [true, false]) {
+  clients('R4.6 preserves the speaker credit beside a ' + (measured ? 'measured' : 'withheld') + ' comparison', async ({ reuse }) => {
+    const credit = 'Sample Reader, Head of Returns';
+    const words = 'We check each parcel before it leaves.';
+    const quote = 'Customer quote from ' + credit + ': "' + words + '"';
+    const comparison = delay + (measured ? attribution : '');
+    for (const credited of [quote, quote + ' (customer quote)']) for (const list of [[comparison, credited], [credited, comparison]]) {
+      const text = await reuse(proofSource(list.join('; ')), { target_formats: allFormats });
+      assert.ok(text.includes('Proof Items Found** | 2 (' + (measured ? '2' : '1') + ' usable'));
+      for (const section of ['LinkedIn Post', 'Email Version', 'Quote Cards', 'Newsletter Section']) {
+        const part = drafts(text).split('### ' + section)[1].split('### ')[0];
+        assert.ok(part.includes(credit), section + ' must include the credit');
+        assert.ok(part.includes(words), section + ' must include the quote');
+      }
+    }
+  });
+}

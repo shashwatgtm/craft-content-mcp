@@ -127,3 +127,14 @@ test('G1 favicons match the official files byte for byte', () => {
     assert.equal(createHash('sha256').update(readFileSync(new URL('public/' + name, root))).digest('hex'), hash, name);
   }
 });
+
+test('G3 role choices are underlined until selected', () => {
+  const css = read('public/assistant/launcher.css');
+  const rules = selector => css.split(selector + ' {')[1]?.split('}')[0] ?? '';
+  const idle = rules('.roles button');
+  assert.match(idle, /text-decoration: underline;/);
+  assert.match(idle, /background: transparent;/);
+  assert.match(idle, /color: var\(--ox\);/);
+  assert.match(rules('.roles button:hover'), /color: var\(--hover\);/);
+  assert.match(rules('.roles button[aria-pressed=true]'), /background: var\(--ox\); color: var\(--cream\); text-decoration: none;/);
+});

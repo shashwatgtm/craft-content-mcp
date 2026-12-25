@@ -100,11 +100,14 @@ h2 { font-size: 19px; line-height: 1.2; flex: 1; }
   font-size: 12px;
   min-height: 32px;
   padding: 5px 10px;
-  background: var(--cream);
+  border-color: transparent;
+  background: transparent;
   color: var(--ox);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.roles button:hover { background: var(--sand); }
-.roles button[aria-pressed=true] { background: var(--ox); color: var(--cream); }
+.roles button:hover { color: var(--hover); }
+.roles button[aria-pressed=true] { background: var(--ox); color: var(--cream); text-decoration: none; }
 .roles button[aria-pressed=true]:hover { background: var(--hover); }
 label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
 textarea, select {

@@ -1,12 +1,19 @@
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
+import { createHash } from 'node:crypto';
+import { parseHTML } from 'linkedom';
 import { WIDGET_HTML } from '../dist/widget-document.js';
 import { HELIX_RESULTS_HTML } from '../dist/helix-results-html.js';
 import { CHAIN_RESULTS_HTML } from '../dist/chain-results-html.js';
 
 const root = new URL('../', import.meta.url);
 const read = name => readFileSync(new URL(name, root), 'utf8');
+// gtmhelix-main b53242a2, public/index.html and public/assets/helix.css.
+// Only this exact official rule may contain white and named serif fonts.
+const mark = '<span class="hx9-mark" aria-hidden="true">h</span>';
+const markRule = '.hx9-mark { width: 40px; height: 40px; display: grid; place-items: center; background: var(--signal); color: #FFFFFF; font: italic 700 30px/1 Georgia, "DejaVu Serif", serif; padding-bottom: 3px; }';
+const smallMark = '.hx9-mark { width: 34px; height: 34px; font-size: 26px; }';
 const palette = new Set([
   '#FBF7F1', '#F3EADF', '#FFFDF9', '#1D1416', '#5A4B4E', '#641220', '#4D0D18',
   '#EADFD6', '#E3D3CA', '#F6E1DD', '#C1121F', // rose, signal red
@@ -17,7 +24,7 @@ const palette = new Set([
 
 function checkStyles(name, source) {
   // The Wave renderer decodes numeric entity keys such as "#124" (a pipe).
-  const text = source.replaceAll('%23', '#')
+  const text = source.replace(markRule, '').replaceAll('%23', '#')
     .replace(/d09GMg[A-Za-z0-9+/=]+/g, '') // embedded WOFF2
     .replace(/#124(?=\||": "\|")/g, '')
     .replace(/\/\*[\s\S]*?\*\//g, '');
@@ -86,5 +93,37 @@ test('every shipped widget uses Helix Paper in source and dist', () => {
     }
     assert.match(html, /Fraunces/);
     assert.match(html, /Instrument Sans/);
+  }
+});
+
+function checkMark(css) {
+  assert.ok(css.includes(markRule));
+  assert.match(css, /--signal:\s*#C1121F/);
+  assert.match(css, /\.hx9-mark \{ border-radius: 9px; \}/);
+  assert.ok(css.split('@media (max-width: 900px)')[1]?.includes(smallMark));
+}
+
+test('G1 public headers and footer lockups use the official mark', () => {
+  checkMark(read('public/assets/helix.css') + read('public/assets/helix-look.css'));
+  checkMark(read('public/assets/chain-tools.css'));
+  for (const file of readdirSync(new URL('public/', root), {recursive:true}).filter(f => f.endsWith('.html'))) {
+    const {document} = parseHTML(read('public/' + file));
+    const header = document.querySelector('header a .hx9-mark');
+    assert.equal(header?.outerHTML, mark, file);
+    assert.ok(header.parentNode.getAttribute('aria-label') || header.parentNode.textContent.includes('Helix GTM'));
+    const footer = document.querySelector('footer .hx-lockup');
+    if (footer) assert.equal(footer.querySelector('.hx9-mark')?.outerHTML, mark, file);
+    assert.equal(document.querySelectorAll('.hx9-mark').length, footer ? 2 : 1);
+  }
+});
+
+test('G1 favicons match the official files byte for byte', () => {
+  // SVG from gtmhelix-tools-hub master 0aaaf573, the other two from gtmhelix-main b53242a2.
+  for (const [name, hash] of Object.entries({
+    'favicon.svg': '43403cc661d58cf12ec4c8bdfbf1a1f2aa8999b0cdfcb42f2cee04568a43c27b',
+    'favicon.ico': '51ca84ab6f66054702c28be90735bdf86e26c1a74dbbc10a9defb67cbaced28e',
+    'apple-touch-icon.png': 'd1caed5a0aaa89087377c923a117a8c68733725ddffe2cd2652bb4d8a3e820d3',
+  })) {
+    assert.equal(createHash('sha256').update(readFileSync(new URL('public/' + name, root))).digest('hex'), hash, name);
   }
 });

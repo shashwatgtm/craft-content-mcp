@@ -1,7 +1,7 @@
 @font-face{font-family:Fraunces;src:url('/assets/fonts/chain-fraunces-normal-latin.woff2') format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'Instrument Sans';src:url('/assets/fonts/chain-instrumentsans-normal-latin.woff2') format('woff2');font-weight:400 700;font-display:swap}
 @font-face{font-family:Fraunces;src:url('/assets/fonts/fraunces-italic-latin.woff2') format('woff2');font-style:italic;font-weight:400 500;font-display:swap}
-:root{color-scheme:light;--paper:#FBF7F1;--ink:#1D1416;--ox:#641220;--line:#EADFD6}
+:root{--signal:#C1121F;color-scheme:light;--paper:#FBF7F1;--ink:#1D1416;--ox:#641220;--line:#EADFD6}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 'Instrument Sans',sans-serif}
 a{color:var(--ox);text-underline-offset:4px}
@@ -14,8 +14,10 @@ h3{font-size:1.5rem}
 .wrap,.hx-byline{width:min(1120px,calc(100% - 48px));margin:auto}
 .top{background:#FFFDF9;border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:28px;padding:17px 0;flex-wrap:wrap}
-.logo{font-family:Fraunces,serif;font-size:1.2rem;font-weight:700;text-decoration:none;color:var(--ink)}
-.mark{display:inline-grid;place-items:center;background:var(--ox);color:#FFFDF9;border-radius:6px;width:32px;height:34px;margin-right:8px;font-family:Fraunces,serif}
+.logo{display:inline-flex;align-items:center;gap:8px;font-family:Fraunces,serif;font-size:1.2rem;font-weight:700;text-decoration:none;color:var(--ink)}
+.hx9-mark { width: 40px; height: 40px; display: grid; place-items: center; background: var(--signal); color: #FFFFFF; font: italic 700 30px/1 Georgia, "DejaVu Serif", serif; padding-bottom: 3px; }
+.hx9-mark { border-radius: 9px; }
+@media (max-width: 900px) { .hx9-mark { width: 34px; height: 34px; font-size: 26px; } }
 .links{display:flex;gap:24px;flex:1}
 .links a{text-decoration:none}
 .button{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;background:var(--ox);color:#FFFDF9;border-radius:10px;text-decoration:none;min-height:44px;font-weight:600}

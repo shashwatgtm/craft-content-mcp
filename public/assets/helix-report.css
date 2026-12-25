@@ -23,7 +23,7 @@
    whatever the tag (the connector answers sit under the page's own H1 and H2). */
 .hxr-body h2, .hxr-body .hxr-h2 { font-family: var(--serif); font-weight: 800;
   font-size: clamp(28px, 2.6vw, 38px); line-height: 1.02; letter-spacing: -.03em; margin: 36px 0 12px; }
-.hxr-body h2:not(.hxr-h3):not(.hxr-h4)::before, .hxr-body .hxr-h2::before { content: ""; display: block; width: 10px; height: 10px; background: var(--signal); margin: 0 0 14px; }
+.hxr-body h2:not(.hxr-h3):not(.hxr-h4)::before, .hxr-body .hxr-h2::before { content: ""; display: block; width: 10px; height: 10px; background: var(--ox); margin: 0 0 14px; }
 .hxr-body h3, .hxr-body .hxr-h3 { font-family: var(--serif); font-weight: 600; font-size: clamp(22px, 1.8vw, 26px); line-height: 1.1; letter-spacing: -.02em; margin: 28px 0 10px; }
 .hxr-body h4, .hxr-body .hxr-h4 { font-family: var(--serif); font-weight: 600; font-size: 18px; line-height: 1.25; letter-spacing: 0; margin: 20px 0 6px; }
 .hxr-body > :first-child { margin-top: 0; }
@@ -34,7 +34,7 @@
 .hxr-body th, .hxr-body td { border: 1.5px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
 .hxr-body th { font: 600 13px/1.3 var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--clay); border-bottom: 2px solid var(--edge); }
 .hxr-body blockquote, .hxr-insight { margin: 16px 0; padding: 14px 18px; background: var(--clay); color: #1D1416; border-left: 4px solid var(--ox); font-style: normal; }
-.hxr-note { margin: 12px 0 0; padding: 10px 14px; background: var(--rose); color: #1D1416; border-left: 4px solid var(--signal); font-size: 17px; }
+.hxr-note { margin: 12px 0 0; padding: 10px 14px; background: var(--rose); color: #1D1416; border-left: 4px solid var(--ox); font-size: 17px; }
 .hxr-body pre { background: var(--paper); box-shadow: none; }
 
 /* ================= 5. footer inside the report ================= */

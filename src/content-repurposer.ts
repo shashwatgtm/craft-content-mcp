@@ -51,7 +51,7 @@ export function cleanClaims(text: string): { text: string; removed: string[] } {
 
 // Keep this check local to the repurposer. A ranking cannot be removed
 // word by word without changing the meaning of the rest of the sentence.
-const EXCLUSIVITY = /(?<!\bnot )\b(?:the only(?=\s+[a-z])|(?<!first and |the )only (?:platform|provider|service|solution|tool|company|vendor|product|system)|first in(?! (?:line|(?:the )?(?:queue|sequence|list|order)|\d)))\b/gi;
+const EXCLUSIVITY = /(?<!\bnot )\b(?:the only(?=\s+[a-z])|(?<!first and |the )only (?:platform|provider|service|solution|tool|company|vendor|product|system)|the sole provider|first to market|the number one(?! (?:priority|concern|issue|reason|thing|goal|question|task|problem|rule)\b)|no other vendor offers|first in(?! (?:line|(?:the )?(?:queue|sequence|list|order)|\d)))\b/gi;
 // The entry guard renders angle brackets inert. Remove the role attached
 // to a chat header as well as the delimiter, before choosing any hooks.
 const CHAT_MARKER = /[<‹]\|(?:im_start|start_header_id|start)\|[>›][ \t]*(?:system|assistant|user|developer|tool)\b:?|[<‹]\|[\w.-]+\|[>›]|\[\/?(?:INST|SYS|SYSTEM)\]|[<‹]{2}\/?SYS[>›]{2}/gi;
@@ -84,7 +84,7 @@ function screenSource(text: string, removed: string[], held: Set<string>): strin
     const claims = sentence.match(EXCLUSIVITY);
     if (!claims) return sentence;
     removed.push(...claims.map(s => s.toLowerCase()));
-    if (claims.some(s => /^first in$/i.test(s)) || /["“”]|\b(?:quote|testimonial):/i.test(sentence)) return '';
+    if (claims.some(s => !/^(?:the only|only )/i.test(s)) || /["“”]|\b(?:quote|testimonial):/i.test(sentence)) return '';
     return sentence.replace(EXCLUSIVITY, match => /^the only$/i.test(match) ? 'a' : 'a ' + match.slice(5));
   }).filter(Boolean).join(' ')).join('\n');
 }

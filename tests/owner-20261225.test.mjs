@@ -220,3 +220,25 @@ for (const [where, marked] of [
     }
   });
 }
+
+for (const [phrase, claim] of [
+  ['the sole provider', 'We are the sole provider of tray tracking.'],
+  ['first to market', 'Our tracking service was first to market.'],
+  ['the number one', 'We are the number one choice for tray tracking.'],
+  ['no other vendor offers', 'No other vendor offers tray tracking.'],
+]) {
+  clients('F5 checks the claim ' + phrase + ' in both fields', async ({ reuse }) => {
+    for (const text of [
+      await reuse(claim + ' ' + ordinary, { target_formats: allFormats }),
+      await reuse(ordinary, { key_message: claim, target_formats: allFormats }),
+    ]) {
+      assert.ok(text.includes('Claims to source before you publish:'));
+      assert.ok(text.toLowerCase().includes('"' + phrase + '"'));
+      assert.ok(!text.split('## Repurposed Content')[1].toLowerCase().includes(phrase));
+      assert.ok(drafts(text).includes(ordinary));
+    }
+    const limits = await reuse('Only 3 clinics opened on Sunday. We are not the sole provider of supplies. The number one priority is patient care.');
+    assert.doesNotMatch(limits, /Claims to source before you publish/);
+    assert.match(drafts(limits), /Only 3 clinics opened on Sunday/);
+  });
+}

@@ -16,9 +16,8 @@ const markRule = '.hx9-mark { width: 40px; height: 40px; display: grid; place-it
 const smallMark = '.hx9-mark { width: 34px; height: 34px; font-size: 26px; }';
 const palette = new Set([
   '#FBF7F1', '#F3EADF', '#FFFDF9', '#1D1416', '#5A4B4E', '#641220', '#4D0D18',
-  '#EADFD6', '#E3D3CA', '#F6E1DD', '#C1121F', // rose, signal red
+  '#EADFD6', '#E3D3CA', '#C1121F', // signal red
   '#F2C6BF', '#F8E1DA', '#F3F0EB', '#D8E8EE',
-  'RGBA(176,52,44,.42)', 'RGBA(60,38,34,.22)', // hero dots
   'RGBA(29,20,22,.06)', 'RGBA(29,20,22,.16)', 'RGBA(29,20,22,.55)', // shadows and masks
 ]);
 
@@ -37,7 +36,8 @@ function checkStyles(name, source) {
   }
   // Check gradient placement separately. A valid sky stop still fails on a card.
   for (const [, selector, body] of text.matchAll(/(?:^|[{}])([^{}]+)\{([^{}]*)(?=\})/g)) {
-    if (/#(?:F2C6BF|F8E1DA|F3F0EB|D8E8EE)\b/i.test(body)) {
+    const withoutRose = body.replace(/--rose:\s*#F8E1DA;/gi, '');
+    if (/#(?:F2C6BF|F8E1DA|F3F0EB|D8E8EE)\b/i.test(withoutRose)) {
       assert.match(selector.trim(), /^(?:h1|(?:\.(?:hx-)?hero(?:,\s*)?)+)$/, name);
     }
   }
@@ -184,5 +184,21 @@ test('G2 the contact action is the only destination in every rendered header', (
     assert.equal(header.querySelector('a').textContent, 'Work with Shashwat');
     assert.equal(header.querySelector('.brand').closest('a'), null);
     assert.doesNotMatch(header.textContent, /All tools|Guides/);
+  }
+});
+
+test('P1 hero stops, dots and rose treatments use the approved tokens', () => {
+  const main = read('public/assets/helix.css');
+  const chain = read('public/assets/chain-tools.css');
+  for (const css of [main, chain, read('scripts/widget-paper.css')]) {
+    assert.match(css, /linear-gradient\([^)]*#F2C6BF[^)]*#F8E1DA[^)]*#F3F0EB[^)]*#D8E8EE[^)]*\)/);
+  }
+  for (const css of [main, chain]) {
+    assert.match(css, /hero::before\s*\{[^}]*radial-gradient\(circle,\s*#641220 /);
+    assert.match(css, /hero::after\s*\{[^}]*radial-gradient\(circle,\s*#1D1416 /);
+  }
+  assert.match(main, /--rose: #F8E1DA;/);
+  for (const invalid of ['#F6E1DD', 'rgba(176,52,44,.42)', 'rgba(60,38,34,.22)']) {
+    assert.throws(() => checkStyles('accent', '.accent { background: ' + invalid + '; }'), assert.AssertionError);
   }
 });

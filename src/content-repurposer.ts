@@ -47,6 +47,23 @@ export function cleanClaims(text: string): { text: string; removed: string[] } {
   return { text: t, removed: r.removed };
 }
 
+// Keep this check local to the repurposer. A ranking cannot be removed
+// word by word without changing the meaning of the rest of the sentence.
+const EXCLUSIVITY = /(?<!\bnot )\b(?:the only(?=\s+[a-z])|(?<!first and |the )only (?:platform|provider|service|solution|tool|company|vendor|product|system)|first in(?! (?:line|(?:the )?(?:queue|sequence|list|order)|\d)))\b/gi;
+export function canQuoteRepurposingText(text: unknown): boolean {
+  return typeof text === 'string' && !text.match(EXCLUSIVITY);
+}
+function withoutExclusivity(text: string, removed: string[]): string {
+  if (!text.match(EXCLUSIVITY)) return text;
+  return text.split('\n').map(line => line.split(/(?<=[.!?]["”]?)\s+/).map(sentence => {
+    const claims = sentence.match(EXCLUSIVITY);
+    if (!claims) return sentence;
+    removed.push(...claims.map(s => s.toLowerCase()));
+    if (claims.some(s => /^first in$/i.test(s)) || /["“”]|\b(?:quote|testimonial):/i.test(sentence)) return '';
+    return sentence.replace(EXCLUSIVITY, match => /^the only$/i.test(match) ? 'a' : 'a ' + match.slice(5));
+  }).filter(Boolean).join(' ')).join('\n');
+}
+
 // Hashtags: the brand, then terms of the sector that the text uses and that are real terms (two or more words, or an acronym), then the first part
 // of the sector's name. Never one common word (#Carrier) and never a run-together phrase longer than 24 characters.
 export function tagsFor(text: string, brand: string, v: Vertical | null): string {
@@ -102,7 +119,8 @@ export function generateContentRepurposer(args: {
   const claimsRemoved: string[] = [];
   const clean = (t: string) => { const r = cleanClaims(t); claimsRemoved.push(...r.removed); return r.text; };
   // Insert the approved evidence intact after extracting prose.
-  const source = approvedResult ? args.source_content.replace(approvedResult.text, '').replaceAll(approvedResult.sentence, '') : args.source_content;
+  const screened = withoutExclusivity(args.source_content, claimsRemoved);
+  const source = approvedResult ? screened.replace(approvedResult.text, '').replaceAll(approvedResult.sentence, '') : screened;
   const sourceLines = source.split('\n');
   const meta = (label: string) => sourceLines.find(l=>new RegExp('^'+label+':','i').test(l.trim()))?.replace(/^[^:]+:\s*/, '').trim() || '';
   // A labelled value can be retracted in the surrounding source notes.
@@ -117,7 +135,7 @@ export function generateContentRepurposer(args: {
   const sourceType = args.source_type;
   const targetFormats = args.target_formats ? splitItems(args.target_formats) : DEFAULT_FORMATS;
   const voice = args.brand_voice && VOICE[args.brand_voice] ? args.brand_voice : 'professional';
-  const keyMessage = clean(fixNumbers(args.key_message || '').trim());
+  const keyMessage = clean(fixNumbers(withoutExclusivity(args.key_message || '', claimsRemoved)).trim());
 
   // Proof paragraphs ("Proof: ..." or "Results: ...") are read as proof items; the rest of the source gives the key points.
   const paras = content.split(/\n+/).map((l) => l.trim()).filter(Boolean);
@@ -177,7 +195,7 @@ export function generateContentRepurposer(args: {
   const otherProof = proof.filter((p) => !customerProof.includes(p));
   const tags = hashtags(content, keyMessage, ctx.v);
   const kind = sourceType.replace(/_/g, ' ');
-  const k: Kit = { points, pointsFull, proof, bestProof, secondProof, hook, title, voice, keyMessage, kind, v: ctx.v, tags, content, source: args.source_content, action, sourceUrl, sender, approvedResult: approvedResult?.text };
+  const k: Kit = { points, pointsFull, proof, bestProof, secondProof, hook, title, voice, keyMessage, kind, v: ctx.v, tags, content, source: screened, action, sourceUrl, sender, approvedResult: approvedResult?.text };
 
   // What the user must supply or add by hand, once.
   const notGiven: string[] = [];

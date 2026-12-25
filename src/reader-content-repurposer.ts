@@ -1,8 +1,10 @@
 import { fact, type ReaderCase } from './reader-case.js';
+import { canQuoteRepurposingText } from './content-repurposer.js';
 export function case_content_repurposer(args: Record<string,unknown>): ReaderCase {
-  const source = fact(args, "source_content", "the complete source passage and its qualifications");
+  const excerpt = (field: string, fallback: string) => canQuoteRepurposingText(args[field]) ? fact(args, field, fallback) : fallback;
+  const source = excerpt("source_content", "the complete source passage and its qualifications");
   const format = fact(args, "source_type", "the original source format");
-  const message = fact(args, "key_message", "the source's central message");
+  const message = excerpt("key_message", "the source's central message");
   return {
     meaning: `These drafts support reuse of ${source}. Changing format does not validate the result or permit a broader claim. Preserve the sample, period and study limitations supplied in the source in every destination.`,
     change: `the original record contradicts the result, permission changes or a channel version drops a qualification`,

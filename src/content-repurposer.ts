@@ -145,7 +145,15 @@ const BASELINE = String.raw`${WITH_UNIT},?\s+(?:compared (?:with|to)|versus|vs\.
 // parseProof, where a change verb on its own counts as a result.
 const VALUE_PHRASE = String.raw`(?:[a-z]+\s+){0,3}\p{Sc}?${DIGITS}`;
 const RANGE = String.raw`(?:from\s+${VALUE_PHRASE}[^;.!?\n]{0,60}?\bto|to\s+${VALUE_PHRASE}[^;.!?\n]{0,60}?\bfrom)\s+${VALUE_PHRASE}`;
-const RESULT_COMPARISON = new RegExp(String.raw`\b(?:${BOUNDS}|${BASELINE}|${RANGE})`, 'iu');
+// Read a pair of rates before looking for individual amounts. Only a
+// comparison link and time modifiers can join the two bounds. A second
+// predicate or a second named metric still needs its own observation.
+const RATE = String.raw`${DIGITS}\s*(?:%|per\s*cent\b)`;
+const RATE_LINK = String.raw`(?:compared (?:with|to)|versus|vs\.?|against)`;
+const RATE_PERIOD = String.raw`(?:day|week|month|quarter|year|period)`;
+const RATE_PAIR = String.raw`${RATE}(?:\s+this ${RATE_PERIOD})?,?\s+${RATE_LINK}\s+(?:(?:the )?(?:previous|prior|earlier) )?${RATE}`;
+const LEADING_RATE = String.raw`${RATE_LINK}\s+${RATE}(?:\s+(?:previously|(?:(?:in )?(?:the )?(?:last|prior|previous) ${RATE_PERIOD})))?,\s+(?:[a-z]+ ){1,5}(?:were|was|stood at|fell to|rose to|reached|averaged)\s+${RATE}`;
+const RESULT_COMPARISON = new RegExp(String.raw`\b(?:${BOUNDS}|${RATE_PAIR}|${LEADING_RATE}|${BASELINE}|${RANGE})`, 'iu');
 // A relative change needs the same evidence as a comparison with a
 // previous period. Checking eligibility must not turn a quote into a stat.
 const CARD_COMPARISON = new RegExp(String.raw`${RESULT_COMPARISON.source}|\b${WITH_UNIT},?\s+relative\s+to\s+(?=\S)`, 'iu');
@@ -155,8 +163,9 @@ const RATE_CHANGE = /\bfrom\s+\d+(?:\.\d+)?\s*%\s+to\s+\d+(?:\.\d+)?\s*%/i;
 // precede the metric, interrupt it, or follow the amount. Anchor validation
 // to the quantity that changed, never to the duration of the observation.
 const PRIOR_PERIOD = /\b(?:(?:previous|prior|last|preceding|earlier|past)\s+(?:day|week|month|quarter|year|period|cycle)|(?:day|week|month|quarter|year|period)\s+(?:before|earlier)|(?:compared (?:with|to)|relative to|versus|vs\.?|against)\s+\S)/i;
-const CHANGE_AMOUNT = String.raw`(?:${NUMBER}\s*(?:%|per\s*cent\b|percentage points?\b)|(?:fell|rose|dropped|declined|decreased|increased|grew|down|up|cut|reduced|decrease|increase|reduction|decline|drop)\s+(?:(?:by|of)\s+)?${QUANTITY}|${QUANTITY}\s+(?:fewer|more|less|lower|higher)\b)`;
-const PERIOD_COMPARISON = new RegExp(String.raw`\b(?:${BOUNDS}|${RANGE}|${CHANGE_AMOUNT})`, 'iu');
+const AMOUNT_PREFIX = String.raw`(?:fell|rose|dropped|declined|decreased|increased|grew|down|up|cut|reduced|decrease|increase|reduction|decline|drop)\s+(?:(?:by|of)\s+)?`;
+const CHANGE_AMOUNT = String.raw`(?:${NUMBER}\s*(?:%|per\s*cent\b|percentage points?\b)|${AMOUNT_PREFIX}${QUANTITY}|${QUANTITY}\s+(?:fewer|more|less|lower|higher)\b)`;
+const PERIOD_COMPARISON = new RegExp(String.raw`\b(?:${BOUNDS}|${RANGE}|(?:${AMOUNT_PREFIX})?${RATE_PAIR}|${LEADING_RATE}|${CHANGE_AMOUNT})`, 'iu');
 
 function cardPattern(observation: string): RegExp {
   return PRIOR_PERIOD.test(observation) && PERIOD_COMPARISON.test(observation) ? PERIOD_COMPARISON : CARD_COMPARISON;
@@ -198,7 +207,11 @@ function directCredit(gap: string): boolean {
 
 // In a comparison that names the baseline metric, check the other side
 // independently. A common time window does not link two different metrics.
+const NAMED_RATE = new RegExp(String.raw`\b${RATE_LINK}\s+(?:an? |the )?${RATE}\s+(?:(?:rise|fall|change|drop|increase|decrease|decline) in|for|of)\s+([^,;.!?]+)`, 'i');
+
 function sameBaselineMetric(text: string): boolean {
+  const named = NAMED_RATE.exec(text);
+  if (named && !matchesObservation('for ' + named[1], text.slice(0, named.index))) return false;
   const baseline = /\b(?:compared (?:with|to)|relative to|versus|against)\s+([^,;.!?]{1,80}?)\s+(?:in |for |during )?(?:the )?(?:previous|last|prior|preceding)\s+(?:day|week|month|quarter|year|period)\b/i.exec(text);
   if (!baseline) return true;
   const metric = norm(baseline[1]).replace(/^(?:the|a|an)\b\s*/, '');

@@ -192,6 +192,9 @@ const pairs = [
   'versus 13% last month, refund errors were 6%',
   'compared to 13% previously, refund errors fell to 6%',
   'against 13% in the prior month, refund errors were 6%',
+  'refund errors dropped 6% versus 13% last month',
+  'refund errors fell by 6% compared with 13% last month',
+  'refund errors fell 6 percent versus 13 percent in the previous month',
 ];
 for (const [i, pair] of pairs.entries()) {
   for (const path of ['list', 'quote', 'listed quote']) {

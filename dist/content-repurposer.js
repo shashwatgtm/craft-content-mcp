@@ -146,6 +146,9 @@ const BASELINE = String.raw `${WITH_UNIT},?\s+(?:compared (?:with|to)|versus|vs\
 const VALUE_PHRASE = String.raw `(?:[a-z]+\s+){0,3}\p{Sc}?${DIGITS}`;
 const RANGE = String.raw `(?:from\s+${VALUE_PHRASE}[^;.!?\n]{0,60}?\bto|to\s+${VALUE_PHRASE}[^;.!?\n]{0,60}?\bfrom)\s+${VALUE_PHRASE}`;
 const RESULT_COMPARISON = new RegExp(String.raw `\b(?:${BOUNDS}|${BASELINE}|${RANGE})`, 'iu');
+// A relative change needs the same evidence as a comparison with a
+// previous period. Checking eligibility must not turn a quote into a stat.
+const CARD_COMPARISON = new RegExp(String.raw `${RESULT_COMPARISON.source}|\b${WITH_UNIT},?\s+relative\s+to\s+(?=\S)`, 'iu');
 const RATE_CHANGE = /\bfrom\s+\d+(?:\.\d+)?\s*%\s+to\s+\d+(?:\.\d+)?\s*%/i;
 const PERIOD = new RegExp('\\b' + COMPARISON_VALUE + '[- ]+(?:hours?|days?|weeks?|months?|quarters?|years?)\\b|\\bQ[1-4] +\\d{4}\\b', 'i');
 const WITHDRAWN_RESULT = /\b(?:(?:retracted|withdrew|disputed) (?:the |this )?(?:figure|number|result)|(?:figure|number|result) (?:was |is |has been )?(?:retracted|withdrawn|disputed))\b/i;
@@ -179,12 +182,12 @@ function hasMeasurer(sentence, comparison) {
 }
 // Commas often separate the pilot, the comparison and the measurer. They
 // describe one observation and must stay together on the card.
-function measuredComparison(sentence) {
+function measuredComparison(sentence, pattern = RESULT_COMPARISON) {
     // Never let one attribution validate two inseparable comparisons.
-    const comparison = RESULT_COMPARISON.exec(sentence);
-    if (!comparison || RESULT_COMPARISON.test(sentence.slice(comparison.index + comparison[0].length)))
+    const comparison = pattern.exec(sentence);
+    if (!comparison || pattern.test(sentence.slice(comparison.index + comparison[0].length)))
         return;
-    const change = RATE_CHANGE.test(sentence) ? RATE_CHANGE : RESULT_COMPARISON;
+    const change = RATE_CHANGE.test(sentence) ? RATE_CHANGE : pattern;
     if (!PERIOD.test(sentence) || !hasMeasurer(sentence, comparison) ||
         (!/\b(?:pilot|trial|customers?|clients?|teams?|cohort|study)\b/i.test(sentence) && !COUNTED_SCOPE.test(sentence)))
         return;
@@ -196,10 +199,10 @@ function measuredComparison(sentence) {
 }
 // Split observations before validating their reporters. A comma can introduce
 // the reporter, so keep it with the result. Protect quoted and parenthetic lists.
-function observations(text) {
+function observations(text, pattern = RESULT_COMPARISON) {
     const sentences = splitOutsideParens(maskQuoted(text), /;/).flatMap(sentencesOf);
     return sentences.flatMap(sentence => {
-        const matches = [...sentence.matchAll(new RegExp(RESULT_COMPARISON.source, 'giu'))];
+        const matches = [...sentence.matchAll(new RegExp(pattern.source, 'giu'))];
         if (matches.length < 2)
             return [sentence];
         const parts = [];
@@ -219,26 +222,32 @@ function observations(text) {
     }).map(unmaskQuoted);
 }
 function labelledProof(value) {
-    if (!RESULT_COMPARISON.test(value))
+    if (!CARD_COMPARISON.test(value))
         return parseProof(value);
-    return observations(value).flatMap((item) => {
-        if (!RESULT_COMPARISON.test(item)) {
-            // The speaker and job title are one credit. Parse the quoted words
-            // without presenting the comma inside that credit as a list separator.
-            const credit = /^((?:customer|client|user) (?:quote|words)) (?:from|by) [^:]+(?=:\s*["“])/i.exec(item);
-            if (!credit)
-                return parseProof(item);
-            const words = credit[1] + item.slice(credit[0].length);
-            const restore = (line) => credit[0] + line.slice(credit[1].length);
-            return parseProof(words).map((part, i) => i === 0
-                ? { ...part, text: restore(part.text), shown: restore(part.shown) } : part);
-        }
-        const measured = measuredComparison(item);
+    const checked = observations(value, CARD_COMPARISON).map(item => ({
+        item,
+        measured: CARD_COMPARISON.test(item) ? measuredComparison(item, CARD_COMPARISON) : null,
+    }));
+    // If all relative changes qualify, preserve the original list grouping,
+    // including quoted results, speaker credits and commas in the scope.
+    if (!RESULT_COMPARISON.test(value) && checked.every(entry => entry.measured !== undefined))
+        return parseProof(value);
+    return checked.flatMap(({ item, measured }) => {
+        // A rejected comparison stays together for review. The general list
+        // parser can otherwise separate a figure from its missing reporter.
+        if (measured === undefined)
+            return [{ text: item, shown: item, label: '', kind: 'unclear', figure: true }];
         if (measured)
             return [measured];
-        // Preserve the original comparison for review. The general list parser
-        // can otherwise separate a figure from its scope or its missing reporter.
-        return [{ text: item, shown: item, label: '', kind: 'unclear', figure: true }];
+        // The speaker and job title are one credit. Parse the quoted words
+        // without presenting the comma inside that credit as a list separator.
+        const credit = /^((?:customer|client|user) (?:quote|words)) (?:from|by) [^:]+(?=:\s*["“])/i.exec(item);
+        if (!credit)
+            return parseProof(item);
+        const words = credit[1] + item.slice(credit[0].length);
+        const restore = (line) => credit[0] + line.slice(credit[1].length);
+        return parseProof(words).map((part, i) => i === 0
+            ? { ...part, text: restore(part.text), shown: restore(part.shown) } : part);
     });
 }
 export function generateContentRepurposer(args, approvedResult) {

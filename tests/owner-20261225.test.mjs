@@ -857,3 +857,11 @@ for (const form of ['prose', 'labelled']) {
     ]) await checkChange(reuse, form, words, true);
   });
 }
+
+for (const form of ['quote', 'listed quote']) {
+  checkPeriodOrder(form, 'R4.3');
+  clients('Recheck 5 R4.3 ' + form + ' cannot take its credit from a different event', async ({ reuse }) => {
+    for (const [, words] of otherEventCases) await checkChange(reuse, form, words, false);
+    await checkChange(reuse, form, shipmentResult + directCredit[1], true);
+  });
+}

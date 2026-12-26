@@ -170,28 +170,53 @@ const COUNTED_SCOPE = new RegExp('\\b(?:at|across|among|in|for) ' + COMPARISON_V
 const ATTRIBUTION = /\b(?:(?:measured|recorded|reported|tracked) by|according to)\b/i;
 const REPORTER = /^(?:(?:the|an?)\s+)?(?:[a-z]+\s+){0,3}(?:customer|client|operator|team|staff|lead|manager|analyst|auditor|reviewer|researcher|inspector|engineer|supervisor|director|officer|provider|vendor|partner|lab|laboratory|agency|department|firm|company)\b(?=\s*(?:$|[.,;:()!?]|(?:in|at|over|during|for|on|across)\b))/i;
 
-function hasMeasurer(sentence: string, comparison: RegExpExecArray): boolean {
-  // A separate event can have a different reporter. Keep the pilot and
-  // period for the card, but look for attribution only in the change clause.
-  // In "reported an event before the change" and "the change following
-  // an event reported by the team", the report belongs to the other event.
-  const boundary = /\s+(?:and|but|while|whereas|although|then|which|before|(?<!the )following)\s+|;|,\s+(?!(?:as )?(?:(?:measured|recorded|reported|tracked) by|according to)\b)(?=(?:the |an? )?[a-z]+(?:\s+[a-z]+){0,3}\s+(?:reported|measured|recorded|tracked|was|were)\b)/i;
-  // A leading event can end at a comma with no conjunction. Keep a
-  // source introduction ("according to the team") or a reporting clause
-  // introducing the result ("the team reported that in the pilot, ...").
-  const lead = sentence.slice(0, comparison.index).split(boundary).at(-1) || '';
-  const before = lead.replace(/^[^,]*\b(?:reported|measured|recorded|tracked)\s+(?!(?:that|in|over|during|across)\b)(?!by\b)[^,]+,\s*|^(?:after|when|once|before)\s+[^,]+,\s*/i, '');
-  const after = sentence.slice(comparison.index + comparison[0].length).split(boundary)[0];
-  const clause = before + comparison[0] + after;
-  if (/\b(?:unknown|unnamed|unspecified)\b/i.test(clause)) return false;
-  const match = ATTRIBUTION.exec(clause);
+// Isolate the clause containing the change before testing scope, period or
+// reporter. A dependent event can precede or follow the change. A temporal
+// reference such as "since last month" is a baseline, not another event.
+const EVENT_BOUNDARY = /\s+(?:and|but|while|whereas|although|then|which|(?:before|after|since|(?<!the )following|despite|because of|due to|alongside|once|when)(?!\s+(?:the )?(?:last|previous|prior|preceding)\s+(?:day|week|month|quarter|year|period)\b))\s+|;|,\s+(?!(?:as )?(?:(?:measured|recorded|reported|tracked) by|according to)\b)(?=(?:the |an? )?[a-z]+(?:\s+[a-z]+){0,3}\s+(?:(?:was|were)\s+)?(?:reported|measured|recorded|tracked)\b)/i;
+const ACTIVE_REPORT = /\b(?:customer|client|operator|team|lead)[- ](?:reported|measured|recorded|tracked)\b/i;
+
+function changeClause(sentence: string, comparison: RegExpExecArray) {
+  const lead = sentence.slice(0, comparison.index).split(EVENT_BOUNDARY).at(-1) || '';
+  const after = sentence.slice(comparison.index + comparison[0].length).split(EVENT_BOUNDARY)[0];
+  // A comma can close a preceding report. Preserve a direct introduction
+  // such as "the team reported that in the pilot, ..." or "according to ...".
+  const before = lead.replace(/^[^,]*\b(?:reported|measured|recorded|tracked)\s+(?!(?:that|in|over|during|across|by)\b)[^,]+,\s*|^(?:after|when|once|before|following|since)\s+[^,]+,\s*/i, '');
+  return { before, after, text: before + comparison[0] + after };
+}
+
+// An explicit restriction on the measurement must agree with the supplied
+// observation. Do not use a different metric or trial as its source.
+function matchesObservation(qualification: string, observation: string): boolean {
+  const detail = /^\s*(?:for|during|in|over)\s+([^,;.!?()”"]+)/i.exec(qualification)?.[1];
+  if (!detail) return true;
+  if (/\b(?:separate|another|different|other)\b/i.test(detail)) return false;
+  const statedPeriod = PERIOD.exec(observation)?.[0];
+  const creditPeriod = PERIOD.exec(detail)?.[0];
+  if (statedPeriod && creditPeriod && norm(statedPeriod) !== norm(creditPeriod)) return false;
+  if (!/^\s*for\b/i.test(qualification)) return true;
+  const focus = norm(detail).replace(/^(?:the |a |an )?(?:same )?/, '');
+  return /^(?:this |that )?(?:change|result|decline|period|trial|pilot)$/.test(focus) ||
+    (' ' + norm(observation) + ' ').includes(' ' + focus + ' ');
+}
+
+function hasMeasurer({ before, after, text }: ReturnType<typeof changeClause>): boolean {
+  if (/\b(?:unknown|unnamed|unspecified)\b/i.test(text)) return false;
+  const match = ATTRIBUTION.exec(text);
   if (match) {
-    const who = clause.slice(match.index + match[0].length).trimStart().match(REPORTER);
-    return !!who && !/\b(?:unknown|unnamed|unspecified|plan|schedule|forecast|target)\b/i.test(who[0]);
+    const tail = text.slice(match.index + match[0].length).trimStart();
+    const who = REPORTER.exec(tail)?.[0];
+    if (!who || /\b(?:plan|schedule|forecast|target)\b/i.test(who)) return false;
+    const subject = text.slice(0, match.index).trimEnd();
+    if (match.index < before.length) {
+      // A passive credit on a different noun is not a source introduction.
+      return !subject || /(?:[,:(“"]|\bas)$/i.test(subject);
+    }
+    return matchesObservation(tail.slice(who.length), subject);
   }
   // A reporting verb after the figure with an object of its own is not
   // a trailing source credit such as "(customer reported)".
-  return /\b(?:customer|client|operator|team)[- ](?:reported|measured)\b/i.test(before) ||
+  return ACTIVE_REPORT.test(before) ||
     /\b(?:customer|client|operator|team)[- ](?:reported|measured)\s*\)?[.!?]?\s*$/i.test(after);
 }
 
@@ -202,8 +227,9 @@ function measuredComparison(sentence: string, pattern = RESULT_COMPARISON): Proo
   const comparison = pattern.exec(sentence);
   if (!comparison || pattern.test(sentence.slice(comparison.index + comparison[0].length))) return;
   const change = RATE_CHANGE.test(sentence) ? RATE_CHANGE : pattern;
-  if (!PERIOD.test(sentence) || !hasMeasurer(sentence, comparison) ||
-      (!/\b(?:pilot|trial|customers?|clients?|teams?|cohort|study)\b/i.test(sentence) && !COUNTED_SCOPE.test(sentence))) return;
+  const clause = changeClause(sentence, comparison);
+  if (!PERIOD.test(clause.text) || !hasMeasurer(clause) ||
+      (!/\b(?:pilot|trial|customers?|clients?|teams?|cohort|study)\b/i.test(clause.text) && !COUNTED_SCOPE.test(clause.text))) return;
   if (readSignal(sentence, change).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' ||
       missingEvidence(sentence) || /\b(?:if|would|could|might|will|aim|target|expect|forecast|promise|not|never|no|unverified|projected)\b/i.test(sentence)) return;
   const text = sentence.trim().replace(/[.\s]+$/, '');

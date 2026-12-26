@@ -694,3 +694,29 @@ clients('R4.2 excludes a separate event reported before the comparison', async (
     assert.match(await reuse(claim), /\*\*Stat Card 1:/);
   }
 });
+
+const arrivals = trial + 'late arrivals fell 17%';
+const monthlyChange = link => arrivals + ' ' + link + ' the previous month';
+
+for (const credit of ['', ', according to the plan']) {
+  clients('Recheck 4 R4.1 checks the monthly change in a proof list ' + (credit ? 'attributed to a plan' : 'without attribution'), async ({ reuse }) => {
+    for (const link of ['compared with', 'relative to']) {
+      const change = monthlyChange(link);
+      const list = source => proofSource(source + '; The gate stayed open.');
+      const missing = await reuse(list(change + credit));
+      rejected(missing);
+      assert.match(missing, /Proof Items Found\*\* \| 2 \(0 usable/);
+
+      const supported = await reuse(list(change + attribution));
+      assert.match(supported, /Proof Items Found\*\* \| 2 \(1 usable/);
+      assert.ok(supported.includes('> ' + change + attribution + '.'));
+      assert.equal(supported.match(/\*\*Stat Card \d+:/g)?.length, 1);
+    }
+    const good = delay + attribution;
+    const mixed = await reuse(proofSource(monthlyChange('relative to') + credit + '; ' + good));
+    assert.match(mixed, /Proof Items Found\*\* \| 2 \(1 usable/);
+    const cards = drafts(mixed).split('### Quote Cards')[1];
+    assert.ok(cards.includes('> ' + good + '.'));
+    assert.doesNotMatch(cards, /late arrivals/i);
+  });
+}

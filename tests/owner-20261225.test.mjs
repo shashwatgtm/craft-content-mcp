@@ -883,3 +883,18 @@ for (const form of ['list', 'quote', 'listed quote']) {
     ]) await checkChange(reuse, form, words, true);
   });
 }
+
+const measuredShipments = shipmentChange + ' ' + depotTrial;
+const creditFirstCases = [
+  ['credit first for another metric', 'According to the team for late arrivals, ' + measuredShipments],
+  ['credit first for another trial', 'According to the team for a separate 3 week trial, ' + measuredShipments],
+  ['credit first in another month', 'As measured by the team in April, ' + measuredShipments + ' in March'],
+  ['credit last in another month', shipmentResult + ' in March, as measured by the team in April'],
+];
+for (const form of ['prose', 'list', 'quote', 'listed quote']) {
+  clients('Recheck 5 R4.2 ' + form + ' checks explicit source restrictions in either order', async ({ reuse }) => {
+    for (const [, words] of creditFirstCases) await checkChange(reuse, form, words, false);
+    await checkChange(reuse, form, 'As measured by the team in March, ' + measuredShipments + ' in March', true);
+    await checkChange(reuse, form, 'According to the team for damaged shipments, ' + measuredShipments, true);
+  });
+}

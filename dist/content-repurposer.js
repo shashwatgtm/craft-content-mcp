@@ -201,6 +201,7 @@ function sameBaselineMetric(text) {
         return true;
     return (' ' + norm(text.replace(baseline[0], '')) + ' ').includes(' ' + metric + ' ');
 }
+const CALENDAR_PERIOD = /\b(?:(?:January|February|March|April|May|June|July|August|September|October|November|December|Q[1-4])(?:\s+\d{4})?|(?:this|last|previous|prior|next)\s+(?:day|week|month|quarter|year))\b/i;
 // An explicit restriction on the measurement must agree with the supplied
 // observation. Do not use a different metric or trial as its source.
 function matchesObservation(qualification, observation) {
@@ -212,6 +213,9 @@ function matchesObservation(qualification, observation) {
     const statedPeriod = PERIOD.exec(observation)?.[0];
     const creditPeriod = PERIOD.exec(detail)?.[0];
     if (statedPeriod && creditPeriod && norm(statedPeriod) !== norm(creditPeriod))
+        return false;
+    const calendar = CALENDAR_PERIOD.exec(detail)?.[0];
+    if (calendar && CALENDAR_PERIOD.test(observation) && !norm(observation).includes(norm(calendar)))
         return false;
     if (!/^\s*for\b/i.test(qualification))
         return true;
@@ -231,7 +235,13 @@ function hasMeasurer({ before, after, text }) {
         const subject = text.slice(0, match.index).trimEnd();
         if (match.index < before.length) {
             // A passive credit on a different noun is not a source introduction.
-            return !subject || /(?:[,:(“"]|\bas)$/i.test(subject);
+            if (subject && !/(?:[,:(“"]|\bas)$/i.test(subject))
+                return false;
+            // Compare a leading qualification with the statement after it. The
+            // reporter's own metric and period cannot count as corroboration.
+            const remainder = tail.slice(who.length);
+            const end = remainder.indexOf(',');
+            return end < 0 || matchesObservation(remainder.slice(0, end), subject + ' ' + remainder.slice(end + 1));
         }
         const gap = after.slice(0, match.index - (text.length - after.length));
         return directCredit(gap) && matchesObservation(tail.slice(who.length), subject);

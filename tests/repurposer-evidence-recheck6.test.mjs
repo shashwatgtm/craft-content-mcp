@@ -245,10 +245,12 @@ for (const [index, {group, finding, path, words, expected}] of cases.entries()) 
         if (path.includes('quote')) {
           assert.ok(cards.includes('> "' + words + '."'), words);
           if (words.includes('. ')) {
-            const measured = words.split('. ').find(line => line.includes(range));
+            // The period in vs. belongs to a single quoted observation.
+            const measured = words.includes(' vs. ') ? 'Customer quote: “' + words + '.”'
+              : words.split('. ').find(line => line.includes(range)) + '.';
             const stats = cards.split(/\*\*Stat Card \d+:\*\*/).slice(1);
             assert.equal(stats.length, 1, words);
-            assert.equal(stats[0].trimStart().split('\n')[0], '> ' + measured + '.', words);
+            assert.equal(stats[0].trimStart().split('\n')[0], '> ' + measured, words);
           }
         } else {
           assert.ok(cards.includes('> ' + words + '.'), words);

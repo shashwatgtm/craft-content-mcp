@@ -760,3 +760,66 @@ for (const form of ['standalone', 'listed']) {
     });
   }
 }
+
+// Recheck 5. Hold the observation, figure and scope fixed while moving the
+// comparison period or the reporter. These are synthetic parser inputs.
+const depotTrial = 'during a 7 week trial at three depots';
+const damage = 'damaged shipments fell 17%';
+const priorMonth = 'relative to the previous month';
+const damageFirst = 'Relative to the previous month, ' + damage + ' ' + depotTrial;
+const damageLast = 'During a 7 week trial at three depots, ' + damage + ' ' + priorMonth;
+const noCredit = ['', ', according to the plan', ', according to the schedule', ', according to the target', ', according to the forecast'];
+const directCredit = [', according to the team', ', measured by the operations lead', ', AS MEASURED BY THE CUSTOMER'];
+const previousPeriodCases = [
+  ['compared with first', 'Compared with the previous month, ' + damage + ' ' + depotTrial],
+  ['versus first', 'Versus the previous month, ' + damage + ' ' + depotTrial],
+  ['baseline in the middle', 'During a 7 week trial at three depots, relative to the previous month, ' + damage],
+  ['since first', 'Since the previous month, ' + damage + ' ' + depotTrial],
+  ['baseline last after the trial', 'Damaged shipments fell 17% ' + depotTrial + ' relative to the previous month'],
+  ['decline before the metric', 'Compared with last month, a 17% decline in damaged shipments was recorded ' + depotTrial],
+  ['metric first', 'Damaged shipments, versus the prior month, fell by 17% ' + depotTrial],
+  ['magnitude before the metric', 'Relative to last month, 17% fewer shipments were damaged ' + depotTrial],
+];
+function comparisonSource(form, words) {
+  if (form === 'prose') return dispatch + '\n' + words + '.';
+  if (form === 'labelled') return proofSource(words + '.');
+  if (form === 'list') return proofSource(words + '; The gate stayed open.');
+  const quote = 'Customer quote: “' + words + '.”';
+  return form === 'quote' ? dispatch + '\n' + quote : proofSource('The gate stayed open; ' + quote);
+}
+
+async function checkChange(reuse, form, words, accepted) {
+  const text = await reuse(comparisonSource(form, words));
+  if (!accepted) {
+    rejected(text);
+    if (form === 'list' || form === 'listed quote') assert.match(text, /Proof Items Found\*\* \| 2 \(0 usable/);
+    return;
+  }
+  const cards = drafts(text).split('### Quote Cards')[1];
+  if (form.includes('quote')) {
+    assert.ok(cards.includes('> "' + words + '."'), 'keep the measured quotation intact');
+  } else {
+    assert.match(cards, /\*\*Stat Card \d+:/);
+    assert.ok(cards.includes('> ' + words + '.'), 'keep the scoped change and its reporter together');
+  }
+  if (form !== 'quote') assert.match(text, /Proof Items Found\*\* \| \d+ \(1 usable/);
+}
+
+function checkPeriodOrder(form, finding) {
+  for (const credit of noCredit) {
+    clients('Recheck 5 ' + finding + ' ' + form + ' checks both orders ' + (credit.slice(2) || 'without a reporter'), async ({ reuse }) => {
+      for (const claim of [damageLast, damageFirst]) await checkChange(reuse, form, claim + credit, false);
+      for (const claim of [damageFirst, damageLast]) {
+        for (const reporter of directCredit) await checkChange(reuse, form, claim + reporter, true);
+      }
+    });
+  }
+  for (const [order, claim] of previousPeriodCases) {
+    clients('Recheck 5 ' + finding + ' ' + form + ' ' + order, async ({ reuse }) => {
+      await checkChange(reuse, form, claim, false);
+      await checkChange(reuse, form, claim + directCredit[1], true);
+    });
+  }
+}
+
+checkPeriodOrder('list', 'R4.1');

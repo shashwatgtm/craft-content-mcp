@@ -151,6 +151,17 @@ const RESULT_COMPARISON = new RegExp(String.raw`\b(?:${BOUNDS}|${BASELINE}|${RAN
 const CARD_COMPARISON = new RegExp(String.raw`${RESULT_COMPARISON.source}|\b${WITH_UNIT},?\s+relative\s+to\s+(?=\S)`, 'iu');
 
 const RATE_CHANGE = /\bfrom\s+\d+(?:\.\d+)?\s*%\s+to\s+\d+(?:\.\d+)?\s*%/i;
+// Identify a reference period and a change independently. The period can
+// precede the metric, interrupt it, or follow the amount. Anchor validation
+// to the quantity that changed, never to the duration of the observation.
+const PRIOR_PERIOD = /\b(?:(?:previous|prior|last|preceding|earlier|past)\s+(?:day|week|month|quarter|year|period|cycle)|(?:day|week|month|quarter|year|period)\s+(?:before|earlier)|(?:compared (?:with|to)|relative to|versus|vs\.?|against)\s+\S)/i;
+const CHANGE_AMOUNT = String.raw`(?:${NUMBER}\s*(?:%|per\s*cent\b|percentage points?\b)|(?:fell|rose|dropped|declined|decreased|increased|grew|down|up|cut|reduced|decrease|increase|reduction|decline|drop)\s+(?:(?:by|of)\s+)?${QUANTITY}|${QUANTITY}\s+(?:fewer|more|less|lower|higher)\b)`;
+const PERIOD_COMPARISON = new RegExp(String.raw`\b(?:${BOUNDS}|${RANGE}|${CHANGE_AMOUNT})`, 'iu');
+
+function cardPattern(observation: string): RegExp {
+  return PRIOR_PERIOD.test(observation) && PERIOD_COMPARISON.test(observation) ? PERIOD_COMPARISON : CARD_COMPARISON;
+}
+
 const PERIOD = new RegExp('\\b' + COMPARISON_VALUE + '[- ]+(?:hours?|days?|weeks?|months?|quarters?|years?)\\b|\\bQ[1-4] +\\d{4}\\b', 'i');
 const WITHDRAWN_RESULT = /\b(?:(?:retracted|withdrew|disputed) (?:the |this )?(?:figure|number|result)|(?:figure|number|result) (?:was |is |has been )?(?:retracted|withdrawn|disputed))\b/i;
 // A counted location or group can supply scope without the word "pilot".
@@ -201,10 +212,10 @@ function measuredComparison(sentence: string, pattern = RESULT_COMPARISON): Proo
 
 // Split observations before validating their reporters. A comma can introduce
 // the reporter, so keep it with the result. Protect quoted and parenthetic lists.
-function observations(text: string, pattern = RESULT_COMPARISON): string[] {
+function observations(text: string, selectPattern: (sentence: string) => RegExp = () => RESULT_COMPARISON): string[] {
   const sentences = splitOutsideParens(maskQuoted(text), /;/).flatMap(sentencesOf);
   return sentences.flatMap(sentence => {
-    const matches = [...sentence.matchAll(new RegExp(pattern.source, 'giu'))];
+    const matches = [...sentence.matchAll(new RegExp(selectPattern(sentence).source, 'giu'))];
     if (matches.length < 2) return [sentence];
     const parts: string[] = [];
     let start = 0;
@@ -223,19 +234,22 @@ function observations(text: string, pattern = RESULT_COMPARISON): string[] {
 }
 
 function labelledProof(value: string): ProofItem[] {
-  if (!CARD_COMPARISON.test(value)) return parseProof(value);
-  const checked = observations(value, CARD_COMPARISON).map(item => ({
-    item,
-    measured: CARD_COMPARISON.test(item) ? measuredComparison(item, CARD_COMPARISON) : null,
-  }));
-  // If all relative changes qualify, preserve the original list grouping,
-  // including quoted results, speaker credits and commas in the scope.
-  if (!RESULT_COMPARISON.test(value) && checked.every(entry => entry.measured !== undefined)) return parseProof(value);
-  return checked.flatMap(({ item, measured }): ProofItem[] => {
-    // A rejected comparison stays together for review. The general list
-    // parser can otherwise separate a figure from its missing reporter.
-    if (measured === undefined) return [{ text: item, shown: item, label: '', kind: 'unclear', figure: true }];
+  if (!cardPattern(value).test(value)) return parseProof(value);
+  const checked = observations(value, cardPattern).map(item => {
+    const pattern = cardPattern(item);
+    const comparison = pattern.test(item);
+    return { item, comparison, measured: comparison ? measuredComparison(item, pattern) : undefined };
+  });
+  // Preserve grouping and credits when the original parser already kept
+  // each verified change intact. Never accept a split or unverified result.
+  if (!RESULT_COMPARISON.test(value) && checked.every(e => !e.comparison || e.measured)) {
+    const grouped = parseProof(value);
+    if (checked.every(({ measured }) => !measured || grouped.some(p =>
+      (p.kind === 'result' || p.kind === 'quote') && p.shown.includes(measured.shown)))) return grouped;
+  }
+  return checked.flatMap(({ item, comparison, measured }): ProofItem[] => {
     if (measured) return [measured];
+    if (comparison) return [{ text: item, shown: item, label: '', kind: 'unclear', figure: true }];
     // The speaker and job title are one credit. Parse the quoted words
     // without presenting the comma inside that credit as a list separator.
     const credit = /^((?:customer|client|user) (?:quote|words)) (?:from|by) [^:]+(?=:\s*["“])/i.exec(item);

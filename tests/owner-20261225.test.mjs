@@ -742,3 +742,21 @@ for (const form of ['ordinary', 'labelled']) {
     });
   }
 }
+
+for (const form of ['standalone', 'listed']) {
+  for (const credit of ['', ', according to the plan']) {
+    clients('Recheck 4 R4.3 checks a ' + form + ' monthly quote ' + (credit ? 'attributed to a plan' : 'without attribution'), async ({ reuse }) => {
+      const quote = words => reuse(dispatch + '\n' + (form === 'listed' ? 'Proof: The gate stayed open; ' : '') +
+        'Customer quote: “' + words + '.”');
+      for (const link of ['compared with', 'relative to']) {
+        const change = monthlyChange(link);
+        const missing = await quote(change + credit);
+        rejected(missing);
+        if (form === 'listed') assert.match(missing, /Proof Items Found\*\* \| 2 \(0 usable/);
+        const supported = await quote(change + attribution);
+        assert.ok(supported.includes('**Quote Card 1:**\n> "' + change + attribution + '."'));
+        if (link === 'relative to') assert.doesNotMatch(supported, /\*\*Stat Card/);
+      }
+    });
+  }
+}

@@ -865,3 +865,21 @@ for (const form of ['quote', 'listed quote']) {
     await checkChange(reuse, form, shipmentResult + directCredit[1], true);
   });
 }
+
+const detachedObservations = [
+  ['intervening subject', shipmentResult + ' with ' + routeReport],
+  ['event during the trial', shipmentResult + ' during ' + routeReport],
+  ['longer event phrase', shipmentResult + ' in the wake of ' + routeReport],
+  ['other baseline metric', 'Compared with late arrivals in the previous month, ' + damage + ' ' + depotTrial + directCredit[1]],
+  ['other named period', shipmentResult + ' in March, measured by the team for April'],
+];
+for (const form of ['list', 'quote', 'listed quote']) {
+  clients('Recheck 5 R4.2 ' + form + ' keeps both the measured subject and the period attached', async ({ reuse }) => {
+    for (const [, words] of detachedObservations) await checkChange(reuse, form, words, false);
+    for (const words of [
+      shipmentResult + ' in March, measured by the team for March',
+      'Compared with damaged shipments in the previous month, ' + damage + ' ' + depotTrial + directCredit[1],
+      shipmentResult + ' as measured by the team',
+    ]) await checkChange(reuse, form, words, true);
+  });
+}

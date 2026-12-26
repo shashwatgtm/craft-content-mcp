@@ -185,6 +185,26 @@ function changeClause(sentence: string, comparison: RegExpExecArray) {
   return { before, after, text: before + comparison[0] + after };
 }
 
+// A passive source credit must modify the figure or its units and scope.
+// An intervening noun phrase supplies a different subject for "reported by".
+function directCredit(gap: string): boolean {
+  const tail = gap.trim();
+  if (!tail || /(?:[,:(]|\bas)$/i.test(tail)) return true;
+  if (/^(?:[a-z]+|percentage points?)$/i.test(tail)) return true;
+  return /\b(?:days?|weeks?|months?|quarters?|years?|pilot|trial|cohort|study)$/i.test(tail) ||
+    COUNTED_SCOPE.test(tail) && /\b(?:at|in|across|among)\s+(?:\d+|[a-z]+)\s+[a-z]+$/i.test(tail);
+}
+
+// In a comparison that names the baseline metric, check the other side
+// independently. A common time window does not link two different metrics.
+function sameBaselineMetric(text: string): boolean {
+  const baseline = /\b(?:compared (?:with|to)|relative to|versus|against)\s+([^,;.!?]{1,80}?)\s+(?:in |for |during )?(?:the )?(?:previous|last|prior|preceding)\s+(?:day|week|month|quarter|year|period)\b/i.exec(text);
+  if (!baseline) return true;
+  const metric = norm(baseline[1]).replace(/^(?:the|a|an)\b\s*/, '');
+  if (!metric || /\d/.test(metric)) return true;
+  return (' ' + norm(text.replace(baseline[0], '')) + ' ').includes(' ' + metric + ' ');
+}
+
 // An explicit restriction on the measurement must agree with the supplied
 // observation. Do not use a different metric or trial as its source.
 function matchesObservation(qualification: string, observation: string): boolean {
@@ -212,7 +232,8 @@ function hasMeasurer({ before, after, text }: ReturnType<typeof changeClause>): 
       // A passive credit on a different noun is not a source introduction.
       return !subject || /(?:[,:(“"]|\bas)$/i.test(subject);
     }
-    return matchesObservation(tail.slice(who.length), subject);
+    const gap = after.slice(0, match.index - (text.length - after.length));
+    return directCredit(gap) && matchesObservation(tail.slice(who.length), subject);
   }
   // A reporting verb after the figure with an object of its own is not
   // a trailing source credit such as "(customer reported)".
@@ -228,7 +249,7 @@ function measuredComparison(sentence: string, pattern = RESULT_COMPARISON): Proo
   if (!comparison || pattern.test(sentence.slice(comparison.index + comparison[0].length))) return;
   const change = RATE_CHANGE.test(sentence) ? RATE_CHANGE : pattern;
   const clause = changeClause(sentence, comparison);
-  if (!PERIOD.test(clause.text) || !hasMeasurer(clause) ||
+  if (!PERIOD.test(clause.text) || !hasMeasurer(clause) || !sameBaselineMetric(clause.text) ||
       (!/\b(?:pilot|trial|customers?|clients?|teams?|cohort|study)\b/i.test(clause.text) && !COUNTED_SCOPE.test(clause.text))) return;
   if (readSignal(sentence, change).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' ||
       missingEvidence(sentence) || /\b(?:if|would|could|might|will|aim|target|expect|forecast|promise|not|never|no|unverified|projected)\b/i.test(sentence)) return;

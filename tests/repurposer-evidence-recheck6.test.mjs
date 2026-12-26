@@ -143,9 +143,13 @@ for (const event of events) {
     check('fresh', 'R4.3', path, sentence + '. ' + scope + relative);
     check('fresh', 'R4.3', path, scope + range + '. ' + sentence);
     check('fresh', 'R4.3', path, sentence + '. ' + scope + range + credits[1], 'keep');
+    check('fresh', 'R4.3', path, scope + range + credits[0] + '. ' + sentence, 'keep');
   }
 }
 for (const path of ['quote','listed quote']) {
+  for (const change of [range, relative]) {
+    check('fresh', 'R4.3', path, 'The team reported a till fault. ' + scope + change);
+  }
   for (const separator of ['. ', '? ', '! ', '; ']) {
     check('fresh', 'R4.3', path, 'The team reported the broken latch' + separator + scope + range);
   }
@@ -238,8 +242,15 @@ for (const [index, {group, finding, path, words, expected}] of cases.entries()) 
         assert.doesNotMatch(cards, /incorrect refunds/i, words);
       } else {
         if (path !== 'quote') assert.equal(usable, 1, words);
-        if (path.includes('quote')) assert.ok(cards.includes('> "' + words + '."'), words);
-        else {
+        if (path.includes('quote')) {
+          assert.ok(cards.includes('> "' + words + '."'), words);
+          if (words.includes('. ')) {
+            const measured = words.split('. ').find(line => line.includes(range));
+            const stats = cards.split(/\*\*Stat Card \d+:\*\*/).slice(1);
+            assert.equal(stats.length, 1, words);
+            assert.equal(stats[0].trimStart().split('\n')[0], '> ' + measured + '.', words);
+          }
+        } else {
           assert.ok(cards.includes('> ' + words + '.'), words);
           assert.equal(cards.match(/\*\*Stat Card \d+:/g)?.length, 1, words);
         }

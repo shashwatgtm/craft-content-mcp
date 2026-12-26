@@ -303,9 +303,11 @@ function quotedChange(line) {
 }
 // Validate the words inside a quote, never the speaker label or a report
 // from an adjacent sentence. Keep decimals and abbreviations intact.
-function supportedQuote(text) {
-    const sentences = splitOutsideParens(text, /;/).flatMap(sentencesOf)
+function quoteSentences(text) {
+    return splitOutsideParens(text, /;/).flatMap(sentencesOf)
         .flatMap(part => part.split(/(?<=[!?]|(?<!\bvs|\be\.g|\bi\.e)\.)\s+(?=[a-z])/));
+}
+function supportedQuote(sentences) {
     return sentences.every(sentence => {
         const pattern = cardPattern(sentence);
         return !pattern.test(sentence) || Boolean(measuredStatement(sentence, pattern));
@@ -317,8 +319,13 @@ function measuredComparison(sentence, pattern = RESULT_COMPARISON) {
     const quote = quotedChange(sentence);
     if (!quote)
         return measuredStatement(sentence, pattern);
-    if (pattern.test(quote) && supportedQuote(quote))
-        return resultItem(sentence);
+    const statements = quoteSentences(quote);
+    const measured = statements.find(part => pattern.test(part));
+    if (!measured || !supportedQuote(statements))
+        return;
+    // A quote can retain surrounding remarks. Only the measured sentence
+    // belongs on a stat card, without fragments of the quotation marks.
+    return resultItem(statements.length === 1 ? sentence : measured);
 }
 function measuredStatement(sentence, pattern) {
     // Never let one attribution validate two inseparable comparisons.
@@ -931,7 +938,7 @@ function extractCards(k) {
         const text = marked?.[1] ?? marked?.[2] ?? (labelled && !/^["“]/.test(raw) ? raw : '');
         // A quote label identifies the kind of source, not who measured a
         // change. Check the words going onto the card in isolation.
-        if (!supportedQuote(text))
+        if (!supportedQuote(quoteSentences(text)))
             return;
         // A quote card uses the actual words. Claims that need editing stay in the source.
         if (text && text.length <= 220 && k.source.includes(text) && !softenClaims(text).removed.length) {

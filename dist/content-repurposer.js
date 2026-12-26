@@ -169,15 +169,16 @@ const REPORTER = /^(?:(?:the|an?)\s+)?(?:[a-z]+\s+){0,3}(?:customer|client|opera
 // Isolate the clause containing the change before testing scope, period or
 // reporter. A dependent event can precede or follow the change. A temporal
 // reference such as "since last month" is a baseline, not another event.
-const EVENT_BOUNDARY = /\s+(?:and|but|while|whereas|although|then|which|(?:before|after|since|(?<!the )following|despite|because of|due to|alongside|once|when)(?!\s+(?:the )?(?:last|previous|prior|preceding)\s+(?:day|week|month|quarter|year|period)\b))\s+|;|,\s+(?!(?:as )?(?:(?:measured|recorded|reported|tracked) by|according to)\b)(?=(?:the |an? )?[a-z]+(?:\s+[a-z]+){0,3}\s+(?:(?:was|were)\s+)?(?:reported|measured|recorded|tracked)\b)/i;
+const EVENT_BOUNDARY = /\s+(?:and|but|while|whereas|although|then|which|(?:before|after|since|(?<!the )following|despite|because of|due to|alongside|once|when)(?!\s+(?:the )?(?:last|previous|prior|preceding)\s+(?:day|week|month|quarter|year|period)\b))\s+|;/i;
+const NEXT_REPORT = /,\s+(?!(?:as )?(?:(?:measured|recorded|reported|tracked) by|according to)\b)(?=(?:the |an? )?[a-z]+(?:\s+[a-z]+){0,3}\s+(?:(?:was|were)\s+)?(?:reported|measured|recorded|tracked)\b)/i;
 const ACTIVE_REPORT = /\b(?:customer|client|operator|team|lead)[- ](?:reported|measured|recorded|tracked)\b/i;
 function changeClause(sentence, comparison) {
     const lead = sentence.slice(0, comparison.index).split(EVENT_BOUNDARY).at(-1) || '';
-    const after = sentence.slice(comparison.index + comparison[0].length).split(EVENT_BOUNDARY)[0];
+    const after = sentence.slice(comparison.index + comparison[0].length).split(EVENT_BOUNDARY)[0].split(NEXT_REPORT)[0];
     // A comma can close a preceding report. Preserve a direct introduction
     // such as "the team reported that in the pilot, ..." or "according to ...".
     const before = lead.replace(/^[^,]*\b(?:reported|measured|recorded|tracked)\s+(?!(?:that|in|over|during|across|by)\b)[^,]+,\s*|^(?:after|when|once|before|following|since)\s+[^,]+,\s*/i, '');
-    return { before, after, text: before + comparison[0] + after };
+    return { before, after, change: comparison[0], text: before + comparison[0] + after };
 }
 // A passive source credit must modify the figure or its units and scope.
 // An intervening noun phrase supplies a different subject for "reported by".
@@ -223,8 +224,31 @@ function matchesObservation(qualification, observation) {
     return /^(?:this |that )?(?:change|result|decline|period|trial|pilot)$/.test(focus) ||
         (' ' + norm(observation) + ' ').includes(' ' + focus + ' ');
 }
-function hasMeasurer({ before, after, text }) {
-    if (/\b(?:unknown|unnamed|unspecified)\b/i.test(text))
+// An active report must introduce the measured predicate directly. Parse
+// the words between the reporter and the bounds as a subject and a change
+// verb. An arbitrary event followed by a second clause is not that subject.
+const CHANGE_VERB = /\b(?:fell|rose|dropped|declined|decreased|increased|grew|expanded|shrank|slid|climbed|went|moved|changed|improved|reached|averaged|stood at|was|were|down|up|cut|reduced)(?:\s+(?:by|to|from))?$/i;
+function reportsChange(introduction, change) {
+    let subject = introduction.trim().replace(/^that\s+/i, '');
+    const setting = /^(?:in|over|during|across|at|among)\s+([^,]+),\s*/i.exec(subject);
+    if (setting && (PERIOD.test(setting[0]) || COUNTED_SCOPE.test(setting[0]))) {
+        subject = subject.slice(setting[0].length);
+    }
+    const nominal = /^(?:a |the )?(?:fall|rise|drop|decline|decrease|increase|reduction) in /i.exec(subject);
+    const verb = CHANGE_VERB.exec(subject);
+    if (verb)
+        subject = subject.slice(0, verb.index).trimEnd();
+    else if (nominal)
+        subject = subject.slice(nominal[0].length);
+    else if (!CHANGE_VERB.test(change.split(/\s+/)[0]))
+        return false;
+    // Accept a simple metric, including a possessive or an "of" complement.
+    // Reject extra clauses even if their connector is unfamiliar.
+    return /^(?:(?:the|our|their|its) )?(?:[a-z][a-z'’\-]* ){0,2}[a-z][a-z'’\-]*(?: of (?:[a-z]+ ){0,2}[a-z]+)?$/i.test(subject) &&
+        !/\b(?:a|an|as|until|when|that|then|and|but|if|since|while|how|whether|amid|despite|because|whereupon|during|once|though|whenever|whereas)\b/i.test(subject);
+}
+function hasMeasurer({ before, after, change, text }) {
+    if (/\b(?:unknown|unnamed|unspecified|possibly|allegedly|reportedly|perhaps|maybe|may have)\b/i.test(text))
         return false;
     const match = ATTRIBUTION.exec(text);
     if (match) {
@@ -241,15 +265,21 @@ function hasMeasurer({ before, after, text }) {
             // reporter's own metric and period cannot count as corroboration.
             const remainder = tail.slice(who.length);
             const end = remainder.indexOf(',');
-            return end < 0 || matchesObservation(remainder.slice(0, end), subject + ' ' + remainder.slice(end + 1));
+            if (end < 0)
+                return false;
+            const introduction = remainder.slice(end + 1, remainder.length - after.length - change.length);
+            return reportsChange(introduction, change) &&
+                matchesObservation(remainder.slice(0, end), subject + ' ' + remainder.slice(end + 1));
         }
         const gap = after.slice(0, match.index - (text.length - after.length));
         return directCredit(gap) && matchesObservation(tail.slice(who.length), subject);
     }
     // A reporting verb after the figure with an object of its own is not
     // a trailing source credit such as "(customer reported)".
-    return ACTIVE_REPORT.test(before) ||
-        /\b(?:customer|client|operator|team)[- ](?:reported|measured)\s*\)?[.!?]?\s*$/i.test(after);
+    const active = ACTIVE_REPORT.exec(before);
+    if (active)
+        return reportsChange(before.slice(active.index + active[0].length), change);
+    return /(?:^|[,:(]\s*)(?:customer|client|operator|team)[- ](?:reported|measured)\s*\)?[.!?]?\s*$/i.test(after);
 }
 // Commas often separate the pilot, the comparison and the measurer. They
 // describe one observation and must stay together on the card.

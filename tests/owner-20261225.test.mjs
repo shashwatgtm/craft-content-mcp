@@ -823,3 +823,37 @@ function checkPeriodOrder(form, finding) {
 }
 
 checkPeriodOrder('list', 'R4.1');
+
+const shipmentTrial = 'In a 7 week trial at three depots, ';
+const shipmentChange = 'damaged shipments fell from 16% to 9%';
+const shipmentResult = shipmentTrial + shipmentChange;
+const routeReport = 'a route change reported by the team';
+const otherEventCases = [
+  ['since a separate report', shipmentResult + ' since ' + routeReport],
+  ['after an active report', shipmentResult + ' after the team reported a route change'],
+  ['before a report in another clause', shipmentResult + ' shortly before ' + routeReport],
+  ['following a leading event', 'Following ' + routeReport + ', ' + shipmentChange + ' ' + depotTrial],
+  ['leading event with since', 'Since the team reported a route change, ' + shipmentChange + ' ' + depotTrial],
+  ['event as the subject', shipmentTrial + 'the team reported a route change after ' + shipmentChange],
+  ['different metric', shipmentResult + ', measured by the team for late arrivals'],
+  ['different period', shipmentResult + ', measured by the team for a separate 3 week trial'],
+  ['period belongs to the other report', 'At three depots, ' + shipmentChange + ' after the team reported a route change in a 7 week trial'],
+];
+
+for (const form of ['prose', 'labelled']) {
+  clients('Recheck 5 R4.2 ' + form + ' does not borrow a route reporter', async ({ reuse }) => {
+    for (const tail of ['', '. The team reported a route change', ' following ' + routeReport, ' after ' + routeReport]) {
+      await checkChange(reuse, form, shipmentResult + tail, false);
+    }
+    for (const reporter of directCredit) await checkChange(reuse, form, shipmentResult + reporter, true);
+  });
+  clients('Recheck 5 R4.2 ' + form + ' requires the same event, metric and period', async ({ reuse }) => {
+    for (const [, words] of otherEventCases) await checkChange(reuse, form, words, false);
+    for (const words of [
+      'The team reported that ' + shipmentChange + ' ' + depotTrial,
+      'According to the operations lead, ' + shipmentChange + ' ' + depotTrial,
+      shipmentResult + ', measured by the team for damaged shipments',
+      shipmentResult + ', measured by the team for the same 7 week trial',
+    ]) await checkChange(reuse, form, words, true);
+  });
+}

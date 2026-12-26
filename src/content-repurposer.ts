@@ -810,7 +810,8 @@ function extractCards(k: Kit): ({ text: string; by?: string; stat?: false } | { 
     const text = marked?.[1] ?? marked?.[2] ?? (labelled && !/^["“]/.test(raw) ? raw : '');
     // A quote label identifies the kind of source, not who measured a
     // change. Check the words going onto the card in isolation.
-    if (CARD_COMPARISON.test(text) && !measuredComparison(text, CARD_COMPARISON)) return;
+    const pattern = cardPattern(text);
+    if (pattern.test(text) && !measuredComparison(text, pattern)) return;
     // A quote card uses the actual words. Claims that need editing stay in the source.
     if (text && text.length <= 220 && k.source.includes(text) && !softenClaims(text).removed.length) {
       quotes.push({ text, by: by ?? 'Customer quote' });
@@ -841,7 +842,7 @@ function extractCards(k: Kit): ({ text: string; by?: string; stat?: false } | { 
   if (!quotes.length && !k.kind.endsWith('transcript') && (unmeasured || comparison)) {
     for (const sentence of sentencesOf(k.source)) {
       const text = sentence.replace(/\.$/, '');
-      if (text.length > 180 || /[:"“”]|\bpartner\b/i.test(text) || CARD_COMPARISON.test(text)) continue;
+      if (text.length > 180 || /[:"“”]|\bpartner\b/i.test(text) || cardPattern(text).test(text)) continue;
       if (unmeasured ? !UNMEASURED.test(text) : !k.points.includes(text)) continue;
       quotes.push({ text });
       if (unmeasured) break; // The remaining limitations accompany this excerpt.

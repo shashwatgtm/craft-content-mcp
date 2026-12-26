@@ -720,3 +720,25 @@ for (const credit of ['', ', according to the plan']) {
     assert.doesNotMatch(cards, /late arrivals/i);
   });
 }
+
+const staffing = 'the team reported a staffing change';
+const decline = 'late arrivals fell from 16% to 9%';
+for (const form of ['ordinary', 'labelled']) {
+  for (const [position, event] of [
+    ['before', staffing + ' before ' + decline],
+    ['following', decline + ' following a staffing change reported by the team'],
+  ]) {
+    clients('Recheck 4 R4.2 separates a staffing report from ' + form + ' prose using ' + position, async ({ reuse }) => {
+      const run = words => reuse(dispatch + '\n' + (form === 'labelled' ? 'Proof: ' : '') + trial + words + '.');
+      for (const words of [decline, decline + '. The team reported a staffing change', event]) {
+        rejected(await run(words));
+      }
+      for (const reporter of ['according to the team', 'measured by the operations lead', 'AS MEASURED BY THE CUSTOMER']) {
+        const direct = decline + ', ' + reporter;
+        const supported = await run(direct);
+        assert.match(supported, /Proof Items Found\*\* \| 1 \(1 usable/);
+        assert.ok(supported.includes('> ' + trial + direct + '.'));
+      }
+    });
+  }
+}

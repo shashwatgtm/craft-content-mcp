@@ -160,7 +160,9 @@ const REPORTER = /^(?:(?:the|an?)\s+)?(?:[a-z]+\s+){0,3}(?:customer|client|opera
 function hasMeasurer(sentence, comparison) {
     // A separate event can have a different reporter. Keep the pilot and
     // period for the card, but look for attribution only in the change clause.
-    const boundary = /\s+(?:and|but|while|whereas|although|then|which)\s+|;|,\s+(?!(?:as )?(?:(?:measured|recorded|reported|tracked) by|according to)\b)(?=(?:the |an? )?[a-z]+(?:\s+[a-z]+){0,3}\s+(?:reported|measured|recorded|tracked|was|were)\b)/i;
+    // In "reported an event before the change" and "the change following
+    // an event reported by the team", the report belongs to the other event.
+    const boundary = /\s+(?:and|but|while|whereas|although|then|which|before|(?<!the )following)\s+|;|,\s+(?!(?:as )?(?:(?:measured|recorded|reported|tracked) by|according to)\b)(?=(?:the |an? )?[a-z]+(?:\s+[a-z]+){0,3}\s+(?:reported|measured|recorded|tracked|was|were)\b)/i;
     // A leading event can end at a comma with no conjunction. Keep a
     // source introduction ("according to the team") or a reporting clause
     // introducing the result ("the team reported that in the pilot, ...").

@@ -281,9 +281,33 @@ function hasMeasurer({ before, after, change, text }) {
         return reportsChange(before.slice(active.index + active[0].length), change);
     return /(?:^|[,:(]\s*)(?:customer|client|operator|team)[- ](?:reported|measured)\s*\)?[.!?]?\s*$/i.test(after);
 }
+// Preserve a quotation as one proof item. A fragment such as "Customer
+// quote: ..." must not become a second usable item when the result fails.
+function quotedChange(line) {
+    const words = /(?:^|:\s*)(?:"([^"\n]+)"|“([^”\n]+)”)[.]?\s*$/u.exec(line);
+    const text = words?.[1] ?? words?.[2];
+    return text && cardPattern(text).test(text) ? text : undefined;
+}
+// Validate the words inside a quote, never the speaker label or a report
+// from an adjacent sentence. Keep decimals and abbreviations intact.
+function supportedQuote(text) {
+    const sentences = splitOutsideParens(text, /;/).flatMap(sentencesOf)
+        .flatMap(part => part.split(/(?<=[!?]|(?<!\bvs|\be\.g|\bi\.e)\.)\s+(?=[a-z])/));
+    return sentences.every(sentence => {
+        const pattern = cardPattern(sentence);
+        return !pattern.test(sentence) || Boolean(measuredStatement(sentence, pattern));
+    });
+}
 // Commas often separate the pilot, the comparison and the measurer. They
 // describe one observation and must stay together on the card.
 function measuredComparison(sentence, pattern = RESULT_COMPARISON) {
+    const quote = quotedChange(sentence);
+    if (!quote)
+        return measuredStatement(sentence, pattern);
+    if (pattern.test(quote) && supportedQuote(quote))
+        return resultItem(sentence);
+}
+function measuredStatement(sentence, pattern) {
     // Never let one attribution validate two inseparable comparisons.
     const comparison = pattern.exec(sentence);
     if (!comparison || pattern.test(sentence.slice(comparison.index + comparison[0].length)))
@@ -296,14 +320,19 @@ function measuredComparison(sentence, pattern = RESULT_COMPARISON) {
     if (readSignal(sentence, change).state !== 'affirmed' || illustrativeProof(sentence).state === 'affirmed' ||
         missingEvidence(sentence) || /\b(?:if|would|could|might|will|aim|target|expect|forecast|promise|not|never|no|unverified|projected)\b/i.test(sentence))
         return;
+    return resultItem(sentence);
+}
+function resultItem(sentence) {
     const text = sentence.trim().replace(/[.\s]+$/, '');
     return { text, shown: text, label: '', kind: 'result', figure: true };
 }
 // Split observations before validating their reporters. A comma can introduce
 // the reporter, so keep it with the result. Protect quoted and parenthetic lists.
 function observations(text, selectPattern = () => RESULT_COMPARISON) {
-    const sentences = splitOutsideParens(maskQuoted(text), /;/).flatMap(sentencesOf);
+    const sentences = splitOutsideParens(maskQuoted(text), /[;\n]/).flatMap(line => quotedChange(unmaskQuoted(line)) ? [line] : sentencesOf(line));
     return sentences.flatMap(sentence => {
+        if (quotedChange(unmaskQuoted(sentence)))
+            return [sentence];
         const matches = [...sentence.matchAll(new RegExp(selectPattern(sentence).source, 'giu'))];
         if (matches.length < 2)
             return [sentence];
@@ -889,8 +918,7 @@ function extractCards(k) {
         const text = marked?.[1] ?? marked?.[2] ?? (labelled && !/^["“]/.test(raw) ? raw : '');
         // A quote label identifies the kind of source, not who measured a
         // change. Check the words going onto the card in isolation.
-        const pattern = cardPattern(text);
-        if (pattern.test(text) && !measuredComparison(text, pattern))
+        if (!supportedQuote(text))
             return;
         // A quote card uses the actual words. Claims that need editing stay in the source.
         if (text && text.length <= 220 && k.source.includes(text) && !softenClaims(text).removed.length) {

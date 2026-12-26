@@ -107,7 +107,14 @@ test("content repurposer k2: quote cards are made from customer quotes typed wit
   assert.doesNotMatch(unsupported, /Expanded from 500 to 4,000 jobs/i);
   assert.match(unsupported, /on 24 of our jobsites/i);
   // A customer quote label alone does not establish who measured the change.
-  const source_content = SRC.replace("Customer quote: expanded", "Customer quote: In our pilot the customer reported we expanded");
+  const attributed = SRC.replace("Customer quote: expanded", "Customer quote: In our pilot the customer reported we expanded");
+  // The time attached only to margin cannot supply a period for job volume.
+  const otherPeriod = await call("content_repurposer", { ...CR, source_content: attributed });
+  const otherCards = otherPeriod.split("### Quote Cards")[1].split("\n### ")[0].split("\n## ")[0];
+  assert.doesNotMatch(otherCards, /Expanded from 500 to 4,000 jobs/i);
+  assert.match(otherCards, /on 24 of our jobsites/i);
+  const source_content = attributed.replace(" jobs while improving margin by 24% in under six months",
+    " jobs in under six months");
   const t = await call("content_repurposer", { ...CR, source_content });
   const cards = t.split("### Quote Cards")[1].split("\n### ")[0].split("\n## ")[0];
   assert.match(cards, /Expanded from 500 to 4,000 jobs/i);

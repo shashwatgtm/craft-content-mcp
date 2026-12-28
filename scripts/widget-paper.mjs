@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // Hash the bytes before decoding so changes to whitespace and line endings fail too.
-export const SHARED_SHA256 = '9bedc061668b5ac312e92eb9d5186924c8b08176c3e2c66c30552d161d813656';
+export const SHARED_SHA256 = 'cd8bf36101a4ecd1caa98c5c7b2bce159f21f905285aec005ad383198dcb8dcd';
 export const WAVE_SHA256 = '33fa9729d42ba8b7d3b11bec05347654c1092bc64aaf1f472da55f2a9cee7c4c';
 
 export function verifiedTemplate(path, ...allowed) {

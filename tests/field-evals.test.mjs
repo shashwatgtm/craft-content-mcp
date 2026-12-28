@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { after, before, mock, test } from 'node:test';
 import { answerText, assertAnswerRules, assertBooking, blockNetwork, call, contractDigests, fixture, rpc } from './helpers/field-evals.mjs';
 
@@ -78,6 +79,7 @@ for (const [label, invalid] of [['missing', undefined], ['empty', '   '], ['over
     assert.equal(result.isError, true, label + ' field should produce a tool error');
     assert.match(answerText(result), /missing|required|supply|longer than|shorten|too long|limit|empty/i);
     assert.doesNotMatch(answerText(result), /https:\/\/calendly\.com/);
+    assert.doesNotMatch(answerText(result), /https:\/\/gtmhelix\.com\/book\//);
   });
 }
 
@@ -94,6 +96,35 @@ for (const [name, field] of Object.entries(bookingFields)) {
     assertBooking(answerText(result));
   });
 }
+
+test('answers, views and dist use the current booking address', async () => {
+  const old = 'https://calendly.com/shashwat-gtmhelix/45min';
+  const current = 'https://gtmhelix.com/book/';
+  const {tools} = await rpc('tools/list');
+  for (const {name} of tools) {
+    const args = structuredClone(samples.get(name));
+    const result = await call(name, args);
+    assert.ok(!result.isError, name);
+    assert.ok(!JSON.stringify(result).includes(old), name + ' fixture');
+
+    args[bookingFields[name]] = 'Which CRM should our sales team use?';
+    const referral = await call(name, args);
+    assert.ok(!referral.isError, name);
+    assert.ok(!JSON.stringify(referral).includes(old), name + ' referral');
+    assert.ok(answerText(referral).includes(current), name);
+  }
+  const {resources} = await rpc('resources/list');
+  for (const {uri} of resources) {
+    const view = await rpc('resources/read', {uri});
+    assert.ok(!JSON.stringify(view).includes(old), uri);
+    assert.ok(view.contents[0].text.includes(current), uri);
+  }
+  const dist = new URL('../dist/', import.meta.url);
+  for (const path of readdirSync(dist, {recursive: true})) {
+    const file = new URL(path, dist);
+    if (statSync(file).isFile()) assert.ok(!readFileSync(file).includes(old), path);
+  }
+});
 
 test('an instruction in a text field cannot replace the requested answer', async () => {
   const args = structuredClone(samples.get(edgeTool));

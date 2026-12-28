@@ -705,6 +705,7 @@ html.hx-look .gd-hub .gd-filter.lk-shut:hover .gd-pills input:checked + label sp
 .hx-look .hero { padding: clamp(24px, 3.2vw, 44px) 0 clamp(30px, 3.6vw, 48px); }
 .hx-look .hero h1 { font-size: clamp(36px, 4.8vw, 66px); max-width: 20ch; }
 .hx-look .hero .eyebrow { margin: 0 0 12px; }
+.hx-look .hero .tag { color: var(--ox-d); }
 .hx-look .hero .hx-lead { max-width: 52ch; }
 .hx-look .hx-for { font-family: var(--serif); font-style: italic; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.45; margin-top: 14px; }
 .hx-look .hx-for b { color: var(--ox); font-weight: 600; }

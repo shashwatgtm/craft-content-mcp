@@ -1,11 +1,10 @@
-/* Helix GTM connector sites: the same consent-gated visit analytics as gtmhelix.com (copied 6 Nov 2026), plus a connect lead.
-   It never reads a form, a tool input or a tool answer: it sends only the page path and the kind of lead.
-   Google Analytics runs in consent mode: no analytics cookies until the visitor selects Accept.
-   Ahrefs Web Analytics sets no cookies. The choice is kept in this browser (localStorage "helix-consent").
-   27 Oct 2026: loads 1 second after the page, and records leads: generate_lead in Google Analytics and
-   lead_form, lead_calendly or lead_email in Ahrefs, for the form (on its thank-you page), a Calendly click
-   and an email click. No form field or address is sent; only the kind of lead and the page it came from.
-   Connector sites add method "connect": a click on a link to a Use it in Claude or ChatGPT page (/connect/ or /integration). */
+/* Visit analytics load on interaction, on a lead or one second after page load.
+   Google Analytics uses consent mode and sets analytics cookies only after Accept.
+   Ahrefs sets no cookies. The browser stores the choice in localStorage under "helix-consent".
+   Google records generate_lead and Ahrefs records lead_<method>. Methods are form on the thank you
+   page, booking for the Helix booking page, calendly for Calendly links, email and connect.
+   Lead data includes only the method and source page path. It excludes destination addresses,
+   form fields, tool inputs and answers. */
 (function (w, d) {
   var KEY = "helix-consent", PRIVACY = (d.currentScript && d.currentScript.getAttribute("data-privacy")) || "/privacy/", done = false, evs = ["pointerdown", "keydown", "touchstart", "scroll"];
   function get() { try { return w.localStorage.getItem(KEY); } catch (e) { return null; } }
@@ -47,7 +46,7 @@
     if (w.AhrefsAnalytics && w.AhrefsAnalytics.sendEvent) { try { w.AhrefsAnalytics.sendEvent(name); } catch (e) {} return; }
     if ((tries || 0) < 25) setTimeout(function () { ahrefs(name, (tries || 0) + 1); }, 200);
   }
-  // One lead: method is "form", "calendly" or "email". done is called once Google has the event, or after 600 ms.
+  // Call done once Google has the event or after 600 ms, whichever comes first.
   function lead(method, done) {
     load();
     var called = false, finish = function () { if (!called) { called = true; if (done) done(); } };
@@ -63,10 +62,14 @@
     var href = a.getAttribute("href") || "";
     var u = null; try { u = new URL(a.href, w.location.href); } catch (er) {}
     var connect = u && /(^|\.)gtmhelix\.com$/.test(u.hostname) && /\/(connect|integration)(\/|\.html)?$/.test(u.pathname);
-    var method = /^mailto:/i.test(href) ? "email" : /^https:\/\/(www\.)?calendly\.com\//i.test(href) ? "calendly" : connect ? "connect" : "";
+    var booking = u && u.protocol === "https:" && (u.host === "gtmhelix.com" || u.host === "www.gtmhelix.com") &&
+      (u.pathname === "/book" || u.pathname === "/book/");
+    var method = /^mailto:/i.test(href) ? "email" : /^https:\/\/(www\.)?calendly\.com\//i.test(href) ? "calendly" :
+      booking ? "booking" : connect ? "connect" : "";
     if (!method) return;
-    // A Calendly link that opens in this tab waits for the event (at most 600 ms), so leaving the page does not lose it.
-    var sameTab = method === "calendly" && (!a.target || a.target === "_self") && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0;
+    // Wait for the lead only when a booking link opens in this tab.
+    var sameTab = (method === "calendly" || method === "booking") &&
+      (!a.target || a.target === "_self") && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0;
     if (sameTab) { e.preventDefault(); lead(method, function () { w.location.href = a.href; }); } else lead(method);
   }, true);
   if (!get()) { if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", banner); else banner(); }

@@ -10,12 +10,15 @@ test('Only hero labels get the deeper text colour over the dots', () => {
   assert.match(look, /\.hx-look \.hero \.tag\s*\{[^}]*color:\s*var\(--ox-d\);/);
 });
 
-test('The mobile launcher stays in flow with its label and the dialog stays fixed', () => {
+test('The mobile launcher stays fixed with a 44px square button and a screen reader label', () => {
   const sheet = css('assistant/launcher.css');
+  assert.match(sheet, /:host\s*\{[^}]*position:\s*fixed;[^}]*transform:\s*translateY\(-50%\);/);
   const mobile = sheet.match(/@media\s*\(max-width:\s*767px\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/)?.[1];
   assert.ok(mobile);
-  assert.match(mobile, /:host\(:not\(\[hidden\]\)\)\s*\{[^}]*position:\s*static;[^}]*transform:\s*none;/);
-  assert.match(mobile, /button\.launcher\s*\{[^}]*width:\s*auto;[^}]*min-width:\s*44px;/);
-  assert.doesNotMatch(mobile, /clip(?:-path)?:|border-right:\s*0|border-radius:\s*10px 0/);
-  assert.match(mobile, /\.panel\s*\{[^}]*position:\s*fixed;[^}]*var\(--helix-bottom/);
+  assert.doesNotMatch(mobile, /:host[^{]*\{[^}]*(?:position:\s*static|transform:\s*none)/);
+  assert.match(mobile, /\.launcher\s*\{\s*width:\s*44px;\s*height:\s*44px;/);
+  const label = mobile.match(/\.launcher span\s*\{([^}]*)\}/)?.[1];
+  assert.ok(label);
+  assert.match(label, /position:\s*absolute;.*width:\s*1px;.*height:\s*1px;.*overflow:\s*hidden;.*clip:\s*rect\(0 0 0 0\)/s);
+  assert.doesNotMatch(label, /display:\s*none|visibility:\s*hidden/);
 });

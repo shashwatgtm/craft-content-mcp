@@ -164,28 +164,17 @@ select { margin-bottom: 8px; min-height: 36px; }
   .panel { overflow-y: auto; }
 }
 @media (max-width: 767px) {
-  :host(:not([hidden])) {
-    display: block;
-    position: static;
-    transform: none;
-    width: fit-content;
-    max-width: calc(100% - 20px);
-    margin: 16px 0 max(24px, var(--helix-bottom, 10px)) auto;
+  :host { right: 0; }
+  .launcher {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 10px 0 0 10px;
+    gap: 0;
   }
-  :host .launcher-row button.launcher {
-    width: auto;
-    min-width: 44px;
-    padding-inline: 14px;
-    white-space: nowrap;
-  }
+  .launcher span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hx-gpt { width: 20px; height: 20px; }
-  :host .panel {
-    position: fixed;
-    z-index: 9998;
-    inset: auto 10px var(--helix-bottom, 10px) auto;
-    width: min(440px, calc(100vw - 20px));
-    max-height: min(590px, calc(100dvh - 96px), var(--helix-panel-height, 100dvh));
-  }
 }
 @media (max-width: 480px) {
   :host { font-size: 13px; }

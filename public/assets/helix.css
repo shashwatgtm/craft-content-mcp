@@ -149,7 +149,13 @@ header.hx-header, .hx9-mm { display: none; }
 /* R11-A2-18 e, R11-A3-6 b and the R11-A3 verifier fix: under 390 px wide the logo shows its "h" mark only (the link keeps its name);
    below that, logo, Work with Shashwat and Menu do not fit one row with the 13 px wordmark (measured in evidence/run11/a3/) */
 @media (max-width: 389px) { .hx9-word { display: none; } }
-@media (max-height: 500px) { .hx9-gh { position: static; } html { scroll-padding-top: 16px; } }
+@media (max-height: 500px) {
+  /* Keep the dropdown anchored to the nonsticky header and scroll it above the cookie bar. */
+  .hx9-gh { position: relative; }
+  html { scroll-padding-top: 16px; }
+  .hx9-menu-nav { max-height: calc(100dvh - 72px); overscroll-behavior-y: contain; }
+  body:has(#hx-consent) .hx9-menu-nav { max-height: calc(100dvh - 168px); }
+}
 @media print { .hx9-gh { position: static; } .hx9-menu { display: none; } }
 
 /* ================= 7. hero: gradient, dot texture at the edges, crop marks around the H1 ================= */

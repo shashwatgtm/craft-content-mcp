@@ -1,0 +1,193 @@
+Page,Width,Cookie choice,Booking links,All targets,Center misses before,Center misses after,Targets with menu opened first,Menu misses before,Menu misses after,Normal cause before,Menu cause before
+/,360,accepted,1,18,1,0,18,17,0,paragraph,menu link
+/,360,declined,1,18,1,0,18,17,0,paragraph,menu link
+/,360,open,1,18,1,0,18,17,0,paragraph,menu link
+/,390,accepted,1,18,0,0,18,17,0,,menu link
+/,390,declined,1,18,0,0,18,17,0,,menu link
+/,390,open,1,18,0,0,18,17,0,,menu link
+/,768,accepted,1,18,0,0,18,2,0,,menu link
+/,768,declined,1,18,0,0,18,2,0,,menu link
+/,768,open,1,18,0,0,18,2,0,,menu link
+/,1366,accepted,1,18,1,0,0,0,0,paragraph,
+/,1366,declined,1,18,1,0,0,0,0,paragraph,
+/,1366,open,1,18,1,0,0,0,0,paragraph,
+/404.html,360,accepted,0,4,0,0,4,3,0,,menu link
+/404.html,360,declined,0,4,0,0,4,3,0,,menu link
+/404.html,360,open,0,4,0,0,4,3,0,,menu link
+/404.html,390,accepted,0,4,0,0,4,3,0,,menu link
+/404.html,390,declined,0,4,0,0,4,3,0,,menu link
+/404.html,390,open,0,4,0,0,4,3,0,,menu link
+/404.html,768,accepted,0,4,0,0,4,1,0,,menu link
+/404.html,768,declined,0,4,0,0,4,1,0,,menu link
+/404.html,768,open,0,4,0,0,4,1,0,,menu link
+/404.html,1366,accepted,0,4,0,0,0,0,0,,
+/404.html,1366,declined,0,4,0,0,0,0,0,,
+/404.html,1366,open,0,4,0,0,0,0,0,,
+/connect/,360,accepted,1,4,1,0,4,3,0,paragraph,menu link
+/connect/,360,declined,1,4,1,0,4,3,0,paragraph,menu link
+/connect/,360,open,1,4,1,0,4,3,0,paragraph,menu link
+/connect/,390,accepted,1,4,0,0,4,3,0,,menu link
+/connect/,390,declined,1,4,0,0,4,3,0,,menu link
+/connect/,390,open,1,4,0,0,4,3,0,,menu link
+/connect/,768,accepted,1,4,0,0,4,0,0,,
+/connect/,768,declined,1,4,0,0,4,0,0,,
+/connect/,768,open,1,4,0,0,4,0,0,,
+/connect/,1366,accepted,1,4,1,0,0,0,0,paragraph,
+/connect/,1366,declined,1,4,1,0,0,0,0,paragraph,
+/connect/,1366,open,1,4,1,0,0,0,0,paragraph,
+/docs/,360,accepted,0,2,0,0,2,1,0,,menu link
+/docs/,360,declined,0,2,0,0,2,1,0,,menu link
+/docs/,360,open,0,2,0,0,2,1,0,,menu link
+/docs/,390,accepted,0,2,0,0,2,1,0,,menu link
+/docs/,390,declined,0,2,0,0,2,1,0,,menu link
+/docs/,390,open,0,2,0,0,2,1,0,,menu link
+/docs/,768,accepted,0,2,0,0,2,0,0,,
+/docs/,768,declined,0,2,0,0,2,0,0,,
+/docs/,768,open,0,2,0,0,2,0,0,,
+/docs/,1366,accepted,0,2,0,0,0,0,0,,
+/docs/,1366,declined,0,2,0,0,0,0,0,,
+/docs/,1366,open,0,2,0,0,0,0,0,,
+/faq/,360,accepted,0,2,0,0,2,1,0,,menu link
+/faq/,360,declined,0,2,0,0,2,1,0,,menu link
+/faq/,360,open,0,2,0,0,2,1,0,,menu link
+/faq/,390,accepted,0,2,0,0,2,1,0,,menu link
+/faq/,390,declined,0,2,0,0,2,1,0,,menu link
+/faq/,390,open,0,2,0,0,2,1,0,,menu link
+/faq/,768,accepted,0,2,0,0,2,0,0,,
+/faq/,768,declined,0,2,0,0,2,0,0,,
+/faq/,768,open,0,2,0,0,2,0,0,,
+/faq/,1366,accepted,0,2,0,0,0,0,0,,
+/faq/,1366,declined,0,2,0,0,0,0,0,,
+/faq/,1366,open,0,2,0,0,0,0,0,,
+/privacy/,360,accepted,0,1,0,0,1,0,0,,
+/privacy/,360,declined,0,1,0,0,1,0,0,,
+/privacy/,360,open,0,1,0,0,1,0,0,,
+/privacy/,390,accepted,0,1,0,0,1,0,0,,
+/privacy/,390,declined,0,1,0,0,1,0,0,,
+/privacy/,390,open,0,1,0,0,1,0,0,,
+/privacy/,768,accepted,0,1,0,0,1,0,0,,
+/privacy/,768,declined,0,1,0,0,1,0,0,,
+/privacy/,768,open,0,1,0,0,1,0,0,,
+/privacy/,1366,accepted,0,1,0,0,0,0,0,,
+/privacy/,1366,declined,0,1,0,0,0,0,0,,
+/privacy/,1366,open,0,1,0,0,0,0,0,,
+/terms/,360,accepted,0,1,0,0,1,0,0,,
+/terms/,360,declined,0,1,0,0,1,0,0,,
+/terms/,360,open,0,1,0,0,1,0,0,,
+/terms/,390,accepted,0,1,0,0,1,0,0,,
+/terms/,390,declined,0,1,0,0,1,0,0,,
+/terms/,390,open,0,1,0,0,1,0,0,,
+/terms/,768,accepted,0,1,0,0,1,0,0,,
+/terms/,768,declined,0,1,0,0,1,0,0,,
+/terms/,768,open,0,1,0,0,1,0,0,,
+/terms/,1366,accepted,0,1,0,0,0,0,0,,
+/terms/,1366,declined,0,1,0,0,0,0,0,,
+/terms/,1366,open,0,1,0,0,0,0,0,,
+/tools/case-study-generator/,360,accepted,2,11,2,0,11,10,0,paragraph,menu link
+/tools/case-study-generator/,360,declined,2,11,2,0,11,10,0,paragraph,menu link
+/tools/case-study-generator/,360,open,2,11,2,0,11,10,0,paragraph,menu link
+/tools/case-study-generator/,390,accepted,2,11,0,0,11,10,0,,menu link
+/tools/case-study-generator/,390,declined,2,11,0,0,11,10,0,,menu link
+/tools/case-study-generator/,390,open,2,11,0,0,11,10,0,,menu link
+/tools/case-study-generator/,768,accepted,2,11,0,0,11,1,0,,menu link
+/tools/case-study-generator/,768,declined,2,11,0,0,11,1,0,,menu link
+/tools/case-study-generator/,768,open,2,11,0,0,11,1,0,,menu link
+/tools/case-study-generator/,1366,accepted,2,11,2,0,0,0,0,paragraph,
+/tools/case-study-generator/,1366,declined,2,11,2,0,0,0,0,paragraph,
+/tools/case-study-generator/,1366,open,2,11,2,0,0,0,0,paragraph,
+/tools/content-repurposer/,360,accepted,2,11,2,0,11,10,0,paragraph,menu link
+/tools/content-repurposer/,360,declined,2,11,2,0,11,10,0,paragraph,menu link
+/tools/content-repurposer/,360,open,2,11,2,0,11,10,0,paragraph,menu link
+/tools/content-repurposer/,390,accepted,2,11,0,0,11,10,0,,menu link
+/tools/content-repurposer/,390,declined,2,11,0,0,11,10,0,,menu link
+/tools/content-repurposer/,390,open,2,11,0,0,11,10,0,,menu link
+/tools/content-repurposer/,768,accepted,2,11,0,0,11,1,0,,menu link
+/tools/content-repurposer/,768,declined,2,11,0,0,11,1,0,,menu link
+/tools/content-repurposer/,768,open,2,11,0,0,11,1,0,,menu link
+/tools/content-repurposer/,1366,accepted,2,11,2,0,0,0,0,paragraph,
+/tools/content-repurposer/,1366,declined,2,11,2,0,0,0,0,paragraph,
+/tools/content-repurposer/,1366,open,2,11,2,0,0,0,0,paragraph,
+/tools/craft-content-improver/,360,accepted,2,11,2,0,11,10,0,paragraph,menu link
+/tools/craft-content-improver/,360,declined,2,11,2,0,11,10,0,paragraph,menu link
+/tools/craft-content-improver/,360,open,2,11,2,0,11,10,0,paragraph,menu link
+/tools/craft-content-improver/,390,accepted,2,11,0,0,11,10,0,,menu link
+/tools/craft-content-improver/,390,declined,2,11,0,0,11,10,0,,menu link
+/tools/craft-content-improver/,390,open,2,11,0,0,11,10,0,,menu link
+/tools/craft-content-improver/,768,accepted,2,11,0,0,11,1,0,,menu link
+/tools/craft-content-improver/,768,declined,2,11,0,0,11,1,0,,menu link
+/tools/craft-content-improver/,768,open,2,11,0,0,11,1,0,,menu link
+/tools/craft-content-improver/,1366,accepted,2,11,2,0,0,0,0,paragraph,
+/tools/craft-content-improver/,1366,declined,2,11,2,0,0,0,0,paragraph,
+/tools/craft-content-improver/,1366,open,2,11,2,0,0,0,0,paragraph,
+/tools/customer-result-to-content/,360,accepted,1,4,0,0,0,0,0,,
+/tools/customer-result-to-content/,360,declined,1,4,0,0,0,0,0,,
+/tools/customer-result-to-content/,360,open,1,4,0,0,0,0,0,,
+/tools/customer-result-to-content/,390,accepted,1,4,0,0,0,0,0,,
+/tools/customer-result-to-content/,390,declined,1,4,0,0,0,0,0,,
+/tools/customer-result-to-content/,390,open,1,4,0,0,0,0,0,,
+/tools/customer-result-to-content/,768,accepted,1,4,0,0,0,0,0,,
+/tools/customer-result-to-content/,768,declined,1,4,0,0,0,0,0,,
+/tools/customer-result-to-content/,768,open,1,4,0,0,0,0,0,,
+/tools/customer-result-to-content/,1366,accepted,1,4,1,0,0,0,0,paragraph,
+/tools/customer-result-to-content/,1366,declined,1,4,1,0,0,0,0,paragraph,
+/tools/customer-result-to-content/,1366,open,1,4,1,0,0,0,0,paragraph,
+/tools/newsletter-builder/,360,accepted,2,11,2,0,11,10,0,paragraph,menu link
+/tools/newsletter-builder/,360,declined,2,11,2,0,11,10,0,paragraph,menu link
+/tools/newsletter-builder/,360,open,2,11,2,0,11,10,0,paragraph,menu link
+/tools/newsletter-builder/,390,accepted,2,11,0,0,11,10,0,,menu link
+/tools/newsletter-builder/,390,declined,2,11,0,0,11,10,0,,menu link
+/tools/newsletter-builder/,390,open,2,11,0,0,11,10,0,,menu link
+/tools/newsletter-builder/,768,accepted,2,11,0,0,11,1,0,,menu link
+/tools/newsletter-builder/,768,declined,2,11,0,0,11,1,0,,menu link
+/tools/newsletter-builder/,768,open,2,11,0,0,11,1,0,,menu link
+/tools/newsletter-builder/,1366,accepted,2,11,2,0,0,0,0,paragraph,
+/tools/newsletter-builder/,1366,declined,2,11,2,0,0,0,0,paragraph,
+/tools/newsletter-builder/,1366,open,2,11,2,0,0,0,0,paragraph,
+/tools/sales-enablement-content/,360,accepted,2,11,2,0,11,10,0,paragraph,menu link
+/tools/sales-enablement-content/,360,declined,2,11,2,0,11,10,0,paragraph,menu link
+/tools/sales-enablement-content/,360,open,2,11,2,0,11,10,0,paragraph,menu link
+/tools/sales-enablement-content/,390,accepted,2,11,0,0,11,10,0,,menu link
+/tools/sales-enablement-content/,390,declined,2,11,0,0,11,10,0,,menu link
+/tools/sales-enablement-content/,390,open,2,11,0,0,11,10,0,,menu link
+/tools/sales-enablement-content/,768,accepted,2,11,0,0,11,1,0,,menu link
+/tools/sales-enablement-content/,768,declined,2,11,0,0,11,1,0,,menu link
+/tools/sales-enablement-content/,768,open,2,11,0,0,11,1,0,,menu link
+/tools/sales-enablement-content/,1366,accepted,2,11,2,0,0,0,0,paragraph,
+/tools/sales-enablement-content/,1366,declined,2,11,2,0,0,0,0,paragraph,
+/tools/sales-enablement-content/,1366,open,2,11,2,0,0,0,0,paragraph,
+/tools/testimonial-capture/,360,accepted,2,11,2,0,11,10,0,paragraph,menu link
+/tools/testimonial-capture/,360,declined,2,11,2,0,11,10,0,paragraph,menu link
+/tools/testimonial-capture/,360,open,2,11,2,0,11,10,0,paragraph,menu link
+/tools/testimonial-capture/,390,accepted,2,11,0,0,11,10,0,,menu link
+/tools/testimonial-capture/,390,declined,2,11,0,0,11,10,0,,menu link
+/tools/testimonial-capture/,390,open,2,11,0,0,11,10,0,,menu link
+/tools/testimonial-capture/,768,accepted,2,11,0,0,11,1,0,,menu link
+/tools/testimonial-capture/,768,declined,2,11,0,0,11,1,0,,menu link
+/tools/testimonial-capture/,768,open,2,11,0,0,11,1,0,,menu link
+/tools/testimonial-capture/,1366,accepted,2,11,2,0,0,0,0,paragraph,
+/tools/testimonial-capture/,1366,declined,2,11,2,0,0,0,0,paragraph,
+/tools/testimonial-capture/,1366,open,2,11,2,0,0,0,0,paragraph,
+/tools/thought-leadership-series/,360,accepted,2,11,2,0,11,10,0,paragraph,menu link
+/tools/thought-leadership-series/,360,declined,2,11,2,0,11,10,0,paragraph,menu link
+/tools/thought-leadership-series/,360,open,2,11,2,0,11,10,0,paragraph,menu link
+/tools/thought-leadership-series/,390,accepted,2,11,0,0,11,10,0,,menu link
+/tools/thought-leadership-series/,390,declined,2,11,0,0,11,10,0,,menu link
+/tools/thought-leadership-series/,390,open,2,11,0,0,11,10,0,,menu link
+/tools/thought-leadership-series/,768,accepted,2,11,0,0,11,1,0,,menu link
+/tools/thought-leadership-series/,768,declined,2,11,0,0,11,1,0,,menu link
+/tools/thought-leadership-series/,768,open,2,11,0,0,11,1,0,,menu link
+/tools/thought-leadership-series/,1366,accepted,2,11,2,0,0,0,0,paragraph,
+/tools/thought-leadership-series/,1366,declined,2,11,2,0,0,0,0,paragraph,
+/tools/thought-leadership-series/,1366,open,2,11,2,0,0,0,0,paragraph,
+/tools/webinar-script/,360,accepted,2,11,2,0,11,10,0,paragraph,menu link
+/tools/webinar-script/,360,declined,2,11,2,0,11,10,0,paragraph,menu link
+/tools/webinar-script/,360,open,2,11,2,0,11,10,0,paragraph,menu link
+/tools/webinar-script/,390,accepted,2,11,0,0,11,10,0,,menu link
+/tools/webinar-script/,390,declined,2,11,0,0,11,10,0,,menu link
+/tools/webinar-script/,390,open,2,11,0,0,11,10,0,,menu link
+/tools/webinar-script/,768,accepted,2,11,0,0,11,0,0,,
+/tools/webinar-script/,768,declined,2,11,0,0,11,0,0,,
+/tools/webinar-script/,768,open,2,11,0,0,11,0,0,,
+/tools/webinar-script/,1366,accepted,2,11,2,0,0,0,0,paragraph,
+/tools/webinar-script/,1366,declined,2,11,2,0,0,0,0,paragraph,
+/tools/webinar-script/,1366,open,2,11,2,0,0,0,0,paragraph,

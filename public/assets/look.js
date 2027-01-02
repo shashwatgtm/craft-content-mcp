@@ -1,4 +1,4 @@
-/* Look layer movement, 11 Nov 2026 (after the owner's corrections). Adds no words and changes no behaviour.
+/* Look layer movement, 11 Nov 2026 (after the owner's corrections). Adds no words.
    A helix turns behind the example card in the hero (pages that have that card). Blocks rise softly as they
    arrive, bars grow, the header gets a shadow after the first scroll, and the assistant button carries the ChatGPT mark.
    Everything reads in full without this file, and with reduced motion nothing here moves on its own. */
@@ -11,8 +11,16 @@
 
   // header shadow once the page has moved
   var sy = window.pageYOffset, push = 0;
+  var menu = document.querySelector('.hx9-menu');
+  if (menu) {
+    document.addEventListener('focusin', function (event) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+  }
   var onScroll = function () {
     var y = window.pageYOffset;
+    // Dismiss the sticky dropdown on page scroll, but leave its own scrolling alone.
+    if (y !== sy && menu && menu.open) menu.open = false;
     root.classList.toggle('lk-scrolled', y > 8);
     push += Math.max(-60, Math.min(60, y - sy)) * 0.004; sy = y;
   };

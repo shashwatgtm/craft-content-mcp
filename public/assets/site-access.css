@@ -37,3 +37,5 @@ p.hx-sample-more > a:where(:not(#hx-consent, #hx-consent *)) { margin-inline-end
 p.hx-sample-more > a:where(:not(#hx-consent, #hx-consent *)) { display:flex !important; width:fit-content; }
 }
 }
+/* A split inline link can put the center of its tap target in the paragraph. */
+a[href="https://gtmhelix.com/book/"] { display: inline-block; max-width: 100%; }
